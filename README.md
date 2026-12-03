@@ -35,6 +35,16 @@ Simulazione con seme fisso, acquisto del potenziamento meno costoso ogni volta c
 | Tocco ogni 0,4 s | 4,75 → 4,75 s | 78 → 66,5 s | 250 → 195 s |
 | Tocco ogni 0,2 s | 2,75 → 2,75 s | 67 → 49 s | 181 → 155 s |
 
+## v0.7.19
+
+Apri **Obiettivi → Museo dei minerali** per seguire 15 ritrovamenti tra minerali, varianti e rarità. I ritrovamenti restano nella partita dopo una rinascita e viaggiano con l’esportazione. Una partita precedente recupera eterite, prisma abissale e geode solare dai contatori già presenti. Gli altri esemplari si registrano quando li frantumi. I traguardi da 5, 10 e 15 esemplari danno rispettivamente +2%, +3% e +5% all’oro.
+
+La stima di produzione e i guadagni offline usano il rapporto fra oro medio e durata media delle rocce. Il calcolo include le probabilità reali di estrazione, la resistenza delle varianti e il tempo del nucleo a due strati. Tocchi, abilità attive e scelta del bivio variano il rendimento del gioco dal vivo.
+
+- `node --test tests/game.test.mjs` verifica salvataggi, museo e rendimento.
+- `node tools/progression.mjs` ripete nove misure da dieci minuti con tre stili e tre semi. Il risultato include primi acquisti, accesso alle vene e minerali raccolti.
+- `node tools/build-web.mjs` impacchetta in `dist/` soltanto i file web da includere nel futuro wrapper nativo. Per avviarlo in locale esegui `python -m http.server 8000 --directory dist`.
+
 ## Collaudo mobile
 
 Su iPhone apri il sito da Safari e scegli **Condividi → Aggiungi alla schermata Home → Apri come app web**. Apri GRAVER dall’icona, guadagna oro, salva, chiudi l’app e riaprila dalla stessa icona. Confronta oro e potenziamenti. Dopo il primo avvio online, ripeti in modalità aereo. Su Android verifica installazione e icona in Chrome, quindi ripeti le prove.
