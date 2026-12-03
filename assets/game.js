@@ -100,6 +100,39 @@ const ETHER_GOAL_ID = "etherRocks1";
 const SOLAR_GEODE = ABYSS_PRISM + 1;
 const SOLAR_GEODE_CHANCE = 0.04;
 const SOLAR_GLOW_LEVEL = 184;
+const MINERAL_TYPES = ["stone", "copper", "iron", "gold", "crystal", "obsidian",
+    "stellar", "azurite", "heliolite", "etherite", "abyssPrism", "solarGeode"];
+const MINERALS = [
+    ...MINERAL_TYPES.map((id, type) => ({
+        id, type, name: VEINS[type]?.mineral ?? VEINS[type]?.name ??
+            (type === ABYSS_PRISM ? "Prisma abissale" : "Geode solare"),
+        source: VEINS[type]?.vein ?? (type === ABYSS_PRISM ? "Vena abissale · Raro" : "Vena solare · Raro"),
+    })),
+    { id: "friable", type: IRON_VEIN, name: "Ferro friabile", source: "Bivio nella vena di ferro" },
+    { id: "armored", type: IRON_VEIN, name: "Ferro corazzato", source: "Bivio nella vena di ferro" },
+    { id: "layered", type: ABYSS_VEIN, name: "Azzurrite a due strati", source: "Vena abissale · Raro" },
+];
+const MINERAL_BY_ID = new Map(MINERALS.map(mineral => [mineral.id, mineral]));
+function readCollection(raw, stats) {
+    const historical = { etherite: stats?.etherRocks, abyssPrism: stats?.abyssPrisms,
+        solarGeode: stats?.solarGeodes };
+    const collection = {};
+    for (const { id } of MINERALS) {
+        const saved = raw && Object.hasOwn(raw, id) ? raw[id] : 0;
+        const toCount = value => Number.isFinite(value) && value > 0 ? Math.floor(value) : 0;
+        const total = Math.min(Number.MAX_SAFE_INTEGER, Math.max(toCount(saved), toCount(historical[id])));
+        if (total) collection[id] = total;
+    }
+    return collection;
+}
+function recordMineral(sim, rock) {
+    const variant = rock.layered ? "layered" : rock.variant;
+    const mineral = MINERAL_BY_ID.get(variant) ?? MINERAL_BY_ID.get(MINERAL_TYPES[rock.type]);
+    if (!mineral) return;
+    const previous = sim.collection[mineral.id] ?? 0;
+    sim.collection[mineral.id] = Math.min(Number.MAX_SAFE_INTEGER, previous + 1);
+    if (!previous) notify(sim, "Nuovo minerale: " + mineral.name, 3.2);
+}
 const SOLAR_REWARD_LEVEL = 186;
 
 // 2. Economia · costi, rendimento, rinascita e scelta delle rocce
@@ -192,10 +225,6 @@ function statsOf(sim) {
     stats.dps *= wheel;
     return stats;
 }
-function cycleFor(type, dps) {
-    const raw = ROCKS[type].hp / dps;
-    return Math.max(raw, MIN_CYCLE);
-}
 function rockCycle(rock, dps) {
     const hardness = ROCK_VARIANTS[rock.variant]?.hardness ?? 1;
     return Math.max(ROCKS[rock.type].hp * hardness / dps, MIN_CYCLE);
@@ -204,41 +233,61 @@ function overcrushFor(type, dps, hardness = 1) {
     const raw = ROCKS[type].hp * hardness / dps;
     return raw < MIN_CYCLE ? Math.pow(MIN_CYCLE / raw, 0.42) : 1;
 }
-function theoreticalGps(sim, s = statsOf(sim)) {
+// Le soglie cumulative descrivono sia l’estrazione reale sia la stima offline.
+const ROCK_DISTRIBUTIONS = VEINS.map((_, vein) => {
+    const choices = [];
+    let used = 0;
+    function add(type, cutoff) {
+        if (cutoff <= used) return;
+        choices.push({ type, cutoff, weight: cutoff - used });
+        used = cutoff;
+    }
+    if (vein >= ABYSS_VEIN) add(ABYSS_PRISM, ABYSS_PRISM_CHANCE);
+    if (vein === SOLAR_VEIN) add(SOLAR_GEODE, ABYSS_PRISM_CHANCE + SOLAR_GEODE_CHANCE);
+    if (vein + 1 < ABYSS_VEIN) add(vein + 1, 0.08);
+    if (vein > 0) add(vein - 1, 0.28);
+    add(vein, 1);
+    return choices;
+});
+const VARIANT_CHANCE = 0.20;
+function theoreticalGps(sim, stats = statsOf(sim)) {
     const vein = veinIndex(sumLevels(sim.levels));
-    const income = (type) => {
-        const cycle = cycleFor(type, s.dps);
-        const geodeAverage = (1 - s.luckChance) * specialtyGold(sim.specialization, type) +
-            s.luckChance * specialtyGold(sim.specialization, type, s.geodeMul);
-        return ROCKS[type].gold * s.value * s.shardMul * overcrushFor(type, s.dps) * geodeAverage / cycle;
-    };
-    if (vein >= ABYSS_VEIN)
-        return (1 - ABYSS_PRISM_CHANCE - (vein === SOLAR_VEIN ? SOLAR_GEODE_CHANCE : 0)) * income(vein) +
-            ABYSS_PRISM_CHANCE * income(ABYSS_PRISM) +
-            (vein === SOLAR_VEIN ? SOLAR_GEODE_CHANCE * income(SOLAR_GEODE) : 0);
-    return (vein > 0 ? (vein + 1 < ABYSS_VEIN ? 0.20 : 0.28) * income(vein - 1) : 0) +
-        (vein + 1 < ABYSS_VEIN ? 0.08 * income(vein + 1) : 0) +
-        (1 - (vein > 0 ? (vein + 1 < ABYSS_VEIN ? 0.20 : 0.28) : 0) - (vein + 1 < ABYSS_VEIN ? 0.08 : 0)) * income(vein);
+    let expectedGold = 0;
+    let expectedTime = 0;
+    function accumulate(type, weight, variant, extraTime = 0) {
+        const rock = ROCKS[type];
+        const hardness = variant?.hardness ?? 1;
+        const cycle = Math.max(rock.hp * hardness / stats.dps, MIN_CYCLE);
+        const baseReward = specialtyGold(sim.specialization, type);
+        const geodeReward = specialtyGold(sim.specialization, type, stats.geodeMul);
+        const averageReward = baseReward + stats.luckChance * (geodeReward - baseReward);
+        expectedGold += weight * rock.gold * stats.value * stats.shardMul *
+            (variant?.breakGold ?? 1) * overcrushFor(type, stats.dps, hardness) * averageReward;
+        expectedTime += weight * (cycle + extraTime);
+    }
+    for (const { type, weight } of ROCK_DISTRIBUTIONS[vein]) {
+        if (vein === IRON_VEIN && type === IRON_VEIN) {
+            accumulate(type, weight * VARIANT_CHANCE, ROCK_VARIANTS.friable);
+            accumulate(type, weight * VARIANT_CHANCE, ROCK_VARIANTS.armored);
+            accumulate(type, weight * (1 - 2 * VARIANT_CHANCE));
+        } else {
+            const coreTime = vein === ABYSS_VEIN && type === ABYSS_VEIN
+                ? LAYERED_CHANCE * Math.max(CORE_MIN_WINDOW, 1 / stats.rps) : 0;
+            accumulate(type, weight, null, coreTime);
+        }
+    }
+    return expectedGold / expectedTime;
 }
 function rollVariant(sum, type) {
     if (type !== IRON_VEIN || veinIndex(sum) !== IRON_VEIN) return null;
     const roll = Math.random();
-    if (roll < 0.20) return "friable";
-    if (roll < 0.40) return "armored";
+    if (roll < VARIANT_CHANCE) return "friable";
+    if (roll < 2 * VARIANT_CHANCE) return "armored";
     return null;
 }
 function rollType(sum) {
-    const i = veinIndex(sum);
     const roll = Math.random();
-    if (i >= ABYSS_VEIN && roll < ABYSS_PRISM_CHANCE)
-        return ABYSS_PRISM;
-    if (i === SOLAR_VEIN && roll < ABYSS_PRISM_CHANCE + SOLAR_GEODE_CHANCE)
-        return SOLAR_GEODE;
-    if (roll < 0.08 && i + 1 < ABYSS_VEIN)
-        return i + 1;
-    if (roll < 0.28 && i > 0)
-        return i - 1;
-    return i;
+    return ROCK_DISTRIBUTIONS[veinIndex(sum)].find(choice => roll < choice.cutoff).type;
 }
 
 // 3. Formattazione · oro, rendimento e tempo trascorso
@@ -409,6 +458,7 @@ function defaultSave() {
         abilities: readAbilities(),
         permanent: [],
         stats: defaultStats(),
+        collection: {},
         ach: [],
     };
 }
@@ -444,6 +494,7 @@ function sanitize(p) {
             solarReward: Math.floor(num(p.stats?.solarReward, 0, 1)),
             etherRocks: Math.floor(num(p.stats?.etherRocks, 0)),
         },
+        collection: readCollection(p.collection, p.stats),
         ach: Array.isArray(p.ach) ? p.ach.filter((x) => typeof x === "string" && x.length < 40).slice(0, 60) : [],
     };
 }
@@ -577,6 +628,7 @@ function currentSave(sim) {
         abilities: readAbilities(sim.abilities),
         permanent: [...sim.permanent],
         stats: { ...sim.stats },
+        collection: { ...sim.collection },
         ach: [...sim.ach],
     };
 }
@@ -619,6 +671,7 @@ function commitSave(sim, data, { repair = false, recovering = false } = {}) {
     sim.saveAcc = 0;
     sim.shards = d.shards;
     sim.stats = { ...d.stats };
+    sim.collection = readCollection(d.collection, d.stats);
     sim.ach = knownGoals(d.ach);
     sim.achBonus = goalBonus(sim.ach);
     respawn(sim, 0.4);
@@ -1862,6 +1915,7 @@ function shatter(sim, rock, w, h) {
         specialtyGold(sim.specialization, rock.type, geodeGold);
     earn(sim, gain);
     sim.stats.rocks++;
+    recordMineral(sim, rock);
     if (veinIndex(sumLevels(sim.levels)) === IRON_VEIN) {
         sim.ironBreaks++;
         if (sim.ironBreaks >= FORK_FIRST && (sim.ironBreaks - FORK_FIRST) % FORK_INTERVAL === 0 && !forkTime(sim)) {
@@ -1938,6 +1992,7 @@ function createSim(reduced) {
         abilities: saved.abilities,
         permanent: saved.permanent,
         stats: { ...saved.stats },
+        collection: saved.collection,
         ach,
         achBonus: goalBonus(ach),
         shards: saved.shards,
@@ -2660,6 +2715,7 @@ async function acquireSaveSession() {
       }
     }
     if (!gdlg.hidden) renderGoals(s)
+    if (museum.open) renderMuseum()
     const off = $('#offline'); off.hidden = !s.offline
     if (s.offline) {
       set('#offT', 'In ' + formatAway(s.offline.seconds) + ' ha macinato')
@@ -2737,6 +2793,43 @@ async function acquireSaveSession() {
   }
   $('#buy').onclick = () => { cycleBuyMode(sim); render(snapshot(sim)) }
   const gdlg = $('#gdlg')
+  const museum = $('#museum')
+  const museumCards = MINERALS.map(mineral => {
+    const row = document.createElement('li')
+    const gem = document.createElement('span')
+    const copy = document.createElement('div')
+    const name = document.createElement('strong')
+    const source = document.createElement('small')
+    const status = document.createElement('span')
+    gem.className = 'specimen'
+    gem.setAttribute('aria-hidden', 'true')
+    gem.style.setProperty('--mineral', ROCK_LOOK[mineral.type].base)
+    gem.style.setProperty('--highlight', ROCK_LOOK[mineral.type].lite)
+    name.textContent = mineral.name
+    source.textContent = mineral.source
+    status.className = 'museum-count'
+    copy.append(name, source)
+    row.append(gem, copy, status)
+    $('#museum-list').append(row)
+    return { mineral, row, status }
+  })
+  function renderMuseum() {
+    let collected = 0
+    for (const { mineral, row, status } of museumCards) {
+      const total = sim.collection[mineral.id] ?? 0
+      if (total) collected++
+      row.classList.toggle('discovered', total > 0)
+      const label = total ? formatGold(total) : 'Da trovare'
+      if (status.textContent !== label) status.textContent = label
+    }
+    set('#museum-progress', collected + ' / ' + MINERALS.length + ' minerali trovati')
+  }
+  $('#museum-open').onclick = () => {
+    renderMuseum()
+    museum.showModal()
+  }
+  $('#museum-close').onclick = () => museum.close()
+  let previousGoals = ''
   const renderGoals = (s) => {
     set('#gh', s.achCount + ' / ' + s.goals.length)
     set('#gs', 'Pietre ' + formatGold(s.stats.rocks) + ' · Geodi ' + formatGold(s.stats.geodes) + ' · Tocchi ' + formatGold(s.stats.taps) + ' · Critici ' + formatGold(s.stats.crits))
@@ -2756,7 +2849,11 @@ async function acquireSaveSession() {
         ' · attivazioni col suggerimento ' + u.fireWindowUses,
     ]
     set('#g-session', sessionLines.join('\n'))
-    $('#glist').innerHTML = s.goals.map((g) => `<li class="${g.done ? 'done' : ''}"><div><b>${g.name}</b><span>${g.desc}</span></div><em>${g.done ? (g.bonus ? '✓ +' + g.bonus + '%' : '✓ Alone sbloccato') : g.text}</em></li>`).join('')
+    const markup = s.goals.map((g) => `<li class="${g.done ? 'done' : ''}"><div><b>${g.name}</b><span>${g.desc}</span></div><em>${g.done ? (g.bonus ? '✓ +' + g.bonus + '%' : '✓ Alone sbloccato') : g.text}</em></li>`).join('')
+    if (markup !== previousGoals) {
+      $('#glist').innerHTML = markup
+      previousGoals = markup
+    }
   }
   $('#gbtn').onclick = () => { gdlg.hidden = false; renderGoals(snapshot(sim)) }
   $('#gclose').onclick = () => { gdlg.hidden = true }

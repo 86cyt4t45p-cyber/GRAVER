@@ -90,3 +90,62 @@ test('Il primo acquisto avviene rapidamente anche senza toccare', () => {
     `);
     assert.ok(first > 0 && first <= 20, 'Primo acquisto oltre 20 secondi');
 });
+
+test('Il museo ricostruisce solo i ritrovamenti registrati nei vecchi salvataggi', () => {
+    run(`
+        const previous = defaultSave();
+        delete previous.collection;
+        previous.stats.rocks = 180;
+        previous.stats.etherRocks = 5;
+        previous.stats.abyssPrisms = 2;
+        previous.stats.solarGeodes = 1;
+        const migrated = parseSave(JSON.stringify(previous));
+        const collection = migrated.collection;
+        if (collection.etherite !== 5 || collection.abyssPrism !== 2 ||
+                collection.solarGeode !== 1 || Object.keys(collection).length !== 3)
+            throw Error('Inventario storico ricostruito in modo errato');
+        const cleaned = readCollection({ iron: 2.8, stone: -1, unknown: 10, layered: '10' }, {});
+        if (cleaned.iron !== 2 || Object.keys(cleaned).length !== 1)
+            throw Error('Campi della collezione non validi');
+    `);
+});
+
+test('Il museo registra le varianti e sopravvive a rinascita ed esportazione', () => {
+    run(`
+        const sim = createSim(true);
+        const rock = activeRock(sim);
+        rock.type = IRON_VEIN;
+        rock.variant = 'friable';
+        shatter(sim, rock, 0, 0);
+        const rock2 = activeRock(sim);
+        rock2.type = ABYSS_VEIN;
+        rock2.layered = true;
+        shatter(sim, rock2, 0, 0);
+        if (sim.collection.friable !== 1 || sim.collection.layered !== 1 ||
+                sim.collection.iron || sim.collection.azurite)
+            throw Error('Variante conteggiata nella categoria sbagliata');
+        sim.runGold = REBIRTH_DIV;
+        if (!rebirth(sim, 'steady')) throw Error('Rinascita non completata');
+        const result = decodeSave(exportSave(sim));
+        if (result.collection.friable !== 1 || result.collection.layered !== 1 || result.rebirths !== 1)
+            throw Error('La collezione è stata persa');
+    `);
+});
+
+test('Rendimento medio ponderato per durata e distribuzione reale', () => {
+    run(`
+        const sim = createSim(true);
+        const stats = { dps: 1, rps: 1, value: 1, shardMul: 1, luckChance: 0, geodeMul: 1 };
+        const expected = (.92 * ROCKS[0].gold + .08 * ROCKS[1].gold) /
+            (.92 * ROCKS[0].hp + .08 * ROCKS[1].hp);
+        if (Math.abs(theoreticalGps(sim, stats) - expected) > 1e-12)
+            throw Error('Errore nella stima media');
+        if (ROCK_DISTRIBUTIONS[SOLAR_VEIN].map(rock => rock.type).join() !==
+                [ABYSS_PRISM, SOLAR_GEODE, SOLAR_VEIN - 1, SOLAR_VEIN].join())
+            throw Error('Miscela solare incoerente con l’estrazione');
+        for (const choices of ROCK_DISTRIBUTIONS) {
+            if (Math.abs(choices.reduce((sum, item) => sum + item.weight, 0) - 1) > 1e-12)
+                throw Error('Probabilità della vena non normalizzate');
+        }
+    `);
+});

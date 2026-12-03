@@ -209,3 +209,23 @@ button:focus-visible,textarea:focus-visible{outline:2px solid #a4ffea;outline-of
 #ups button:disabled .cs{color:#c1b09c}
 #rock-hp{accent-color:#ffc85f}
 #fork button:focus-visible{outline:2px solid #a4ffea;outline-offset:-3px}
+
+#museum{width:min(440px,calc(100% - 24px));max-height:calc(100% - 36px);padding:0;border:1px solid #735935;border-radius:20px;background:#231b17;color:var(--fg);overflow:hidden}
+#museum::backdrop{background:#0b0807d9}
+.museum-card{display:flex;flex-direction:column;max-height:min(720px,calc(100dvh - 60px))}
+.museum-card header{padding:16px 18px 10px;background:linear-gradient(130deg,#4b3422,#231b17 76%)}
+.museum-card h2{margin:0;font:800 22px var(--display)}
+#museum-progress{margin:5px 0 0;color:var(--gold2);font-size:13px}
+#museum-list{min-height:0;margin:0;padding:4px 12px 10px;display:grid;gap:6px;overflow:auto;list-style:none}
+#museum-list li{display:grid;grid-template-columns:30px minmax(0,1fr) max-content;gap:9px;align-items:center;padding:8px 10px;border:1px solid var(--line);border-radius:11px;background:#1a1512}
+#museum-list li.discovered{border-color:#71532f;background:#2e231a}
+#museum-list strong,#museum-list small{display:block}
+#museum-list small,.museum-count{color:#c7b9aa;font-size:12px}
+#museum-list .discovered .museum-count{color:var(--gold2);font-weight:700}
+.specimen{width:26px;height:29px;clip-path:polygon(47% 0,85% 13%,100% 53%,70% 91%,24% 100%,0 65%,10% 27%);background:linear-gradient(140deg,#655849,#2d2822)}
+.discovered .specimen{background:conic-gradient(from 25deg at 44% 42%,var(--highlight),var(--mineral),#35251d,var(--mineral),var(--highlight))}
+.museum-card footer{flex:none;padding:10px 12px 12px;border-top:1px solid var(--line)}
+#museum-close{width:100%;min-height:44px;border:1px solid #8e6530;border-radius:10px;background:#4b3422;color:var(--fg);font:700 14px var(--display);cursor:pointer}
+
+#gbtn{position:relative}
+#gbtn.new-discovery::after{content:"";position:absolute;top:3px;right:3px;width:7px;height:7px;border-radius:50%;background:#82f3d9;box-shadow:0 0 0 2px var(--bg)}
