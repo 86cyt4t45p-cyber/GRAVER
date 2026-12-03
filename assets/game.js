@@ -46,10 +46,10 @@ const SHARD_EXP = 0.7;
 const REBIRTH_DIV = 20000;
 const REBIRTH_EXP = 0.5;
 const UPGRADES = {
-    power: { base: 16, growth: 1.9, name: "Potenza", blurb: "Colpi più forti" },
-    speed: { base: 22, growth: 1.9, name: "Velocità", blurb: "Ruota più rapida" },
-    size: { base: 30, growth: 1.9, name: "Calibro", blurb: "Ruota più grande" },
-    value: { base: 26, growth: 1.9, name: "Valore", blurb: "Più oro a pietra" },
+    power: { base: 14, growth: 1.9, name: "Potenza", blurb: "Colpi più forti" },
+    speed: { base: 19, growth: 1.9, name: "Velocità", blurb: "Ruota più rapida" },
+    size: { base: 26, growth: 1.9, name: "Calibro", blurb: "Ruota più grande" },
+    value: { base: 22, growth: 1.9, name: "Valore", blurb: "Più oro a pietra" },
     luck: { base: 120, growth: 1.9, name: "Fortuna", blurb: "Geodi più frequenti e ricchi" },
 };
 const ROCKS = [
@@ -151,7 +151,7 @@ function buyQty(id, level, gold, mode) {
         return Math.min(mode, cap);
     let n = 0;
     let c = 0;
-    while (n < cap && n < 500) {
+    while (n < cap) {
         const next = costOf(id, level + n);
         if (c + next > gold)
             break;
@@ -2589,8 +2589,13 @@ async function acquireSaveSession() {
     else if (saveStatus.blocked) msg = 'Salvataggi illeggibili: importa una copia valida. Salvataggio automatico sospeso.'
     else if (!s.saveOk) msg = 'Salvataggio non disponibile: usa Importa/Esporta per esportare i progressi.'
     else if (!saveStatus.backupOk) msg = 'Partita salvata, copia di riserva non aggiornata. Puoi esportare i progressi.'
-    else if (sum === 0 && s.stats.taps < 5) msg = 'Tocca la ruota: ogni colpo dà oro e carica la combo.'
-    else if (sum > 0 && sum <= 8 && s.stats.rocks < 60) msg = 'Il trofeo mostra gli obiettivi, il floppy salva i progressi.'
+    else if (sum === 0) {
+      const first = cheapestUpgrade(s.levels)
+      const missing = Math.ceil(first.price - s.gold)
+      msg = missing > 0
+        ? 'Tocca la ruota per accelerare. Mancano ' + formatGold(missing) + ' oro per Potenza.'
+        : 'Potenza disponibile. Acquistala per frantumare le rocce più in fretta.'
+    }
     if (saveStatus.conflict) {
       for (const control of document.querySelectorAll('#foot button, #mute, #data, #dimport, #drecover'))
         if (control.id !== 'transfer') control.disabled = true
@@ -2675,15 +2680,19 @@ async function acquireSaveSession() {
       const x = btns[id], afford = !saveStatus.conflict && s.qty[id] > 0 && s.gold >= s.costs[id]
       x.b.disabled = !afford
       x.b.className = afford ? 'ok' + (id === pulse ? ' can-buy' : '') : ''
-      x.lv.textContent = 'Lv ' + s.levels[id]
-      x.ln.textContent = s.lines[id]
-      x.cs.textContent = (s.qty[id] > 1 ? '×' + s.qty[id] + ' ' : '') + formatGold(s.costs[id])
+      const level = 'Lv ' + s.levels[id]
+      const cost = s.qty[id] === 0 ? 'Max'
+        : (s.qty[id] > 1 ? '×' + s.qty[id] + ' ' : '') + formatGold(s.costs[id])
+      if (x.lv.textContent !== level) x.lv.textContent = level
+      if (x.ln.textContent !== s.lines[id]) x.ln.textContent = s.lines[id]
+      if (x.cs.textContent !== cost) x.cs.textContent = cost
     }
   }
 
   const resize = () => {
     const dpr = Math.min(2, devicePixelRatio || 1)
     const w = Math.max(1, box.clientWidth), h = Math.max(1, box.clientHeight)
+    if (view?.w === w && view.h === h && view.dpr === dpr) return
     canvas.width = Math.floor(w * dpr); canvas.height = Math.floor(h * dpr)
     view = { w, h, dpr }
   }
@@ -2920,10 +2929,20 @@ async function acquireSaveSession() {
       if (Math.abs(dx) >= threshold) selectPage(activePage + (dx < 0 ? 1 : -1))
       return
     }
-    if (!mining || activePage !== 1 || Math.max(Math.abs(dx), Math.abs(dy)) > 12 ||
+    if (!mining || Math.max(Math.abs(dx), Math.abs(dy)) > 12) return
+    const bounds = canvas.getBoundingClientRect()
+    mine(x - bounds.left, y - bounds.top)
+  })
+  canvas.addEventListener('keydown', event => {
+    if (event.key !== 'Enter' && event.key !== ' ') return
+    event.preventDefault()
+    if (!event.repeat && view) mine(view.w / 2, view.h / 2)
+  })
+  function mine(x, y) {
+    if (activePage !== 1 || document.hidden || sim.offline ||
         saveStatus.conflict || releaseLock === null || !view) return
-    const bounds = canvas.getBoundingClientRect(), crits = sim.stats.crits
-    const hit = tapSim(sim, x - bounds.left, y - bounds.top, view.w, view.h)
+    const crits = sim.stats.crits
+    const hit = tapSim(sim, x, y, view.w, view.h)
     if (hit && audioPlaying()) playTap()
     else if (!audioPlaying()) {
       const releasedAt = performance.now()
@@ -2932,7 +2951,7 @@ async function acquireSaveSession() {
       })
     }
     if (sim.stats.crits > crits && !sim.muted && navigator.vibrate) { try { navigator.vibrate(25) } catch {} }
-  })
+  }
   window.addEventListener('pointercancel', e => { if (gesture?.id === e.pointerId) finishGesture() })
   pageViewport.addEventListener('click', e => {
     if (e.detail && performance.now() < suppressClickUntil) {
@@ -2961,7 +2980,10 @@ async function acquireSaveSession() {
     }
     uiAcc += dt
     if (uiAcc >= 0.15) { uiAcc = 0; render(snapshot(sim)) }
-    if (sim.saveAcc >= 2.5) { sim.saveAcc = 0; persist(sim) }
+    if (sim.saveAcc >= (saveStatus.ok ? 2.5 : 10)) {
+      sim.saveAcc = 0
+      if (!saveStatus.blocked) persist(sim)
+    }
     raf = requestAnimationFrame(frame)
   }
   const onHide = () => {

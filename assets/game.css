@@ -201,3 +201,11 @@ main{max-width:480px;margin:0 auto}
 #page-nav button[aria-current="page"]{background:linear-gradient(180deg,#473526,#30241a);color:var(--gold2)}
 button:focus-visible,textarea:focus-visible{outline:2px solid #a4ffea;outline-offset:-3px}
 @media(max-width:375px){.game-title{gap:5px;font-size:18px}.game-title img{width:24px;height:24px}.game-title small{display:none}}
+
+/* Mine controls and purchase feedback */
+#c:focus-visible{outline:2px solid #a4ffea;outline-offset:-3px}
+#ups button.ok{border-color:#b38241;background:linear-gradient(145deg,#4a3422,#2b2119 68%)}
+#ups button.ok .cs{color:#ffe7a4}
+#ups button:disabled .cs{color:#c1b09c}
+#rock-hp{accent-color:#ffc85f}
+#fork button:focus-visible{outline:2px solid #a4ffea;outline-offset:-3px}
