@@ -18,3 +18,4 @@ jobs:
       - run: node --test
       - run: node tools/build-web.mjs
       - run: node tools/progression.mjs
+      - run: node tools/browser-smoke.mjs
