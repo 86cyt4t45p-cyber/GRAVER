@@ -2573,6 +2573,14 @@ async function acquireSaveSession() {
     }
   }
 
+  const shopItems = $('#shop-items')
+  const permanentItems = $('#permanent-items')
+  const shopEmpty = document.createElement('p')
+  shopEmpty.textContent = 'Hai sbloccato tutte le abilità permanenti.'
+  shopItems.after(shopEmpty)
+  const permanentEmpty = document.createElement('p')
+  permanentEmpty.textContent = 'Nessuna abilità attiva. Le puoi sbloccare nel Negozio.'
+  permanentItems.after(permanentEmpty)
   const shopButtons = {}
   const permanentRows = {}
   for (const id of PERMANENT_IDS) {
@@ -2589,12 +2597,14 @@ async function acquireSaveSession() {
       render(snapshot(sim))
     }
     row.appendChild(button)
-    $('#shop-items').appendChild(row)
+    shopItems.appendChild(row)
     shopButtons[id] = button
     const permanentRow = document.createElement('li')
     permanentRow.dataset.ability = id
     permanentRow.innerHTML = '<span class="ability-icon" aria-hidden="true">' + style.icon + '</span><div class="ability-copy"><div class="ability-heading"><strong>' + item.name + '</strong><span class="ability-tag">' + style.label + '</span></div><small>' + item.description + '</small></div><span class="ability-state"></span>'
-    $('#permanent-items').appendChild(permanentRow)
+    permanentRow.dataset.owned = 'true'
+    permanentRow.lastElementChild.textContent = 'Attiva'
+    permanentItems.appendChild(permanentRow)
     permanentRows[id] = permanentRow
   }
 
@@ -2696,23 +2706,23 @@ async function acquireSaveSession() {
     if (activePage !== 1) {
       const available = shardsAvailable(sim)
       set('#shop-balance', 'Frammenti disponibili · ' + formatGold(available) + ' ◆')
+      let ownedCount = 0
       for (const id of PERMANENT_IDS) {
         const button = shopButtons[id]
         const item = PERMANENT_ABILITIES[id]
         const owned = sim.permanent.includes(id)
-        const label = owned ? 'Sbloccata' : 'Acquista · ' + item.cost + ' ◆'
+        if (owned) ownedCount++
+        button.parentElement.style.display = owned ? 'none' : ''
+        permanentRows[id].style.display = owned ? '' : 'none'
+        const label = 'Acquista · ' + item.cost + ' ◆'
         if (button.textContent !== label) {
           button.textContent = label
           button.setAttribute('aria-label', label + ' · ' + item.name)
         }
         button.disabled = owned || available < item.cost || saveStatus.conflict
-        const row = permanentRows[id]
-        const state = owned ? 'Attiva' : 'Da sbloccare'
-        if (row.lastElementChild.textContent !== state) {
-          row.dataset.owned = String(owned)
-          row.lastElementChild.textContent = state
-        }
       }
+      shopEmpty.hidden = ownedCount !== PERMANENT_IDS.length
+      permanentEmpty.hidden = ownedCount !== 0
     }
     if (!gdlg.hidden) renderGoals(s)
     if (museum.open) renderMuseum()
