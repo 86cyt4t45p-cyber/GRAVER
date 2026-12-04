@@ -2668,6 +2668,9 @@ async function acquireSaveSession() {
     const boostLeft = boost ? Math.ceil((boost.until - now) / 1000) : 0
     const boostLabel = boost ? SHOP_BOOSTS[boost.id].name + ' · ' + boostLeft + ' s' : ''
     set('#shop-active', boostLabel)
+    set('#bonus-active', boost ? SHOP_BOOSTS[boost.id].name : 'Nessun bonus attivo')
+    set('#bonus-description', boost ? SHOP_BOOSTS[boost.id].description : 'Acquista un bonus nel Negozio per attivarlo.')
+    set('#bonus-timer', boost ? 'Tempo rimanente · ' + boostLeft + ' s' : '')
     set('#rv', '+' + formatRate(s.baseGps * shopMultiplier(sim, 'rocks', now)))
     set('#machine', s.machine)
     set('#unit', 'oro' + (s.shards > 0 ? ' · ' + formatGold(shardsAvailable(sim)) + ' ◆ (+' + s.shardBonus + '%)' : ''))
@@ -2767,7 +2770,7 @@ async function acquireSaveSession() {
         updateCatalogButton(shopButtons[id], label, item.name, Boolean(boost) || s.gold < price || saveStatus.conflict)
       }
     }
-    if (activePage === 2) {
+    if (activePage === 3) {
       const available = shardsAvailable(sim)
       set('#permanent-balance', 'Gemme disponibili · ' + formatGold(available) + ' ◆')
       for (const id of PERMANENT_IDS) {
@@ -3031,9 +3034,9 @@ async function acquireSaveSession() {
 
   const pageViewport = $('#page-viewport')
   const pageTrack = $('#page-track')
-  const pages = [$('#shop-page'), $('#mine-page'), $('#permanent-page')]
-  const pageButtons = [$('#show-shop'), $('#show-mine'), $('#show-permanent')]
-  let activePage = 1
+  const pages = [$('#shop-page'), $('#bonus-page'), $('#mine-page'), $('#permanent-page'), $('#league-page')]
+  const pageButtons = [$('#show-shop'), $('#show-bonus'), $('#show-mine'), $('#show-permanent'), $('#show-league')]
+  let activePage = 2
   let gesture = null
   let suppressClickUntil = 0
 
@@ -3050,7 +3053,7 @@ async function acquireSaveSession() {
       if (i !== next) pageButtons[i].removeAttribute('aria-current')
     }
     if (next === 0) set('#shop-status', '')
-    if (next === 2) set('#permanent-status', '')
+    if (next === 3) set('#permanent-status', '')
     render(snapshot(sim))
   }
 
@@ -3102,7 +3105,7 @@ async function acquireSaveSession() {
     if (!event.repeat && view) mine(view.w / 2, view.h / 2)
   })
   function mine(x, y) {
-    if (activePage !== 1 || document.hidden || sim.offline ||
+    if (activePage !== 2 || document.hidden || sim.offline ||
         saveStatus.conflict || releaseLock === null || !view) return
     const crits = sim.stats.crits
     const hit = tapSim(sim, x, y, view.w, view.h)
@@ -3133,10 +3136,10 @@ async function acquireSaveSession() {
     if (view && dt > 0) {
       step(sim, dt, view.w, view.h)
       if (sim.sfxFracture) {
-        if (activePage === 1) playFracture(sim.sfxFracture)
+        if (activePage === 2) playFracture(sim.sfxFracture)
         sim.sfxFracture = null
       }
-      if (activePage === 1) {
+      if (activePage === 2) {
         ctx.setTransform(view.dpr, 0, 0, view.dpr, 0, 0)
         drawScene(ctx, sim, view.w, view.h)
       }
