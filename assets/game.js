@@ -20,6 +20,11 @@ const PERMANENT_ABILITIES = {
     night: { name: "Turno di notte", description: "+15% oro in assenza", cost: 3, multiplier: 1.15 },
 };
 const PERMANENT_IDS = Object.keys(PERMANENT_ABILITIES);
+const SHOP_BOOSTS = {
+    rocks: { name: "Setaccio dorato", icon: "◆", label: "ROCCE", description: "+50% oro alla rottura", duration: 60, multiplier: 1.5, priceSeconds: 15, minimum: 20 },
+    taps: { name: "Guanti del minatore", icon: "✦", label: "TOCCHI", description: "×2 oro per tocco", duration: 45, multiplier: 2, priceSeconds: 8, minimum: 15 },
+};
+const SHOP_IDS = Object.keys(SHOP_BOOSTS);
 const PERMANENT_STYLE = {
   hand: { icon: '✦', label: 'ORO' },
   wheel: { icon: '⚙', label: 'RUOTA' },
@@ -196,7 +201,7 @@ function buyQty(id, level, gold, mode) {
 function rebirthGain(runGold) {
     return Math.floor(Math.pow(Math.max(0, runGold) / REBIRTH_DIV, REBIRTH_EXP));
 }
-/** Conviene rinascere quando i frammenti nuovi pareggiano quelli già posseduti (minimo 2). */
+/** Conviene rinascere quando le gemme nuove pareggiano quelle già possedute (minimo 2). */
 function rebirthWorth(runGold, shards) {
     return rebirthGain(runGold) >= Math.max(2, shards);
 }
@@ -443,6 +448,11 @@ function readAbilities(data) {
         }];
     }));
 }
+function readShopBoost(data, now = Date.now()) {
+    if (!SHOP_IDS.includes(data?.id)) return null;
+    const until = num(data.until, 0, now + SHOP_BOOSTS[data.id].duration * 1000);
+    return until > now ? { id: data.id, until } : null;
+}
 function defaultSave() {
     return {
         version: 1,
@@ -457,6 +467,7 @@ function defaultSave() {
         specialization: "none",
         abilities: readAbilities(),
         permanent: [],
+        shopBoost: null,
         stats: defaultStats(),
         collection: {},
         ach: [],
@@ -482,6 +493,7 @@ function sanitize(p) {
         specialization: SPECIALIZATIONS.includes(p.specialization) ? p.specialization : "none",
         abilities: readAbilities(p.abilities),
         permanent: p.permanent ?? [],
+        shopBoost: readShopBoost(p.shopBoost),
         stats: {
             rocks: Math.floor(num(p.stats?.rocks, 0)),
             geodes: Math.floor(num(p.stats?.geodes, 0)),
@@ -627,10 +639,32 @@ function currentSave(sim) {
         specialization: sim.specialization,
         abilities: readAbilities(sim.abilities),
         permanent: [...sim.permanent],
+        shopBoost: readShopBoost(sim.shopBoost),
         stats: { ...sim.stats },
         collection: { ...sim.collection },
         ach: [...sim.ach],
     };
+}
+function shopPrice(id, baseGps) {
+    const item = SHOP_BOOSTS[id];
+    return Math.max(item.minimum, Math.ceil(baseGps * item.priceSeconds));
+}
+function shopMultiplier(sim, id, now = Date.now()) {
+    return sim.shopBoost?.id === id && sim.shopBoost.until > now ? SHOP_BOOSTS[id].multiplier : 1;
+}
+function buyShopBoost(sim, id, now = Date.now()) {
+    if (!SHOP_IDS.includes(id) || saveStatus.conflict || readShopBoost(sim.shopBoost, now)) return false;
+    const price = shopPrice(id, theoreticalGps(sim));
+    if (sim.gold < price) return false;
+    const before = currentSave(sim);
+    const gold = before.gold - price;
+    const shopBoost = { id, until: now + SHOP_BOOSTS[id].duration * 1000 };
+    if (!writeSave({ ...before, gold, shopBoost }, { before })) return false;
+    sim.gold = gold;
+    sim.shopBoost = shopBoost;
+    sim.lastSeen = before.lastSeen;
+    sim.saveAcc = 0;
+    return true;
 }
 function buyPermanent(sim, id) {
     if (!PERMANENT_IDS.includes(id) || sim.permanent.includes(id) ||
@@ -663,6 +697,7 @@ function commitSave(sim, data, { repair = false, recovering = false } = {}) {
     sim.specialization = d.specialization ?? "none";
     sim.abilities = readAbilities(d.abilities);
     sim.permanent = [...(d.permanent ?? [])];
+    sim.shopBoost = readShopBoost(d.shopBoost);
     sim.levels = { ...d.levels };
     sim.rebirths = d.rebirths;
     sim.muted = d.muted;
@@ -1912,7 +1947,7 @@ function shatter(sim, rock, w, h) {
     const geodeGold = rock.forkGeode ? FORK_GEODE_REWARD : geode ? stats.geodeMul : 1;
     const gain = def.gold * stats.value * stats.shardMul *
         overcrushFor(rock.type, stats.dps, variant?.hardness) * breakGold *
-        specialtyGold(sim.specialization, rock.type, geodeGold);
+        specialtyGold(sim.specialization, rock.type, geodeGold) * shopMultiplier(sim, "rocks");
     earn(sim, gain);
     sim.stats.rocks++;
     recordMineral(sim, rock);
@@ -1991,6 +2026,7 @@ function createSim(reduced) {
         specialization: saved.specialization,
         abilities: saved.abilities,
         permanent: saved.permanent,
+        shopBoost: saved.shopBoost,
         stats: { ...saved.stats },
         collection: saved.collection,
         ach,
@@ -2154,7 +2190,7 @@ function tapSim(sim, x, y, w, h) {
     const stats = statsOf(sim);
     const cycle = rockCycle(active, stats.dps);
     const gain = ROCKS[active.type].gold * stats.value * stats.shardMul * TAP_GOLD * sim.combo *
-        (ROCK_VARIANTS[active.variant]?.tapGold ?? 1) * permanentMultiplier(sim, "hand");
+        (ROCK_VARIANTS[active.variant]?.tapGold ?? 1) * permanentMultiplier(sim, "hand") * shopMultiplier(sim, "taps");
     const boosted = abilityTime(sim, "multitap") > 0;
     if (boosted) sim.sessionUsage.boostedTaps++;
     const tapGold = boosted ? gain * ABILITIES.multitap.multiplier : gain;
@@ -2222,11 +2258,12 @@ function rebirth(sim, choice) {
         runGold: 0,
         levels: defaultSave().levels,
         shards: sim.shards + gain,
+        shopBoost: null,
         rebirths: sim.rebirths + 1,
         specialization: choice,
     };
     if (!commitSave(sim, data)) return false;
-    sim.banner = `Rinascita: +${gain} frammenti`;
+    sim.banner = `Rinascita: +${gain} ${gain === 1 ? "gemma" : "gemme"}`;
     sim.bannerT = 3.6;
     return true;
 }
@@ -2426,7 +2463,7 @@ function snapshot(sim) {
         offlineUpgrade,
         rebirthGoldToNext,
         gold: sim.gold,
-        gps: theoreticalGps(sim, stats),
+        baseGps: theoreticalGps(sim, stats),
         levels: { ...sim.levels },
         costs,
         lines: {
@@ -2573,38 +2610,58 @@ async function acquireSaveSession() {
     }
   }
 
-  const shopButtons = {}
-  const permanentRows = {}
-  for (const id of PERMANENT_IDS) {
-    const item = PERMANENT_ABILITIES[id]
-    const style = PERMANENT_STYLE[id]
+  function addCatalogItem(list, id, item, style, purchase) {
     const row = document.createElement('li')
     row.dataset.ability = id
     row.innerHTML = '<span class="ability-icon" aria-hidden="true">' + style.icon + '</span><div class="ability-copy"><div class="ability-heading"><strong>' + item.name + '</strong><span class="ability-tag">' + style.label + '</span></div><small>' + item.description + '</small></div>'
     const button = document.createElement('button')
     button.type = 'button'
-    button.onclick = () => {
-      const bought = buyPermanent(sim, id)
-      set('#shop-status', bought ? item.name + ' sbloccata.' : 'Acquisto non riuscito.')
-      render(snapshot(sim))
-    }
+    button.onclick = purchase
     row.appendChild(button)
-    $('#shop-items').appendChild(row)
-    shopButtons[id] = button
-    const permanentRow = document.createElement('li')
-    permanentRow.dataset.ability = id
-    permanentRow.innerHTML = '<span class="ability-icon" aria-hidden="true">' + style.icon + '</span><div class="ability-copy"><div class="ability-heading"><strong>' + item.name + '</strong><span class="ability-tag">' + style.label + '</span></div><small>' + item.description + '</small></div><span class="ability-state"></span>'
-    $('#permanent-items').appendChild(permanentRow)
-    permanentRows[id] = permanentRow
+    $(list).appendChild(row)
+    return button
+  }
+
+  const shopButtons = {}
+  for (const id of SHOP_IDS) {
+    const item = SHOP_BOOSTS[id]
+    const card = { ...item, description: item.description + ' · ' + item.duration + ' s' }
+    shopButtons[id] = addCatalogItem('#shop-items', id, card, item, () => {
+      const bought = buyShopBoost(sim, id)
+      set('#shop-status', bought ? item.name + ' · bonus attivato.' : 'Acquisto non riuscito.')
+      render(snapshot(sim))
+    })
+  }
+  const permanentButtons = {}
+  for (const id of PERMANENT_IDS) {
+    const item = PERMANENT_ABILITIES[id]
+    permanentButtons[id] = addCatalogItem('#permanent-items', id, item, PERMANENT_STYLE[id], () => {
+      const bought = buyPermanent(sim, id)
+      set('#permanent-status', bought ? item.name + ' sbloccata.' : 'Acquisto non riuscito.')
+      render(snapshot(sim))
+    })
+  }
+
+  function updateCatalogButton(button, label, name, disabled) {
+    if (button.textContent !== label) {
+      button.textContent = label
+      button.setAttribute('aria-label', name + ' · ' + label)
+    }
+    button.disabled = disabled
   }
 
   // Aggiornamento del DOM dallo stato della partita
   const set = (sel, t) => { const e = $(sel); if (e.textContent !== t) e.textContent = t }
   function render(s) {
     set('#gold', formatGold(s.gold))
-    set('#rv', '+' + formatRate(s.gps))
+    const now = Date.now()
+    const boost = readShopBoost(sim.shopBoost, now)
+    const boostLeft = boost ? Math.ceil((boost.until - now) / 1000) : 0
+    const boostLabel = boost ? SHOP_BOOSTS[boost.id].name + ' · ' + boostLeft + ' s' : ''
+    set('#shop-active', boostLabel)
+    set('#rv', '+' + formatRate(s.baseGps * shopMultiplier(sim, 'rocks', now)))
     set('#machine', s.machine)
-    set('#unit', 'oro' + (s.shards > 0 ? ' · ◆' + formatGold(shardsAvailable(sim)) + ' (+' + s.shardBonus + '%)' : ''))
+    set('#unit', 'oro' + (s.shards > 0 ? ' · ' + formatGold(shardsAvailable(sim)) + ' ◆ (+' + s.shardBonus + '%)' : ''))
     set('#vein', s.veinName)
     set('#next-vein', s.nextLabel)
     set('#next-levels', s.nextLevels)
@@ -2655,7 +2712,6 @@ async function acquireSaveSession() {
       for (const control of document.querySelectorAll('#foot button, #mute, #data, #dimport, #drecover'))
         if (control.id !== 'transfer') control.disabled = true
     }
-    const now = Date.now()
     for (const id of ABILITY_IDS) {
       const button = $('#' + id)
       const def = ABILITIES[id]
@@ -2687,31 +2743,31 @@ async function acquireSaveSession() {
     rb.className = s.rebirthWorth ? 'ready' : ''
     set('#reb', ready ? 'Rinasci +' + s.rebirthGain + '◆' : 'Rinasci da ' + formatGold(s.rebirthNeed))
     if (rebDialog.open) {
-      const fragmentLabel = s.rebirthGain === 1 ? 'frammento' : 'frammenti'
-      set('#reb-gain', '+' + formatGold(s.rebirthGain) + ' ◆ ' + fragmentLabel)
-      set('#reb-bonus', 'Bonus oro dai frammenti: +' + s.shardBonus + '% → +' + s.rebirthBonusAfter + '%')
-      set('#reb-next', 'Mancano ' + formatGold(s.rebirthGoldToNext) + ' oro del ciclo per 1 frammento in più.')
+      const gemLabel = s.rebirthGain === 1 ? 'gemma' : 'gemme'
+      set('#reb-gain', '+' + formatGold(s.rebirthGain) + ' ◆ ' + gemLabel)
+      set('#reb-bonus', 'Bonus oro dalle gemme: +' + s.shardBonus + '% → +' + s.rebirthBonusAfter + '%')
+      set('#reb-next', 'Mancano ' + formatGold(s.rebirthGoldToNext) + ' oro del ciclo per 1 gemma in più.')
       rebConfirm.disabled = !ready
     }
-    if (activePage !== 1) {
+    if (activePage === 0) {
+      set('#shop-balance', 'Oro disponibile · ' + formatGold(s.gold))
+      for (const id of SHOP_IDS) {
+        const item = SHOP_BOOSTS[id]
+        const price = shopPrice(id, s.baseGps)
+        const label = boost?.id === id ? boostLeft + ' s' : 'Compra · ' + formatGold(price) + ' oro'
+        updateCatalogButton(shopButtons[id], label, item.name, Boolean(boost) || s.gold < price || saveStatus.conflict)
+      }
+    }
+    if (activePage === 2) {
       const available = shardsAvailable(sim)
-      set('#shop-balance', 'Frammenti disponibili · ' + formatGold(available) + ' ◆')
+      set('#permanent-balance', 'Gemme disponibili · ' + formatGold(available) + ' ◆')
       for (const id of PERMANENT_IDS) {
-        const button = shopButtons[id]
         const item = PERMANENT_ABILITIES[id]
+        const button = permanentButtons[id]
         const owned = sim.permanent.includes(id)
-        const label = owned ? 'Sbloccata' : 'Acquista · ' + item.cost + ' ◆'
-        if (button.textContent !== label) {
-          button.textContent = label
-          button.setAttribute('aria-label', label + ' · ' + item.name)
-        }
-        button.disabled = owned || available < item.cost || saveStatus.conflict
-        const row = permanentRows[id]
-        const state = owned ? 'Attiva' : 'Da sbloccare'
-        if (row.lastElementChild.textContent !== state) {
-          row.dataset.owned = String(owned)
-          row.lastElementChild.textContent = state
-        }
+        button.parentElement.dataset.owned = String(owned)
+        const label = owned ? 'Attiva' : item.cost + (item.cost === 1 ? ' gemma' : ' gemme')
+        updateCatalogButton(button, label, item.name, owned || available < item.cost || saveStatus.conflict)
       }
     }
     if (!gdlg.hidden) renderGoals(s)
@@ -2985,6 +3041,7 @@ async function acquireSaveSession() {
       if (i !== next) pageButtons[i].removeAttribute('aria-current')
     }
     if (next === 0) set('#shop-status', '')
+    if (next === 2) set('#permanent-status', '')
     render(snapshot(sim))
   }
 
