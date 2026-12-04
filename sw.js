@@ -1,5 +1,5 @@
 const CACHE_PREFIX = 'graver-web-';
-const CACHE = CACHE_PREFIX + '0.7.19';
+const CACHE = CACHE_PREFIX + '0.7.20';
 const SHELL = [
   "./index.html",
   "./assets/game.css",
