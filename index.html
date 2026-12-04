@@ -55,9 +55,17 @@
 <div id="page-track">
  <div id="shop-page" class="game-page side-page" role="region" aria-labelledby="shop-title" inert>
   <div class="page-hero shop-hero"><span class="hero-icon" aria-hidden="true">◆</span><div class="hero-copy"><span class="eyebrow">Scorte della miniera</span><h2 id="shop-title">Negozio</h2><p id="shop-balance"></p></div></div>
-  <p class="intro">I bonus si attivano subito. Puoi usarne uno alla volta. Il timer continua a scorrere in assenza e il bonus vale solo mentre giochi.</p>
-  <ul id="shop-items" aria-label="Bonus temporanei da acquistare"></ul>
+  <p class="intro">Acquista con l'oro i bonus della miniera. Ogni bonus a tempo si attiva subito; puoi tenerne attivo uno alla volta.</p>
+  <ul id="shop-items" aria-label="Bonus da acquistare con oro"></ul>
   <p id="shop-status" role="status"></p>
+ </div>
+ <div id="bonus-page" class="game-page side-page" role="region" aria-labelledby="bonus-title" inert>
+  <div class="page-hero bonus-hero"><span class="hero-icon" aria-hidden="true">◷</span><div class="hero-copy"><span class="eyebrow">Effetti della miniera</span><h2 id="bonus-title">Bonus temporanei</h2><p id="bonus-summary">Controlla il bonus attivo e il tempo rimasto.</p></div></div>
+  <section class="bonus-status" aria-live="polite">
+   <span class="bonus-status-icon" aria-hidden="true">✦</span>
+   <div><p class="eyebrow">Stato attuale</p><h3 id="bonus-active">Nessun bonus attivo</h3><p id="bonus-description">Acquista un bonus nel Negozio per attivarlo.</p><p id="bonus-timer"></p></div>
+  </section>
+  <p class="intro">I bonus si attivano dal Negozio e valgono mentre giochi. Il timer continua a scorrere anche quando la pagina è chiusa.</p>
  </div>
  <div id="mine-page" class="game-page" role="region" aria-label="Miniera">
 <header>
@@ -103,12 +111,18 @@
   <ul id="permanent-items" aria-label="Abilità permanenti da acquistare con gemme"></ul>
   <p id="permanent-status" role="status"></p>
  </div>
+ <div id="league-page" class="game-page side-page" role="region" aria-labelledby="league-title" inert>
+  <div class="page-hero league-hero"><span class="hero-icon" aria-hidden="true">♜</span><div class="hero-copy"><span class="eyebrow">Prossimamente</span><h2 id="league-title">Lega</h2><p>In sviluppo</p></div></div>
+  <section class="league-placeholder"><span aria-hidden="true">⚒</span><h3>La lega arriverà più avanti</h3><p>Questa sezione è in preparazione.</p></section>
+ </div>
 </div>
 </div>
 <nav id="page-nav" aria-label="Schermate di GRAVER">
  <button id="show-shop" type="button" aria-controls="shop-page">Negozio</button>
+ <button id="show-bonus" type="button" aria-controls="bonus-page">Bonus temporanei</button>
  <button id="show-mine" type="button" aria-controls="mine-page" aria-current="page">Miniera</button>
  <button id="show-permanent" type="button" aria-controls="permanent-page">Abilità permanenti</button>
+ <button id="show-league" type="button" aria-controls="league-page">Lega</button>
 </nav>
 </main>
 
