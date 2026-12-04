@@ -18,6 +18,9 @@ const PERMANENT_ABILITIES = {
     hand: { name: "Mano esperta", description: "+10% oro dai tocchi", cost: 1, multiplier: 1.10 },
     wheel: { name: "Macina rinforzata", description: "+10% danno della ruota", cost: 2, multiplier: 1.10 },
     night: { name: "Turno di notte", description: "+15% oro in assenza", cost: 3, multiplier: 1.15 },
+    combo: { name: "Ritmo costante", description: "La combo dura 1 s invece di 0,8 s", cost: 2, multiplier: 1.25 },
+    ore: { name: "Crivello di precisione", description: "+12% oro quando frantumi una roccia", cost: 4, multiplier: 1.12 },
+    geode: { name: "Maestro delle geodi", description: "+20% oro dalle geodi frantumate", cost: 5, multiplier: 1.20 },
 };
 const PERMANENT_IDS = Object.keys(PERMANENT_ABILITIES);
 const SHOP_BOOSTS = {
@@ -29,6 +32,9 @@ const PERMANENT_STYLE = {
   hand: { icon: '✦', label: 'ORO' },
   wheel: { icon: '⚙', label: 'RUOTA' },
   night: { icon: '☾', label: 'OFFLINE' },
+  combo: { icon: '↻', label: 'COMBO' },
+  ore: { icon: '⛏', label: 'ROCCE' },
+  geode: { icon: '◇', label: 'GEODI' },
 };
 function shardsAvailable(save) {
     return save.shards - save.permanent.reduce((spent, id) => spent + PERMANENT_ABILITIES[id].cost, 0);
@@ -257,6 +263,8 @@ const ROCK_DISTRIBUTIONS = VEINS.map((_, vein) => {
 const VARIANT_CHANCE = 0.20;
 function theoreticalGps(sim, stats = statsOf(sim)) {
     const vein = veinIndex(sumLevels(sim.levels));
+    const oreBonus = permanentMultiplier(sim, "ore");
+    const geodeBonus = permanentMultiplier(sim, "geode");
     let expectedGold = 0;
     let expectedTime = 0;
     function accumulate(type, weight, variant, extraTime = 0) {
@@ -264,9 +272,9 @@ function theoreticalGps(sim, stats = statsOf(sim)) {
         const hardness = variant?.hardness ?? 1;
         const cycle = Math.max(rock.hp * hardness / stats.dps, MIN_CYCLE);
         const baseReward = specialtyGold(sim.specialization, type);
-        const geodeReward = specialtyGold(sim.specialization, type, stats.geodeMul);
+        const geodeReward = specialtyGold(sim.specialization, type, stats.geodeMul) * geodeBonus;
         const averageReward = baseReward + stats.luckChance * (geodeReward - baseReward);
-        expectedGold += weight * rock.gold * stats.value * stats.shardMul *
+        expectedGold += weight * rock.gold * stats.value * stats.shardMul * oreBonus *
             (variant?.breakGold ?? 1) * overcrushFor(type, stats.dps, hardness) * averageReward;
         expectedTime += weight * (cycle + extraTime);
     }
@@ -1947,7 +1955,8 @@ function shatter(sim, rock, w, h) {
     const geodeGold = rock.forkGeode ? FORK_GEODE_REWARD : geode ? stats.geodeMul : 1;
     const gain = def.gold * stats.value * stats.shardMul *
         overcrushFor(rock.type, stats.dps, variant?.hardness) * breakGold *
-        specialtyGold(sim.specialization, rock.type, geodeGold) * shopMultiplier(sim, "rocks");
+        specialtyGold(sim.specialization, rock.type, geodeGold) * permanentMultiplier(sim, "ore") *
+        (geode ? permanentMultiplier(sim, "geode") : 1) * shopMultiplier(sim, "rocks");
     earn(sim, gain);
     sim.stats.rocks++;
     recordMineral(sim, rock);
@@ -2186,7 +2195,7 @@ function tapSim(sim, x, y, w, h) {
         return false;
     sim.tapCd = TAP_COOLDOWN;
     sim.combo = Math.min(COMBO_MAX, (sim.comboT > 0 ? sim.combo : 1) + COMBO_STEP);
-    sim.comboT = COMBO_WINDOW;
+    sim.comboT = COMBO_WINDOW * permanentMultiplier(sim, "combo");
     const stats = statsOf(sim);
     const cycle = rockCycle(active, stats.dps);
     const gain = ROCKS[active.type].gold * stats.value * stats.shardMul * TAP_GOLD * sim.combo *
@@ -2474,7 +2483,7 @@ function snapshot(sim) {
             speed: `${stats.rps.toLocaleString("it-IT", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} giri/s`,
             size: `${stats.teeth} denti`,
             value: `×${stats.value.toLocaleString("it-IT", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`,
-            luck: `${Math.round(stats.luckChance * 100)}% geodi ×${stats.geodeMul.toLocaleString("it-IT", { maximumFractionDigits: 1 })}`,
+            luck: `${Math.round(stats.luckChance * 100)}% geodi ×${(stats.geodeMul * permanentMultiplier(sim, "geode")).toLocaleString("it-IT", { maximumFractionDigits: 1 })}`,
         },
         vein,
         veinName: VEINS[vein].vein,
@@ -3173,4 +3182,5 @@ async function acquireSaveSession() {
   render(snapshot(sim))
   if (running) raf = requestAnimationFrame(frame)
 })()
+
 
