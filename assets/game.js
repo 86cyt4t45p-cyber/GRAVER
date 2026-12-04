@@ -26,6 +26,9 @@ const PERMANENT_IDS = Object.keys(PERMANENT_ABILITIES);
 const SHOP_BOOSTS = {
     rocks: { name: "Setaccio dorato", icon: "◆", label: "ROCCE", description: "+50% oro alla rottura", duration: 60, multiplier: 1.5, priceSeconds: 15, minimum: 20 },
     taps: { name: "Guanti del minatore", icon: "✦", label: "TOCCHI", description: "×2 oro per tocco", duration: 45, multiplier: 2, priceSeconds: 8, minimum: 15 },
+    gold: { name: "Turno extra", icon: "✦", label: "ORO", description: "×2 oro da rocce e tocchi", duration: 30, multiplier: 2, priceSeconds: 20, minimum: 40 },
+    wheel: { name: "Scatto della ruota", icon: "⚙", label: "VELOCITÀ", description: "×1,4 velocità di rottura", duration: 20, multiplier: 1.4, priceSeconds: 18, minimum: 35 },
+    geologist: { name: "Geologo in visita", icon: "◇", label: "GEODI", description: "Raddoppia la probabilità di trovare una geode", duration: 25, multiplier: 2, priceSeconds: 18, minimum: 35 },
 };
 const SHOP_IDS = Object.keys(SHOP_BOOSTS);
 const PERMANENT_STYLE = {
@@ -232,8 +235,9 @@ function machineStats(levels, shards, achBonus) {
 function statsOf(sim) {
     const stats = machineStats(sim.levels, sim.shards, sim.achBonus);
     const wheel = permanentMultiplier(sim, "wheel");
-    stats.dmg *= wheel;
-    stats.dps *= wheel;
+    const shopWheel = shopMultiplier(sim, "wheel");
+    stats.dmg *= wheel * shopWheel;
+    stats.dps *= wheel * shopWheel;
     return stats;
 }
 function rockCycle(rock, dps) {
@@ -1949,14 +1953,16 @@ function earn(sim, gain) {
 function shatter(sim, rock, w, h) {
     const stats = statsOf(sim);
     const def = ROCKS[rock.type];
-    const geode = rock.forkGeode || Math.random() < stats.luckChance;
+    const geodeMultiplier = shopMultiplier(sim, "geologist");
+    const geodeChance = Math.min(LUCK_MAX, Math.max(stats.luckChance, geodeMultiplier > 1 ? 0.04 : 0) * geodeMultiplier);
+    const geode = rock.forkGeode || Math.random() < geodeChance;
     const variant = ROCK_VARIANTS[rock.variant];
     const breakGold = rock.forkGeode ? 1 : variant?.breakGold ?? 1;
     const geodeGold = rock.forkGeode ? FORK_GEODE_REWARD : geode ? stats.geodeMul : 1;
     const gain = def.gold * stats.value * stats.shardMul *
         overcrushFor(rock.type, stats.dps, variant?.hardness) * breakGold *
         specialtyGold(sim.specialization, rock.type, geodeGold) * permanentMultiplier(sim, "ore") *
-        (geode ? permanentMultiplier(sim, "geode") : 1) * shopMultiplier(sim, "rocks");
+        (geode ? permanentMultiplier(sim, "geode") : 1) * shopMultiplier(sim, "rocks") * shopMultiplier(sim, "gold");
     earn(sim, gain);
     sim.stats.rocks++;
     recordMineral(sim, rock);
@@ -2199,7 +2205,7 @@ function tapSim(sim, x, y, w, h) {
     const stats = statsOf(sim);
     const cycle = rockCycle(active, stats.dps);
     const gain = ROCKS[active.type].gold * stats.value * stats.shardMul * TAP_GOLD * sim.combo *
-        (ROCK_VARIANTS[active.variant]?.tapGold ?? 1) * permanentMultiplier(sim, "hand") * shopMultiplier(sim, "taps");
+        (ROCK_VARIANTS[active.variant]?.tapGold ?? 1) * permanentMultiplier(sim, "hand") * shopMultiplier(sim, "taps") * shopMultiplier(sim, "gold");
     const boosted = abilityTime(sim, "multitap") > 0;
     if (boosted) sim.sessionUsage.boostedTaps++;
     const tapGold = boosted ? gain * ABILITIES.multitap.multiplier : gain;
@@ -2671,7 +2677,7 @@ async function acquireSaveSession() {
     set('#bonus-active', boost ? SHOP_BOOSTS[boost.id].name : 'Nessun bonus attivo')
     set('#bonus-description', boost ? SHOP_BOOSTS[boost.id].description : 'Acquista un bonus nel Negozio per attivarlo.')
     set('#bonus-timer', boost ? 'Tempo rimanente · ' + boostLeft + ' s' : '')
-    set('#rv', '+' + formatRate(s.baseGps * shopMultiplier(sim, 'rocks', now)))
+    set('#rv', '+' + formatRate(s.baseGps * shopMultiplier(sim, 'rocks', now) * shopMultiplier(sim, 'gold', now)))
     set('#machine', s.machine)
     set('#unit', 'oro' + (s.shards > 0 ? ' · ' + formatGold(shardsAvailable(sim)) + ' ◆ (+' + s.shardBonus + '%)' : ''))
     set('#vein', s.veinName)
