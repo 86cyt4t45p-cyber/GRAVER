@@ -35,6 +35,8 @@ for (const [width, height] of [[320,480],[320,568],[390,844]]) {
         page.on('pageerror', error => errors.push(error.message));
         await page.goto(url);
         await expect(page.locator('[data-upgrade=power]')).toBeVisible();
+        await select(page,'bonus');
+        await select(page,'mine');
         const original = await page.locator('#box').boundingBox();
         for (const [level, name] of [[12,'rame'],[32,'ferro'],[180,'solare'],[188,'eterea']]) {
             await page.evaluate(level => {
@@ -42,6 +44,9 @@ for (const [width, height] of [[320,480],[320,568],[390,844]]) {
                 singleton.specialization = 'rare';
                 if (level === 32) singleton.forkUntil = singleton.time + 60;
             }, level);
+            await select(page,'bonus');
+            await select(page,'mine');
+            expect(errors).toEqual([]);
             await expect(page.locator('#vein')).toContainText(name);
             const box = await page.locator('#box').boundingBox();
             expect(Math.abs(original.y - box.y)).toBeLessThan(1);
