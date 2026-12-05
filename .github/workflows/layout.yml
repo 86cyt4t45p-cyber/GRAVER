@@ -1,0 +1,23 @@
+name: GRAVER 0.7.27 fixed layout
+on:
+  push:
+    branches: [graver-v0.7.27-preview]
+permissions:
+  contents: read
+jobs:
+  layout:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+      - run: npm install --no-package-lock --no-save @playwright/test@1
+      - run: npx playwright install --with-deps webkit
+      - run: npx playwright test preview-tests/layout.spec.mjs --browser=webkit
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: graver-fixed-layout
+          path: test-results/
+          if-no-files-found: ignore
