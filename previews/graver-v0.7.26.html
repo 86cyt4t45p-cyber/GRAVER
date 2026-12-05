@@ -748,6 +748,7 @@ function claimContract(sim, id) {
     data.lifetime = Math.min(GOLD_LIMIT, sim.lifetime + item.reward);
     data.runGold = Math.min(GOLD_LIMIT, sim.runGold + item.reward);
     data.contracts.claimed.push(id);
+    data.contracts = readContracts(data.contracts);
     if (!writeSave(data)) return false;
     sim.gold = data.gold;
     sim.lifetime = data.lifetime;
