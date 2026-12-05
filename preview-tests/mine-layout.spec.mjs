@@ -21,12 +21,12 @@ async function select(page, name) {
 async function fit(page, parent, selector) {
     const fits = await page.locator(parent).evaluate((panel, selector) => {
         const bounds = panel.getBoundingClientRect();
-        return [...panel.querySelectorAll(selector)].filter(el => el.getClientRects().length).every(el => {
+        return [...panel.querySelectorAll(selector)].filter(el => el.getClientRects().length).flatMap(el => {
             const rect = el.getBoundingClientRect();
-            return rect.top >= bounds.top - 2 && rect.bottom <= bounds.bottom + 2;
+            return rect.top >= bounds.top - 2 && rect.bottom <= bounds.bottom + 2 ? [] : [{tag:el.id||el.className,top:rect.top,bottom:rect.bottom,limit:bounds.bottom}];
         });
     },selector);
-    expect(fits).toBe(true);
+    expect(fits).toEqual([]);
 }
 for (const [width, height] of [[320,480],[320,568],[390,844]]) {
     test('layout fisso ' + width + '×' + height, async ({page},info) => {

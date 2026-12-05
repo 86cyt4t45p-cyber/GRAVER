@@ -441,6 +441,12 @@ main,#page-viewport,.game-page{overflow:clip;min-height:0}
 #foot button{padding:4px 0}
 @media(min-height:760px){#mine-page{--mine-header:205px;--mine-footer:154px}#mine-page header{grid-template-rows:42px 28px 5px 25px 33px 52px;font-size:14px}#mine-context{font-size:11px}#ups button{min-height:37px}}
 @media(max-height:520px){#mine-page{--mine-header:179px;--mine-footer:122px}#mine-page header{grid-template-rows:34px 22px 4px 22px 29px 49px;gap:2px;padding:4px 7px}#ups button{min-height:27px}#foot button{padding:3px 0}#page-nav button{min-height:36px}}
+#mine-page>section{display:grid;grid-template-rows:minmax(0,1fr) 25px;gap:3px;padding:3px 6px;overflow:clip}
+#mine-page #ups{min-height:0;grid-template-rows:repeat(3,minmax(0,1fr))}
+#mine-page #ups button{height:100%;min-height:0;overflow:hidden;padding:1px 5px}
+#mine-page #ups button .r,#mine-page #ups button .r2{min-height:0;line-height:1.04}
+#mine-page #foot{min-height:0;margin:0;padding:1px 0 0}
+#mine-page #foot button{padding:1px 0}
 </style>
 
 </head>
