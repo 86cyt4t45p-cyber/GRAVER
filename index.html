@@ -1,10 +1,10 @@
 <!doctype html>
-<!-- GRAVER V0.7.20 -->
+<!-- GRAVER V0.7.21 -->
 <html lang="it">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>GRAVER V0.7.20 · Miniera e abilità</title>
+<title>GRAVER V0.7.21 · Miniera e abilità</title>
 <meta name="theme-color" content="#14110e">
 <meta name="apple-mobile-web-app-title" content="GRAVER">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -19,7 +19,7 @@
 <dialog id="museum" aria-labelledby="museum-title"><div class="museum-card"><header><h2 id="museum-title">Museo dei minerali</h2><p id="museum-progress"></p></header><ul id="museum-list"></ul><footer><button id="museum-close" type="button" autofocus>Chiudi museo</button></footer></div></dialog>
 <div id="rot">Ruota il telefono in verticale per giocare</div>
 <div id="dlg" hidden><div class="card">
- <p class="k">Salvataggio · V0.7.20</p>
+ <p class="k">Salvataggio · V0.7.21</p>
  <h2>Salva o carica la partita</h2>
  <p>Salva un file di partita oppure copia il codice. Per riprendere, carica il file o incolla il codice e premi Importa.</p>
  <textarea id="code" rows="4" spellcheck="false" aria-label="Codice della partita"></textarea>
@@ -34,7 +34,7 @@
   <button id="dclose" type="button">Chiudi</button>
  </div>
 </div></div>
-<div id="gdlg" hidden><div class="card"><p class="k">Obiettivi · V0.7.20</p><h2 id="gh">0</h2><p id="gb"></p><p id="gs"></p><p id="g-session" hidden></p><ul id="glist"></ul><div class="btns"><button id="museum-open" type="button">Museo dei minerali</button><button id="gclose" type="button">Chiudi</button></div></div></div>
+<div id="gdlg" hidden><div class="card"><p class="k">Obiettivi · V0.7.21</p><h2 id="gh">0</h2><p id="gb"></p><p id="gs"></p><p id="g-session" hidden></p><ul id="glist"></ul><div class="btns"><button id="museum-open" type="button">Museo dei minerali</button><button id="gclose" type="button">Chiudi</button></div></div></div>
 <dialog id="reb-dialog" class="card" aria-labelledby="reb-title">
  <h2 id="reb-title">Rinascita</h2>
  <p id="reb-gain"></p>
@@ -55,13 +55,21 @@
 <div id="page-track">
  <div id="shop-page" class="game-page side-page" role="region" aria-labelledby="shop-title" inert>
   <div class="page-hero shop-hero"><span class="hero-icon" aria-hidden="true">◆</span><div class="hero-copy"><span class="eyebrow">Scorte della miniera</span><h2 id="shop-title">Negozio</h2><p id="shop-balance"></p></div></div>
-  <p class="intro">I bonus si attivano subito. Puoi usarne uno alla volta. Il timer continua a scorrere in assenza e il bonus vale solo mentre giochi.</p>
-  <ul id="shop-items" aria-label="Bonus temporanei da acquistare"></ul>
+  <p class="intro">Acquista con l'oro i bonus della miniera. Ogni bonus a tempo si attiva subito; puoi tenerne attivo uno alla volta.</p>
+  <ul id="shop-items" aria-label="Bonus da acquistare con oro"></ul>
   <p id="shop-status" role="status"></p>
+ </div>
+ <div id="bonus-page" class="game-page side-page" role="region" aria-labelledby="bonus-title" inert>
+  <div class="page-hero bonus-hero"><span class="hero-icon" aria-hidden="true">◷</span><div class="hero-copy"><span class="eyebrow">Effetti della miniera</span><h2 id="bonus-title">Bonus temporanei</h2><p id="bonus-summary">Controlla il bonus attivo e il tempo rimasto.</p></div></div>
+  <section class="bonus-status" aria-live="polite">
+   <span class="bonus-status-icon" aria-hidden="true">✦</span>
+   <div><p class="eyebrow">Stato attuale</p><h3 id="bonus-active">Nessun bonus attivo</h3><p id="bonus-description">Acquista un bonus nel Negozio per attivarlo.</p><p id="bonus-timer"></p></div>
+  </section>
+  <p class="intro">I bonus si attivano dal Negozio e valgono mentre giochi. Il timer continua a scorrere anche quando la pagina è chiusa.</p>
  </div>
  <div id="mine-page" class="game-page" role="region" aria-label="Miniera">
 <header>
- <div class="row"><div style="min-width:0"><h1 class="game-title"><img src="./assets/icons/graver-192.png" width="32" height="32" alt=""><span>GRAVER <small>V0.7.20</small></span></h1><p class="sub" id="machine">Mulino arrugginito</p></div><div class="tools"><button id="gbtn" type="button" aria-label="Obiettivi e museo"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg></button><button id="data" type="button" aria-label="Salva partita" title="Salva partita"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><path d="M17 21v-8H7v8M7 3v5h8"/></svg></button><button id="mute" type="button">Attiva audio</button></div></div>
+ <div class="row"><div style="min-width:0"><h1 class="game-title"><img src="./assets/icons/graver-192.png" width="32" height="32" alt=""><span>GRAVER <small>V0.7.21</small></span></h1><p class="sub" id="machine">Mulino arrugginito</p></div><div class="tools"><button id="gbtn" type="button" aria-label="Obiettivi e museo"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg></button><button id="data" type="button" aria-label="Salva partita" title="Salva partita"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><path d="M17 21v-8H7v8M7 3v5h8"/></svg></button><button id="mute" type="button">Attiva audio</button></div></div>
  <div class="row money"><div><p id="gold">0</p><p class="sub" id="unit">oro</p></div><div><p id="rate"><span id="rv">+0,0</span><small>/s</small></p> <p class="sub" id="vein" style="text-align:right">Vena di pietra</p></div></div>
  <div class="track" role="progressbar" aria-label="Progressione delle vene"><div id="bar" style="width:0%"></div></div>
  <p id="next"><span id="next-vein"></span><span id="next-levels"></span></p>
@@ -103,14 +111,21 @@
   <ul id="permanent-items" aria-label="Abilità permanenti da acquistare con gemme"></ul>
   <p id="permanent-status" role="status"></p>
  </div>
+ <div id="league-page" class="game-page side-page" role="region" aria-labelledby="league-title" inert>
+  <div class="page-hero league-hero"><span class="hero-icon" aria-hidden="true">♜</span><div class="hero-copy"><span class="eyebrow">Prossimamente</span><h2 id="league-title">Lega</h2><p>In sviluppo</p></div></div>
+  <section class="league-placeholder"><span aria-hidden="true">⚒</span><h3>La lega arriverà più avanti</h3><p>Questa sezione è in preparazione.</p></section>
+ </div>
 </div>
 </div>
 <nav id="page-nav" aria-label="Schermate di GRAVER">
  <button id="show-shop" type="button" aria-controls="shop-page">Negozio</button>
+ <button id="show-bonus" type="button" aria-controls="bonus-page">Bonus temporanei</button>
  <button id="show-mine" type="button" aria-controls="mine-page" aria-current="page">Miniera</button>
  <button id="show-permanent" type="button" aria-controls="permanent-page">Abilità permanenti</button>
+ <button id="show-league" type="button" aria-controls="league-page">Lega</button>
 </nav>
 </main>
 
 </body>
 </html>
+

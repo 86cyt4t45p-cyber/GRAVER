@@ -1,5 +1,5 @@
 const CACHE_PREFIX = 'graver-web-';
-const CACHE = CACHE_PREFIX + '0.7.20';
+const CACHE = CACHE_PREFIX + '0.7.21';
 const SHELL = [
   "./index.html",
   "./assets/game.css",
@@ -41,3 +41,4 @@ self.addEventListener('fetch', event => {
     (await cache.match(key)) || fetch(request)
   ));
 });
+

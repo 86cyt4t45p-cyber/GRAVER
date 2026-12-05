@@ -149,3 +149,31 @@ test('Rendimento medio ponderato per durata e distribuzione reale', () => {
         }
     `);
 });
+
+
+test('Le nuove abilità permanenti consumano gemme e restano dopo la rinascita', () => {
+    run(`
+        const previous = defaultSave();
+        previous.shards = 15;
+        previous.permanent = ['hand'];
+        previous.runGold = 1e15;
+        previous.levels.luck = 10;
+        records.set(SAVE_KEY, JSON.stringify(previous));
+        const sim = createSim(true);
+        const base = theoreticalGps(sim);
+        if (!buyPermanent(sim, 'combo') || !buyPermanent(sim, 'ore') || !buyPermanent(sim, 'geode'))
+            throw Error('Acquisto di una nuova abilità rifiutato');
+        if (buyPermanent(sim, 'geode') || shardsAvailable(sim) !== 3 || sim.gold !== previous.gold)
+            throw Error('Costo in gemme o acquisto duplicato errato');
+        if (theoreticalGps(sim) <= base * 1.12)
+            throw Error('La produzione non include il bonus sulle geodi');
+        const rock = activeRock(sim);
+        rock.pos = 0.2;
+        if (!tapSim(sim, 0, 0, 100, 100) || sim.comboT !== 1)
+            throw Error('La combo non dura un secondo');
+        if (decodeSave(exportSave(sim))?.permanent.length !== 4)
+            throw Error('Le abilità non sono esportate');
+        if (!rebirth(sim, 'steady') || loadSave().permanent.length !== 4)
+            throw Error('Le abilità non sopravvivono alla rinascita');
+    `);
+});
