@@ -1,5 +1,5 @@
 const CACHE_PREFIX = 'graver-web-';
-const CACHE = CACHE_PREFIX + '0.7.21';
+const CACHE = CACHE_PREFIX + '0.7.21-nav-fix1';
 const SHELL = [
   "./index.html",
   "./assets/game.css",
@@ -18,14 +18,14 @@ const shellUrls = new Set(SHELL.map(file => new URL(file, scope).href));
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE).then(cache =>
     cache.addAll(SHELL.map(file => new Request(new URL(file, scope), { cache: 'reload' })))
-  ));
+  ).then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', event => {
   event.waitUntil(caches.keys().then(keys => Promise.all(
     keys.filter(key => key.startsWith(CACHE_PREFIX) && key !== CACHE)
       .map(key => caches.delete(key))
-  )));
+  )).then(() => self.clients.claim()));
 });
 
 self.addEventListener('fetch', event => {
