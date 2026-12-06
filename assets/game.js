@@ -1094,7 +1094,7 @@ function drawCavernBackdrop(ctx, w, h, vein, time) {
     ctx.fillRect(0, 0, w, h);
 
     const glow = ctx.createRadialGradient(w * 0.5, h * 0.32, 1, w * 0.5, h * 0.42, Math.max(w, h) * 0.72);
-    glow.addColorStop(0, `rgba(${theme.glow}, 0.17)`);
+    glow.addColorStop(0, `rgba(${theme.glow}, 0.08)`);
     glow.addColorStop(0.55, `rgba(${theme.glow}, 0.045)`);
     glow.addColorStop(1, `rgba(${theme.glow}, 0)`);
     ctx.fillStyle = glow;
@@ -1504,17 +1504,33 @@ function drawWheel(ctx, sim, layout, metal, press, onlyBottom) {
     ctx.translate(cx, cy + press);
     ctx.rotate(sim.angle);
     if (!onlyBottom) {
-        const disc = ctx.createRadialGradient(-R * 0.28, -R * 0.32, R * 0.08, 0, 0, R * 0.78);
-        disc.addColorStop(0, metal.hi);
-        disc.addColorStop(0.55, metal.mid);
-        disc.addColorStop(1, metal.low);
-        ctx.fillStyle = disc;
+        ctx.fillStyle = metal.mid;
         ctx.beginPath();
         ctx.arc(0, 0, R * 0.7, 0, TAU);
         ctx.fill();
-        ctx.lineWidth = Math.max(6, R * 0.07);
+        ctx.lineWidth = Math.max(5, R * 0.075);
+        ctx.strokeStyle = metal.low;
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.arc(0, 0, R * 0.62, 0, TAU);
+        ctx.lineWidth = Math.max(1.5, R * 0.018);
         ctx.strokeStyle = metal.rim;
         ctx.stroke();
+        // Five recessed steel panels, fixed to the rotating wheel.
+        for (let i = 0; i < 5; i++) {
+            const a = i * TAU / 5;
+            ctx.save();
+            ctx.rotate(a);
+            ctx.fillStyle = metal.low;
+            ctx.beginPath();
+            ctx.moveTo(R * 0.22, -R * 0.06);
+            ctx.lineTo(R * 0.49, -R * 0.19);
+            ctx.lineTo(R * 0.55, -R * 0.08);
+            ctx.lineTo(R * 0.29, R * 0.05);
+            ctx.closePath();
+            ctx.fill();
+            ctx.restore();
+        }
         ctx.strokeStyle = metal.spoke;
         ctx.lineWidth = Math.max(3, R * 0.035);
         ctx.beginPath();
@@ -1555,11 +1571,26 @@ function drawWheel(ctx, sim, layout, metal, press, onlyBottom) {
             ctx.quadraticCurveTo(tw * 0.55, tip, tw * 0.45, R * 0.9);
             ctx.fill();
         }
-        ctx.fillStyle = grd;
-        round(ctx, -tw / 2, R * 0.58, tw, R * 0.4, Math.min(5, tw * 0.35));
+        ctx.fillStyle = burning ? grd : metal.tooth;
+        ctx.beginPath();
+        ctx.moveTo(-tw * 0.55, R * 0.58);
+        ctx.lineTo(tw * 0.55, R * 0.58);
+        ctx.lineTo(tw * 0.39, R * 0.93);
+        ctx.lineTo(tw * 0.12, R * 0.99);
+        ctx.lineTo(-tw * 0.39, R * 0.95);
+        ctx.closePath();
         ctx.fill();
-        ctx.fillStyle = "rgba(255,255,255,0.35)";
-        ctx.fillRect(-tw / 2 + 1, R * 0.62, Math.max(1.5, tw * 0.16), R * 0.22);
+        ctx.strokeStyle = metal.low;
+        ctx.lineWidth = Math.max(1, R * 0.012);
+        ctx.stroke();
+        ctx.fillStyle = burning ? "#ffb46d" : metal.toothHi;
+        ctx.beginPath();
+        ctx.moveTo(-tw * 0.43, R * 0.61);
+        ctx.lineTo(-tw * 0.21, R * 0.61);
+        ctx.lineTo(-tw * 0.12, R * 0.94);
+        ctx.lineTo(-tw * 0.31, R * 0.92);
+        ctx.closePath();
+        ctx.fill();
         ctx.restore();
     }
     ctx.restore();
@@ -1587,7 +1618,7 @@ function drawHubCap(ctx, layout, metal, press, angle) {
     ctx.arc(0, 0, R * 0.7, 0, TAU);
     ctx.clip();
     const sheen = ctx.createRadialGradient(-R * 0.25, -R * 0.38, 0, 0, 0, R * 0.9);
-    sheen.addColorStop(0, "rgba(255,248,230,0.28)");
+    sheen.addColorStop(0, "rgba(255,248,230,0.07)");
     sheen.addColorStop(0.45, "rgba(255,255,255,0)");
     ctx.fillStyle = sheen;
     ctx.fillRect(-R, -R, R * 2, R * 2);
@@ -1617,23 +1648,33 @@ function drawRocks(ctx, sim, layout, h) {
             ctx.shadowBlur = 12;
         }
         traceRock(ctx, rock.seed, rad, look.prism);
-        const g = ctx.createRadialGradient(-rad * 0.3, -rad * 0.35, rad * 0.1, 0, 0, rad);
-        g.addColorStop(0, look.lite);
-        g.addColorStop(0.45, look.base);
-        g.addColorStop(1, look.dark);
-        ctx.fillStyle = g;
+        ctx.fillStyle = look.base;
         ctx.fill();
         ctx.shadowBlur = 0;
         ctx.shadowColor = "transparent";
         ctx.save();
         traceRock(ctx, rock.seed, rad, look.prism);
         ctx.clip();
-        ctx.globalAlpha = 0.45;
-        ctx.fillStyle = look.spec;
+        // Angular faces instead of a glossy spherical highlight.
+        ctx.fillStyle = look.lite;
         ctx.beginPath();
-        ctx.ellipse(-rad * 0.22, -rad * 0.28, rad * 0.38, rad * 0.24, -0.5, 0, TAU);
+        ctx.moveTo(-rad, -rad * 0.5);
+        ctx.lineTo(-rad * 0.18, -rad);
+        ctx.lineTo(rad * 0.27, -rad * 0.36);
+        ctx.lineTo(-rad * 0.12, rad * 0.1);
+        ctx.lineTo(-rad * 0.78, rad * 0.25);
+        ctx.closePath();
         ctx.fill();
-        ctx.globalAlpha = 1;
+        ctx.fillStyle = look.dark;
+        ctx.beginPath();
+        ctx.moveTo(-rad * 0.78, rad * 0.25);
+        ctx.lineTo(-rad * 0.12, rad * 0.1);
+        ctx.lineTo(rad * 0.27, -rad * 0.36);
+        ctx.lineTo(rad, -rad * 0.1);
+        ctx.lineTo(rad * 0.8, rad);
+        ctx.lineTo(-rad * 0.55, rad);
+        ctx.closePath();
+        ctx.fill();
         if (look.patina) {
             ctx.fillStyle = "#2f8f78";
             ctx.globalAlpha = 0.65;
@@ -3191,5 +3232,4 @@ async function acquireSaveSession() {
   render(snapshot(sim))
   if (running) raf = requestAnimationFrame(frame)
 })()
-
 
