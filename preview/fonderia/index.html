@@ -1,10 +1,10 @@
 <!doctype html>
-<!-- GRAVER V0.7.23 -->
+<!-- GRAVER V0.7.24 -->
 <html lang="it">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>GRAVER V0.7.23 · Fonderia</title>
+<title>GRAVER V0.7.24 · Officina della ruota</title>
 <meta name="theme-color" content="#202522">
 <meta name="apple-mobile-web-app-title" content="GRAVER">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -257,7 +257,7 @@ button:focus-visible,textarea:focus-visible{outline:2px solid #a4ffea;outline-of
 #shop-active:empty{display:none}
 
 
-/* V0.7.23 — Officina: matte steel, enamel controls, restrained colour. */
+/* V0.7.24 — Officina: matte steel, enamel controls, restrained colour. */
 :root{--bg:#202522;--deep:#151916;--surface:#2a302c;--surface2:#343b35;--fg:#f0eee3;--muted:#b9c0b5;--gold:#e7b54f;--gold2:#f4d18a;--line:#485149;--display:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
 body{font-family:var(--display);background:var(--deep)}
 main{background:var(--bg)}
@@ -376,6 +376,39 @@ button:focus-visible,textarea:focus-visible,#c:focus-visible,#fork button:focus-
 @media(max-width:375px){#page-nav button{font-size:9px}.game-title img{width:20px;height:20px}#mine-page h1{font-size:17px}}
 @media(prefers-reduced-motion:reduce){#page-track{transition:none}}
 
+/* Officina: shared Fonderia materials, compact phone layout */
+#workshop-page{padding:10px 12px 18px}
+.work-head{display:flex;justify-content:space-between;align-items:end;margin:0 0 8px;gap:8px}
+.work-head .eyebrow{margin:0 0 2px;color:#c0cbc8}
+.work-head h2{line-height:1;font-size:26px;margin:0}
+.work-tag{font:650 10px/1 ui-monospace,monospace;letter-spacing:.11em;color:#e4c48f;border:1px solid #6f6147;padding:6px;white-space:nowrap}
+.work-preview{margin:0;border:1px solid #495653;border-radius:4px;overflow:hidden;background:#151e20}
+#workshop-wheel{display:block;width:100%;height:clamp(125px,25dvh,210px);touch-action:pan-y}
+.work-preview figcaption{font-size:11px;color:#e8daba;padding:4px 8px;background:#1f292a;border-top:1px solid #4d5852;min-height:23px}
+.work-active{display:flex;gap:5px 9px;justify-content:space-between;flex-wrap:wrap;align-items:baseline;color:#e8d4a3;padding:6px 0;font-size:12px}
+.work-active span{color:#d0dccb;font-size:11px}
+.work-tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:6px}
+.work-tabs button,.work-part,#workshop-equip{font-family:inherit;text-align:left;background:#293638;color:#eee9dd;border:1px solid #596662;border-radius:4px}
+.work-tabs button{min-height:42px;text-align:center;font-size:13px;font-weight:750}
+.work-tabs button[aria-pressed=true]{color:#ffe0a6;border-color:#bc945a;background:#3a392d}
+#workshop-options{display:grid;gap:5px}
+.work-part{min-width:0;width:100%;display:grid;grid-template-columns:22px minmax(0,1fr) max-content;gap:7px;align-items:center;min-height:44px;padding:4px 7px;cursor:pointer}
+.work-part[aria-pressed=true]{border-color:#e4ba74;box-shadow:inset 2px 0 #e4ba74;background:#37413f}
+.work-part .work-swatch{display:block;width:19px;height:19px;border-radius:3px;border:1px solid #aeb8a9;background:linear-gradient(145deg,#eeede2,var(--part-color) 45%,#202929)}
+.work-part strong,.work-part small{display:block;line-height:1.21}
+.work-part strong{font-size:12px}.work-part small{font-size:11px;color:#c9d6d1;margin-top:1px}
+.work-mark{font-size:10px;color:#ecd299;max-width:90px;text-align:right}
+.work-actions{margin-top:7px}
+#workshop-equip{min-height:44px;width:100%;background:#dfbf84;color:#202825;border-color:#ecd29d;text-align:center;font-weight:850;font-size:13px}
+#workshop-equip:disabled{background:#293435;color:#c9d6d1;border-color:#4b5a56}
+#workshop-status{margin:4px 1px 0;color:#cbd5cd;font-size:11px;line-height:1.3}
+#shop-boost-box{padding:8px 10px;display:grid;gap:2px;margin:7px 0;background:#293436;border:1px solid #57615a}
+#shop-boost-box p,#shop-boost-box h3{margin:0}
+#shop-boost-box h3{font-size:14px}
+#shop-boost-box p{font-size:12px}
+@media(min-width:420px){#workshop-page{padding-inline:16px}}
+@media(max-width:350px){.work-part{grid-template-columns:17px minmax(0,1fr) max-content;gap:5px}.work-part .work-swatch{width:15px;height:15px}.work-mark{font-size:9px}}
+
 </style>
 
 </head>
@@ -383,7 +416,7 @@ button:focus-visible,textarea:focus-visible,#c:focus-visible,#fork button:focus-
 <dialog id="museum" aria-labelledby="museum-title"><div class="museum-card"><header><h2 id="museum-title">Museo dei minerali</h2><p id="museum-progress"></p></header><ul id="museum-list"></ul><footer><button id="museum-close" type="button" autofocus>Chiudi museo</button></footer></div></dialog>
 <div id="rot">Ruota il telefono in verticale per giocare</div>
 <div id="dlg" hidden><div class="card">
- <p class="k">Salvataggio · V0.7.23</p>
+ <p class="k">Salvataggio · V0.7.24</p>
  <h2>Salva o carica la partita</h2>
  <p>Salva un file di partita oppure copia il codice. Per riprendere, carica il file o incolla il codice e premi Importa.</p>
  <textarea id="code" rows="4" spellcheck="false" aria-label="Codice della partita"></textarea>
@@ -398,7 +431,7 @@ button:focus-visible,textarea:focus-visible,#c:focus-visible,#fork button:focus-
   <button id="dclose" type="button">Chiudi</button>
  </div>
 </div></div>
-<div id="gdlg" hidden><div class="card"><p class="k">Obiettivi · V0.7.23</p><h2 id="gh">0</h2><p id="gb"></p><p id="gs"></p><p id="g-session" hidden></p><ul id="glist"></ul><div class="btns"><button id="museum-open" type="button">Museo dei minerali</button><button id="gclose" type="button">Chiudi</button></div></div></div>
+<div id="gdlg" hidden><div class="card"><p class="k">Obiettivi · V0.7.24</p><h2 id="gh">0</h2><p id="gb"></p><p id="gs"></p><p id="g-session" hidden></p><ul id="glist"></ul><div class="btns"><button id="museum-open" type="button">Museo dei minerali</button><button id="gclose" type="button">Chiudi</button></div></div></div>
 <dialog id="reb-dialog" class="card" aria-labelledby="reb-title">
  <h2 id="reb-title">Rinascita</h2>
  <p id="reb-gain"></p>
@@ -420,20 +453,33 @@ button:focus-visible,textarea:focus-visible,#c:focus-visible,#fork button:focus-
  <div id="shop-page" class="game-page side-page" role="region" aria-labelledby="shop-title" inert>
   <div class="page-hero shop-hero"><span class="hero-icon" aria-hidden="true">◆</span><div class="hero-copy"><span class="eyebrow">Scorte della miniera</span><h2 id="shop-title">Negozio</h2><p id="shop-balance"></p></div></div>
   <p class="intro">Acquista con l'oro i bonus della miniera. Ogni bonus a tempo si attiva subito; puoi tenerne attivo uno alla volta.</p>
+  <section id="shop-boost-box" class="bonus-status" aria-label="Bonus temporaneo attivo">
+   <p class="eyebrow">Bonus temporanei</p><h3 id="bonus-active">Nessun bonus attivo</h3>
+   <p id="bonus-description">Acquista un bonus per attivarlo.</p><p id="bonus-timer"></p>
+  </section>
   <ul id="shop-items" aria-label="Bonus da acquistare con oro"></ul>
   <p id="shop-status" role="status"></p>
  </div>
- <div id="bonus-page" class="game-page side-page" role="region" aria-labelledby="bonus-title" inert>
-  <div class="page-hero bonus-hero"><span class="hero-icon" aria-hidden="true">◷</span><div class="hero-copy"><span class="eyebrow">Effetti della miniera</span><h2 id="bonus-title">Bonus temporanei</h2><p id="bonus-summary">Controlla il bonus attivo e il tempo rimasto.</p></div></div>
-  <section class="bonus-status" aria-live="polite">
-   <span class="bonus-status-icon" aria-hidden="true">✦</span>
-   <div><p class="eyebrow">Stato attuale</p><h3 id="bonus-active">Nessun bonus attivo</h3><p id="bonus-description">Acquista un bonus nel Negozio per attivarlo.</p><p id="bonus-timer"></p></div>
-  </section>
-  <p class="intro">I bonus si attivano dal Negozio e valgono mentre giochi. Il timer continua a scorrere anche quando la pagina è chiusa.</p>
+ <div id="workshop-page" class="game-page side-page" role="region" aria-labelledby="workshop-title" inert>
+  <div class="work-head"><div><p class="eyebrow">Messa a punto</p><h2 id="workshop-title">Officina</h2></div><span class="work-tag">RUOTA / 01</span></div>
+  <figure class="work-preview">
+   <canvas id="workshop-wheel" width="360" height="180" role="img" aria-label="Anteprima della ruota"></canvas>
+   <figcaption id="workshop-preview-text">Configurazione montata</figcaption>
+  </figure>
+  <div class="work-active"><strong>Bonus montati</strong><span id="workshop-active">Nessun bonus passivo</span></div>
+  <div class="work-tabs" role="group" aria-label="Componente da personalizzare">
+   <button id="ws-teeth" type="button" aria-pressed="true">Denti</button>
+   <button id="ws-bolts" type="button" aria-pressed="false">Bulloni</button>
+  </div>
+  <div id="workshop-options" role="group" aria-label="Finiture disponibili"></div>
+  <div class="work-actions">
+    <button id="workshop-equip" type="button" disabled>Montato</button>
+    <p id="workshop-status" role="status">Prova una finitura, poi montala. Gratis.</p>
+  </div>
  </div>
  <div id="mine-page" class="game-page" role="region" aria-label="Miniera">
 <header>
- <div class="row"><div style="min-width:0"><h1 class="game-title"><img src="data:image/png;base64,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" width="32" height="32" alt=""><span>GRAVER <small>V0.7.23</small></span></h1><p class="sub" id="machine">Mulino arrugginito</p></div><div class="tools"><button id="gbtn" type="button" aria-label="Obiettivi e museo"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg></button><button id="data" type="button" aria-label="Salva partita" title="Salva partita"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><path d="M17 21v-8H7v8M7 3v5h8"/></svg></button><button id="mute" type="button">Attiva audio</button></div></div>
+ <div class="row"><div style="min-width:0"><h1 class="game-title"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAIAAADdvvtQAAAi5klEQVR4nO3d938VVfoH8PwDK4EEQkIvoQkJpELoQiCkEIIKSAcDoUkLvSOoFAWUXmIogiJrAcWVpYkoRQXp6uradi2rblz7CuuX72vu3HvumTPnnHlOmZkb9PV6flIg917ePJ/nnJk5NyqxVmxibaOaGFUdVVOz6oSrmb3q1mhOqxao6pF1O73iKFXfqJbsuh0V5bdTfor9xaDXSX0XzevWaFaXfMv4B2J+RE0sZXyMxudZK1yN8UqIbRSsGLMamhUfrAZ41YypX7MaXvXMigtW3WBVrRtXtU4NS9U2q7pRtYIVbVZCbLjiUcVEx8dUqYlVXEyVuGrhqhGs22pUva06VlEmoCZWQM566lbXQYcUw+ECKZongCQuIwlDiSBDMRZD8SxDEEABQ2xAtdmAEiyAomsShiiAqtSoajEU5YEenhtlNDxMXEmuG2ID4htyrQlF62lCBKAm1PCS1gOm45IbJ0mSrUjQkItBFgFNiAJISQ+18TDpSCFoZS0XGXltCBRkfjYhpxSL4gzOmvSI0WklWyqMqK1IwpDAQB1JTUglxaI06HFsPOpoGlhLDRPGyKEViRkSH4YohsSbUF12E6rNbkK6UiwKNDjL6HGedUBW4CUoybkVaTAkFmRampDHKRblPPpI6xGiI+0GgEmoFUkYEhqG/GlCYqO0QIpFOYaXnB4oHdpff5J4KTGytSJ1Q+JBpqsJCYzSCdQmJJhiUU6jj5AeXmzx6VhB1BQvLiYnRvZWBDKkJcjgTYi6JyQ4SkvuSrNTLEoovJz1QBoPk46EGx4mFiNdhpqJGEp0DjJIE5JZz+tdi/EAuaGHRccFNwBGjq1I2BAwyOSbkKujNDDFONfFooCjj32/R0yPIJ3kBjWTG0JLmpG7hmSmaecmBB2llVMMOAYxADmNPsp6GG7AaOjFZaTBEGOfmhNk0GlacxNyIcUYY1CURHjJ6eHQUXUD7UkCjPiGIq4JqaQYbEeRtZiPgoYXa8Wu1ni00wE0JJAh3kwtaMiFJqQlxbg7iuDFvA2QYPsB6xGm0xpWUt3I2oocDNH2GG2GiBWZtibka4qBAGnU0xIWW1rciGKSNORPE/IzxUTHIAKQb3qYLBqxS5CRF4bge0KRlGISi3kaIKH2I66HtTIXQwPGBGNEMSQ0UEs1IR2jtHKKSYxB1Dk6Skv7IUYfih4IHZJFfOtG8W241TpYTElaDBHDkJdNCJhiPo5BUZD2Izo4C+sRQQOSJG1IOchUmxA4xSJkDIoSbj+g8OLpYdGRcMOQBGIkZcitJqR3LSYzBgFv7WABUm0/Snr00KEzEjHkEGS6JyHVtZjfYxAGyJpfnPYDGH14U7OcnhRaybUijYbk9oQ8TzG1MQgwR0d51n7sseWApjGsBFsRd7c6HGTr5+YbNSd/3Zw8s/jTtC8pJjEGAe+Shs/RUartR1KPDjowSY6GzBf8f9cW/3Zt8W9XF/92dVGwrhj1vysLjbqMasH/Li+4cWmBllFaIsUkxiBX5+go2Pjs0H6IdbucHnk6WEkbCtMJuiHoBN2Ear6lCYmM0hIpJjEGeTZHR1HyC7D4Umg/MnRSrSXRihwN8VrOJQudGxeNElrPM1JM8xikOEez96PBgBTaj349qbCCt6KgIQYgVlQRbm5cnH/94vzrF+ZJbgj5MAa5uxBjAuKMz5z2Q6y8iPCi6FGg48hIyND6OXmIDtPNxXnXLxi1dlYvcpSWXYsJjEHAi2LAOVrTQswGSHB8BrUfxugDoJNgVCKjjP/rwIhmiB5kBiBaVF0PtZxwvT33sZk2QCJrMZExyO85Gg4ImF+cvR9u+3FOLpKOTUwagJGjIVYTWj8njxpVeP369lyzAoAgG0LaxiDFOVpxIcZZydMBSeYXu/2I6LGI4ReIEawJGYBsUYVaDqLz6/m5v56f89jMHMqGkN4xCDhHu7YQ0wdIKr847Qeix5EOgxGjD3ENJTesObJ3mzO7i21RNY9wY9Z/z895feeIoXnJjikmMQYpztHMhZhrW0FRugYggfbD0gNuPBKGiNewYU7e+jl5Z3YXU6PK3nJMN/89Z9Zso94y6pe3Zr+2Y/ij03s+Or2n9BikOEfrXMmLbwXxAUnmF7z9KPYeOiNGkBUXpmwI5RQwqoJ0cDfngm5+eWuWUW+imvnzG0atmdZjcK8kvwApruQltoKiZCZoYH4JtB+mnnRUTUIV+i9MQ40thgw3c/N40zEeVZSWM9vackg3iE6gZvx81qifzs5YXdpjcE4r1hwtuRCTXMmrbwWJAJIYgID5xWw/HD1N2EVjhM/UG/luBKOK1XJwNyadn85Mx2vV1Gy1hZjjSt5zQDFgQBIDEC+/wHrIrsNlRPzeUX1Sz+4Zxd/IYU3HkJaDubG0HJLO6Wk/ojo17cS2wYN6tlJZiGlcyWvcSxQAxNsBYgDi5Bc/vJCekr5pcEOjDTrFslE1Ry6qbG6m/2il8+Op0h9Plf5wqvSH10tf2TpoYM+WcED9u7eoPICclmBiEzQ0v5h6Svqm/XZ10Zt7S9KbJGTYigCE03FpOqZE1VlLVHHcBGpqsF6benzLwHt6tIQAOrpxwH9OTOxnMIoZWNi+cgHSPEHjgDj5FdRTlIYuj7/51OiMJrVsFQZk0qFFFXMjR2tUTbe7weiE3Xxv1BSjThp1fPNAPiBDzysTzXpkVt+bFQceXXqvD5vRbgOiX8GQHYDSEwN60G0VgSvkm+cXUA1tmpuvPB3PstIBRxWw5bxm0pmC0/n+5OTvTk7+7lWjVk66gwpoxX1dDTrHJ357/L5vj993s+KAWfcUtr/lADGXYKABiMivkqJU+50VNy4tGFOUltG0VrCa1CopMjLLtaiayYmqn8BRRbScIJ1XsTox6bsTk45tGjAg+3YcUP/uLUw3Zt34dAcCdLPiwB+AmIDeeGo0546cMUWpmQFAm+bma9zI+VnHdCzm5tVJJp3/mBUIqRUTu5qAwnqOGfXDGwtwPTcrDpw5tOKWBSS4hrcACulh3sl1dk9xZtNaRuPRsJFDjyrqRo5IVBF0JlvpUNyg+vb4fUc39E+sFXtkQ/8AnQnfHptQcWwCoScYZL3b/wHIAmh0n1TWzaMqGznOUQXeyFGPKiodPKpwNxVHjbrx6XYqoJsVB25NQHIRNrpPKufmUbevOfx0dsZ7Tw8/ujLvyMq8IytylxbU59SR5b2OLO91eHmvd54c8gPVDbDlHKfQqQjTGV9xdPzPV1ez9JhB9gcgA9CooB76zaMCUSW4kXN0Zd7RlXl8LpA6vCzn8LIcoajitByTTsWR8d+fnc/RY9aaJSNvCUAKy/iAHk+vORxdmbd9Qroji6KUBKIcf0v5uLS/PpTDjqqJdDdYyzHp/NuocTc+YYYXXgN6Z1V6QCobiY43j+q65vDe08NZbkwfbRPj6sbFAqttYhxHVfm4tKu7BnGiitpyTDdGHR7389VVED03Kw5c/6Q8YgG5filjVGHKGXxJ5c5GDpXO+C51ilIS4GL4VZSSML5LHRuj1Cu7Bjq4sdH59+Fx352ZB9SDgiwyLmX4dDH1zO57XbrmYKej1w1EUvnY1Cs77+FEFXITqLHf/HWskB4UZJUAkHu3c2yYk6t3I4dKRyikVKptYpyd0eUd92BuCDpjvwnQ+eavY6/DRh97RSggz24oG1WYouuaA7G28pIOn9GhB7KpLSdch8bI6blZcWB1KMj8v6HMr1taRxWmnN41QuWOnPf2WhqPX3Q4jB4fm3J5e3+85QRqzDeHjPr60Jjrn5RL6Dl9aIXPt7RGzk310jePvrd3OP7P3Xc6BCP8tV0q70+4MerlErOufyxsiJyBvL+pPkIe6zm1c4TcNQei8fguhlqWVjQm5Wsbna9fLvnqL6O/fX229CrM78d6fH2wcP2sXnI3j24fH9bj6iJLvfCtI8NQ2I1BB9WPlx6WCK8IeLDQv0ebi3u3kbt5FNcTUbHFKjzOHh+Tgrv56qXRX7006quXRv3rpVHAIMPDK4Iebfb+cIXXdwwXvXn03aeGRX5ssQqPswvb7kJujDo46l8HiytOzoLoiaDDFXw83mXdzByJm0crrx67oZAbg45RLxZ/+WJxxasz+eHl+5VUGiA/DpiSuHkUJZd7erKLcg/f/Prwza+zi3LdNlRW0sak8+WLZt1r1Av3/vrR4yxAn+8fEZEHTHl+xN1r5cNEbx71Uo+XhpCbUI384sBIqp5vXpn++fPDD64oiKwj7rw/ZHNkQWvRm0e91+OpIdNNgI5Z/z4xg9Dz60ePf/788M+fH/7Z88P7dmri8yGb/h7z+1r5UKGbR9/ZMwTNDV7qcdsQelNvb+6L6Hyxf8QX+0d8vn/ED28vD+v5sMyg89wws15cnu/zMb8+HjQ+Mr818DkH8+ZRXI9LK3aOHlcN4Wv785uKTDfBCjSbXz8sC4bX8WlIz2fPDvvs2aFFnRJ9PWjcv686OPn4EKHnHMrHp7m6W7ju9YN8PWate/2gGz8d7TGWjW6N3KCo+ub4tJsVB74/vwy5+adZzwx9YVmer1914NOXrYzIT4Y/Bfz9ySmHl+W4OvoA9bhqCA1DBxd2CdJ5LpxWXx8r/ezZoTidfz4zxKyijol+ftmKL1/3dLJsMO8pYOtzDtd2D3Z19BHS46oh9DbPbexDRBXmJkTnz0P+YdTgAw/l+vp1T3584ZzQo1Xl49LcG30k9LhnCA1D20a1dnJj0DFqn1E+f+Gcx195+WhpNvwp4GtPDHIvvKT1uGcIBdlbGwqJqLK7+ce+wZ/uG/Tp04MWj8j09Ssvvf3SXepTwKxH8lxqP44LLnjpXZphTSiZ0nL2oRpk0gnVQF+/dNfDr/0enpsEfgp44lV32o9GPW4YCjehdb1ZLSdcewd+unfgJ3sH9unQ2Nev/VZrQhBDZitaM7U7/Cng8nGp2tuPdj3aDeFNiOnm6aCbYD11z6LhGZIDkOwEbQck0oRkDcGfAr66a6D29uOSHu2GUBN6c20BEVWEG1QfP3WPxwOQAahpneoaDdkHamKmHtYryZEOeo6zfKzm9uOqHr2Gwk2oOJmIKoLOx0/d8/GTA8wqbN/IywGoRrXbbIC4e0JWQNxhiGLIYLR6Sjf4gRV624/iggteupZmqAkxW86TYTpG7RmwcFi6aH4BByAeIMUmZDfEXtvH/Sc0HTseWHHogR4aL1x4pkejIXRx44W5HYmoItx8vKf/R2bt7q+SX6ITdI2qIUA2Q+SXhmgx1KpBHLPl2A6sQPlV6fRoNGR+AluLkygtB3cToPPR7n4f7e6nK78gAxAbECvI1AytntwNfmCFrvzyRY8uQyjFOC0H0fnwCaMWDEkD5JeeASgAqHZ1RhNyCDJhQ/XjVk2+w/mgk8AD5IceyNaSXz7q0WIIpdiBOR1YbhCdD5+4+8Mn7l4wJFUgvxR2gCiAXDKEGB3baB4fSTnOjTiw4tDSbMX88mDBBS+VpVkQ0OwORFQRbj7cFaxnFnXXn1+0HaAaVREgVhMCDEMUQ7T9IdMQ92wly4EVitfeI0qPoiH0UYTpPIHRCbn5+667jNpplHp+AQcgA1CT2tX5hpqLGWLuMbasH+d4thI6sEIlvyJQj4ohlGKsloPcBGvHnXrzizMAVTcBNbECcgwyoCEizob0bOngJnRgxaXy/tKAIlaPtCEE6MyqHJ6bnXf+fcedHwSqoF1D0fwCHuYSZ20/VkCaDOHT8SMTu6I6ur4flY79oJOXl3SX3oDe+ssnZu278bnvXFBt/PKd0gsnzRJ9R2hLev+srIAbgk7YjVHb+36wve+fF9wxb1CbYA1s8355kVGPF73/eB+H/UPB/AoDcgwyuCGh49wIOuZpFQiQRMNPL8ie++01eyFY7tnClZReONlix1Z7NcjKkB6D9s/KIqLqAxudD7b3fX973/fL+wbRhNz8zayyPqL7h/z8sgBSMoQxYp08ao8q1hk5f1EAVDcutvjQHqohVgnZgihhVdOFs+XekflpPD8zi9VygnRwNwE6f8PoBKpQZf1lzy8TUCxpiBVkMEMsOt/YjnMLuzlUgp+Ro377s6ghaq384f2tv3xSeuFk70PPCUHRqwdfiNHdbCfdvG9z87eywve2GaU3vxAgVUN4nEGiyn4sF35GjjogVpBJlDodlfCiAOJFFdFyCnE6723r/d623nrzywCUGAQUywoyIUMr7+sCjyr8WC78jBwte9C6DPmuB1+IwaMKcxOgszVYcwYka8yvAKBasRoNBQBBo4p1tpKui/Bagszf8CIAQaKKaDmmm3eNKnh3S8Hs/slq7YcBKJEaZHxDtH3qlRM6w6MKp4OfraTxLg51Q77rIQHBogq1HNMNqtn9k5TajzW/QoCUDFla0YoJneFRZXUTPltJIyD1IPM3vEhAjlFlazmhyn93c/47m/PlALHaDwaIFmQShlaM70w9eZQaVRY3oWO5vnzxXr0PwBcsme4XoMaDB2h5CwgQPKrCFXCDanY/GiCR8ZkNCGyIw2jF+E7gqBpFuEFnK2k/QUElyPwNLxsgaFS9u8Xi5p1NeWbN6tdKY34ZgBrjgHQYgracF8nj3Mz64oWRbjwG7z0gjS8efSDCLSfk5p1Nedc25V3bmKtxfK5e9bZYExDEEDTO6lSnuHmJHlWEG3SwkhuApIchH0cfGiBoVFndGHTM0tt+woCkDdkZOUVVMXkMIEbniwPGmVwHF3Z14yAOuWHIx9GHAPTstMxgVNGmY74bozbkXt3QS2/7iY1mAbKsy8TizD4ds6IKcxM+zu1zA1AXl05ykRiGfBx97IDgUUW4Cdb6XirtxwEQtQ/xDDEY4VG1bGzHQHVYNrbDy6v6oJNHiZZDHOd2cEEX9w5zcRuQ9heMbud4tjSDMx3jLefJGR1m92s1q1+rWXcbZdK5uj7n6vocofbjkF/RJqCEWAlDrFbEGoya1ak+oFtzws0XVjfoOLdzG/u4d5Sd6DDk4+hjFlqCnXywKzCqctPrOT86SGs/ovllAGqUEOtgyHEkAjMiooqkgw7kem6Yq2chCg1DPo4+BCAaHYuba6Go4uhxaD8i43MYENCQOiOGGwsd81gut8/yhQ9DPo4+ZqGPgt5yNpBTztX1vZxvfNbUfkxAMeqGOImGM/rLw73xqLK7Qce5vTi/s6uA4MOQX6MPAeiZqen86RhNOXumZ3nWfhAgsCFLnAm0IrMeGt2ebDkBN/aTRxEg977/CzgM+TX6mIXyywBkiyrczZX1OVfWGTXrrpYOevS1HxwQ05BkK6JJenB0FvzkUQ++iQcyDPk1+piFHm3mtBzTzZV1PY1a23OmIyDFxRcbEGYI1oo4jFgNCX7y6LbiZLdTDDIM+TX6mGV+ApuGtWC7CdO5srbn5bU9JdoPI7yc209M9G1RDS2AVAw5MQpIsh+SzTp59IV5nbz5FksVQK6+sHB+TUmzRxXh5vLaHpcfMwowO2trPzHRfzIA2QyJxBmMEZL0wKh28JNHvfk+Of4w5MvoYxbKL0rLWYvo9EB0Lj/WY+adtzuGl8b2EwAUH+NgSCujfl2acg47Jk4e3Vqc5M2XoXKGIV9GH3wDetOwFvyWE6xHsy89mt0rra7K7CzafkKAdBmiMKJI4rmxniD5xmN5nn2pJWsY8mX0wdvPK/d34rl5zHCDSji81NoPBsgFRixJS4vb2ugwTx71rAmxhiHvRx+y/dDpWNxcWtP90pruM/q20LN0B7cfGyApQ0xG9IYUe3eXJvZDslknj55dk+tZE6IOQ96PPpb2s7gjNaoIOpfWdL+4pntOah2uHoHZGdh+Yqr8Kcr44laQIVVGuCTeYce2k0e33utdE7IHmffhFW4/Q1vwW47p5uLq7hdXd7u4upuYHnB4cdpPGBBpiNuKJBlhkpaMzLQfks06BvDM6l6eNSG7IY/14O3n+OIOZMvB3awJujFrRlFzr2bncPuxAAIbAjFykFQrlt5yGCePbr23lWdNiAgyj8MLaz/NHVuOUau6XVh1x4VVd3jTfmKs7acaAchLRgeW5sBPHj2zKsft6/MsQ17qwa+9H1/UgecGo3Nh1R27JqVr0CPefgKAapKAWIZUGNkl3dUpkePGfpzb/llZvgSZL+G1b1IKK6pwNxceMatrTkpt4Lah0OxcnaUn1H4MQPVrVmtQs5qzIV4rEmCEY9q/pCfw5FHzTK4tI1t5c3EDN+SZHnThYuPQ5oyoIuh0vfBI17cf6bpzIqf92PQozc5k+wkCMgvUioQYOUm6s1Mi/OTRv++86/TDPd3+2m+8zCDzePRZWlD/2ML2ji3HoPNwsHpi7ceL8MLajwUQy5BgooUZQSQ9f3828ORR82ClUw/38HgY8nj0ObYwy8FNmE6Xtx/usnNiGlCPcHixl+7VWICCcSbSitiMGJKsmO7s2Bh48ig6W2nLyJZeDkMeFBp9Ng5pfnEVnQ7h5u2VRp1f2QW1n3jJ0Uc+vOiAxFqRuCQ7pucWd4ecPIof57ZlxK1jCNfDjyrcTaA677gvVXX0UQivIKB6NEDuMCIlIUwSJ4/eGoZIPeyowuh0Pr8iWHKjj3h4MdtPEBDXEGWBBmHkJMniadHQVImTR9HcUEkNIT1LC+o7RhXuJlCdphU2VRt9BMOL1n4CgOKqBb+zXrwVMRkJS4p5dmE30ZNHX1verfIawvUcnd+OjCo2nXPLO51b3mn7hJRI0BMCZJYCI6AkDqaiDo3kTh7dHMoyb9b26oWv2DcOaQZtOQE3qHq2qQUanLmjj2J42QABDMkzskmyY1o4JEXu5NHNw29HfyXe7DFKF9otDOqhTMedrXQsbs4t63huWcfS3k0l9MiPPuz2YwCqiwPSxMhBEsNTw4SYZ+Z3lTh59N0tBbihiI0zPLYCepyjKuQmSOetZR23j09R06MtvMKAzKIacmakLsnqSeLkUfPAilcf7Ir+eiItzvDYWlpQ/8i8tpzp2N5y3jLroY5vPdTBooexaBcdfYhrXsDwIgHJtSLO3qMopj5ZDf88r4vEyaPo1IFXH+hCtCLfGbVNjCMaz5F5bc9T6FDcnMPcoCof16ZH61qSemi7PirtxwRUFTckzQjYkFiY+mQ1lD55lDiw4pmp6fg/d78YEXSWFtTfO6G1Q1TRWk6wHuzw5oPtg/VA++zWCcLLLq2jDwGoKsGINAQONQlJDeJj5g9qo3LyqP3AihNLO28a1sIvRnY6Gwc3OzK3rWNUUVqO4cZCJ1BZbzyQNSU/0W09IEB1ahhfEW03pM4IKGnf3C6KJ4+yDqw4saSTnZGry7SilAQanUz2dNzR2nI6sFoOcvPGUlTtykqSNQ7OQqOPBZBZ1FakhVF4TrJiKmzXcN/czuonj/IPrHjlfpKRdkl2NxQ6UlFlurHSaWfUEqPOLmlXVpLUPTleQo96eJGArK1IjBFcEuEpHFUKJ486HDwQeK7qlcUdNw0lGaGto6KUBKGAa5sYZ/4u6h+4cXCzw2E60OmYFVV4y0Fuzi5pe/b+YPmohwQkw0hNUu92DdSjyvHACvzRqn2TUjcNbU79i7erwsvxt2wc3MwYk3VE1ZuEm6XIjYXO2fvbdk+K165HFZAjI0hDgksKGIJHFUEnh3pGDuQp4H2TUvZNTHFk4Vh7J7TG3Thu5FCmY0BUEW7OLM48szjTQQ9scI5V0GMAqs0AZBuMYIykJPVu20BXVAGfAiZuOj62IOvpiW2Muq8NhMveCa2NVZXURg5kOsbcEHQyTTpa9UiGVxiQWTxG3G7ElETDxPLUu219/smj1OPcIAdWEHSAzznA76xgXXPQG1XIjVGLIkVPAFD1qsiQW4zYmHBPe2d24Jw8enV9zpPT29evWe3J6VlCUcV5JE/o5lHINQehjRx7VJWVJMXHRpeVJIXdYC0nQCfjzKKMraNaEnT80hMCZDUkwoguSRrTUzM7cKKqILO+SW1Ov1ZiUQVsOeybRz2Iqil5jc0LFNnJCWdpbs4syji9KGNrsYwevYMzDZAgI22SbKoKMutToyo/sx5OLT+j3p5p7RwPrKA+BSwXVdo3clBUlZUkZScn4NdHs5PjcTqnzVqY0S0pPqL0GIACh1JX1ceIKQnuKT+zHjHizL67JfVXzr6rZeWJKvpGDmo8xO0Zk3MbITenF6afXpgegXpMQNEUQ4KMJCTxPeVn1ENTzp5p7fjgdk9tKx9V0OlY6ZoDdTouG51EuzcjfIF9a3FLk05AT80I1IMARetiRFv8QzERlZ9R7/LaHo56zF+cl173iSmZlKeA3Y0qyY2cstHWzArTIa+uby2+/dSC9G6tSD011PUoDM4sQFBGApLomAQ85WXUE/jF6XWfmJwBno6dbx7Vc83BRoffePCy0yH1VBXSo2HZ5QiIzUi2IYUxMT3JtChW5abV3TUpXTaq3NrI4dKh67HfnkHVY6fj3qKdAsh8OoTDSGNDAvcnPTWjqLnodOwQVQ+KX3O4P3NKXmPyERynxkO9PgocerzUEwYkw0ifJHqvchSG/TLOn5abWmdGn2beX3OYktfYbDkUPY6NR1ZPrLd6SEBcRuxco0nShUlj9UqtPb1PMzc2cvCWMyWvcQ/Mje7GI6bHpbnHARCEkZCkSMNUu0bVaYVNpxU23T4+Re6ag2U1XpI0Na8xyikAHcqNzFA94JHZpTUXBVA8A5ATIydJbEzee+K8EvOl5qTUKh/XBr6RU1aS1KN1AudzY9FhNR7qvEyNrYjSEwRkFufjUJXExaQRFvCnUF9haUET+HQ8ldZv5OkoxJa/eiyAlBmFJTlgAnvSVtwXY77g0oJEx5tH0R05oMACZBag8US0ngAg802KMAJIEsGkERb4B9UiK7o0PxF+R86U3EZAOqKNRyy2/NaDAZJiBJMUTfxtCXjSV3YxRE3NT+TcPErcWYEAuUZHuPG4cZ0LBKhmTJV4o5iMtEqieNKuivrnO74qzs2j9tsqTi9MZ7vh0WFlFny1FVF6goBQWSRJMTJKQJKDKtkS/ukJ1aNZN49a6aSjkqEj0ngEhx5/9JCAIIwEJAl3Jk+L+GI26s2jxB05Ri1IP2VUGjCtROgAGg9g6PFSDx0QhZEOSQrNyRUxRNlvHrW4WRh0E6z5aYp01BuPLyOzACCMkQuSXFbFt+JY8bHRk3MbTe7VEC+htNJMJ5KGHhKQ8ZacPgtgQ9KAyddivikRNyJ0HJZa8Mbjl54QILMAHw1FUmXGxHnlEm7k6FRqPVZAbkqKEE+Or5B8R8pudNPxf+gBABJhRJ+TAJg8IAV8DTY0UDdu0akMjScMqAb7/YtKorclEU8eFfUVBl68gBvddFiNJ5L1BAGZ5chISBKzM/lCii0GjgbScvh0bqXGQwHkniSQJ0VbkD9WSgzQjTt0Il1PAFDV24y3KspIQZKNFBiWQMlbgecUww2UjmhmRaCeECCzqslKEpyTZIVRyo0fCkEDocNx40SnEjSeMCDz/eD/YuQZaepM3hew2ai3HE5mVYqJhwmIwUhNUgRjEhLDduManUqihwTElkT/+MQw+UcqTkoMG42Ym1uVDg+QF5JsqlApEZGCIucGSofmhjPuVCI9BqBYwKdQA5ZuejD5VGw0sm6E6FS2xoMBig6+W8cPRVRShHviv+zgWxN087uigwFCBZYkh8lHUpAXRkUj5ub3RIcGSJwRRZKgJ422RH9c6EVKooG0nFuYDhuQrCQmJllPLhRTjBAaiBv6CusWohMEZP774H8QEpIcPIVJuQTrNr4VCTGCbm59OggQeodQSXKYnEk5IKOVyJ8m/ZqBbn5vdOyAwIx0SFKC5RoUChplN7cqnRCgKra3LSTJBUw+FhwNz83vg04QULUq4XerKgnDVFk8xQqi+cMNBZBZMXolRaonCTHObn6XdEhAFEmsDyv0aYphspFyFZb9B0m82pg/3EgAokhyCZOTLclSexnOaP5wg9X/A7sHbkmu3aAYAAAAAElFTkSuQmCC" width="32" height="32" alt=""><span>GRAVER <small>V0.7.24</small></span></h1><p class="sub" id="machine">Mulino arrugginito</p></div><div class="tools"><button id="gbtn" type="button" aria-label="Obiettivi e museo"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg></button><button id="data" type="button" aria-label="Salva partita" title="Salva partita"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><path d="M17 21v-8H7v8M7 3v5h8"/></svg></button><button id="mute" type="button">Attiva audio</button></div></div>
  <div class="row money"><div><p id="gold">0</p><p class="sub" id="unit">oro</p></div><div><p id="rate"><span id="rv">+0,0</span><small>/s</small></p> <p class="sub" id="vein" style="text-align:right">Vena di pietra</p></div></div>
  <div class="track" role="progressbar" aria-label="Progressione delle vene"><div id="bar" style="width:0%"></div></div>
  <p id="next"><span id="next-vein"></span><span id="next-levels"></span></p>
@@ -483,7 +529,7 @@ button:focus-visible,textarea:focus-visible,#c:focus-visible,#fork button:focus-
 </div>
 <nav id="page-nav" aria-label="Schermate di GRAVER">
  <button id="show-shop" type="button" aria-controls="shop-page"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h18l-2-5H5L3 9Zm1 0v11h16V9M9 20v-6h6v6M3 9c0 3 4 3 4 0 0 3 5 3 5 0 0 3 5 3 5 0 0 3 4 3 4 0"/></svg><span>Negozio</span></button>
- <button id="show-bonus" type="button" aria-controls="bonus-page"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M9 2h6m-3 3v2m0 6 3-3"/></svg><span>Bonus temporanei</span></button>
+ <button id="show-workshop" type="button" aria-controls="workshop-page"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3h4l.6 2.4 2 .9 2.2-1.1 2.8 2.8-1.1 2.2.9 2 2.1.6v3.4l-2.1.6-.9 2 1.1 2.2-2.8 2.8-2.2-1.1-2 .9L14 26h-4l-.6-2.4-2-.9-2.2 1.1-2.8-2.8 1.1-2.2-.9-2L.5 16v-3.4l2.1-.6.9-2-1.1-2.2 2.8-2.8 2.2 1.1 2-.9L10 3Z" transform="translate(2 0) scale(.83)"/><circle cx="12" cy="12" r="3.3"/></svg><span>Officina</span></button>
  <button id="show-mine" type="button" aria-controls="mine-page" aria-current="page"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m3 20 12-12M8 3c6-1 12 3 13 9l-5-3-4-4-4-2ZM5 17l2 2"/></svg><span>Miniera</span></button>
  <button id="show-permanent" type="button" aria-controls="permanent-page"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 4-5h10l4 5-9 12L3 9Zm0 0h18M7 4l5 17 5-17"/></svg><span>Abilità permanenti</span></button>
  <button id="show-league" type="button" aria-controls="league-page"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8m-4-4v4M7 4h10v5a5 5 0 0 1-10 0V4Zm10 1h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg><span>Lega</span></button>
@@ -725,12 +771,62 @@ function machineStats(levels, shards, achBonus) {
     const shardMul = (1 + shardBonus(shards)) * (1 + achBonus);
     return { dmg, rps, rpsRaw, teeth, value, dps, radius, luckChance, geodeMul, luckMul, shardMul };
 }
+const WORKSHOP = {
+    teeth: {
+        original: { name: "Acciaio originale", effect: "Nessun bonus", vein: 0, color: "#a6ada8" },
+        hardened: { name: "Acciaio temprato", effect: "+6% danno della ruota", vein: 0, stat: "damage", mul: 1.06, color: "#9bc0c6" },
+        copper: { name: "Lega di rame", effect: "+8% oro per tocco", vein: 1, stat: "tap", mul: 1.08, color: "#d9936e" },
+    },
+    bolts: {
+        original: { name: "Esagonali originali", effect: "Nessun bonus", vein: 0, color: "#a6ada8" },
+        brass: { name: "Ottone tornito", effect: "+5% oro dalle rocce", vein: 0, stat: "rock", mul: 1.05, color: "#d6b66e" },
+        lock: { name: "Acciaio brunito", effect: "+9% oro offline", vein: 2, stat: "offline", mul: 1.09, color: "#869bd4" },
+    },
+};
+const WORK_SLOTS = Object.keys(WORKSHOP);
+function workshopLevel(state) {
+    return Math.max(state.stats?.bestVein || 0, veinIndex(sumLevels(state.levels ?? {})));
+}
+function readWorkshopSkin(data, rank) {
+    return Object.fromEntries(WORK_SLOTS.map(slot => {
+        const id = typeof data?.[slot] === "string" ? data[slot] : "original";
+        const item = Object.hasOwn(WORKSHOP[slot], id) && WORKSHOP[slot][id];
+        return [slot, item && rank >= item.vein ? id : "original"];
+    }));
+}
+function workshopMultiplier(sim, stat) {
+    let factor = 1;
+    for (const slot of WORK_SLOTS) {
+        const id = sim.workshopSkin?.[slot];
+        const item = Object.hasOwn(WORKSHOP[slot], id) && WORKSHOP[slot][id];
+        if (item?.stat === stat) factor *= item.mul;
+    }
+    return factor;
+}
+function equipWorkshop(sim, slot, id) {
+    if (!WORK_SLOTS.includes(slot) || !Object.hasOwn(WORKSHOP[slot], id)) return "invalid";
+    if (sim.offline || saveStatus.conflict || saveStatus.blocked) return "blocked";
+    const rank = workshopLevel(sim);
+    if (WORKSHOP[slot][id].vein > rank) return "locked";
+    if (sim.workshopSkin[slot] === id) return "same";
+    const before = currentSave(sim);
+    const workshopSkin = { ...before.workshopSkin, [slot]: id };
+    const stats = { ...before.stats, bestVein: Math.max(before.stats.bestVein, rank) };
+    if (!writeSave({ ...before, stats, workshopSkin }, { before })) return "failed";
+    sim.workshopSkin = workshopSkin;
+    sim.stats.bestVein = stats.bestVein;
+    sim.lastSeen = before.lastSeen;
+    sim.saveAcc = 0;
+    return "equipped";
+}
+
 function statsOf(sim) {
     const stats = machineStats(sim.levels, sim.shards, sim.achBonus);
     const wheel = permanentMultiplier(sim, "wheel");
     const shopWheel = shopMultiplier(sim, "wheel");
-    stats.dmg *= wheel * shopWheel;
-    stats.dps *= wheel * shopWheel;
+    const forge = workshopMultiplier(sim, "damage");
+    stats.dmg *= wheel * shopWheel * forge;
+    stats.dps *= wheel * shopWheel * forge;
     return stats;
 }
 function rockCycle(rock, dps) {
@@ -760,7 +856,7 @@ const ROCK_DISTRIBUTIONS = VEINS.map((_, vein) => {
 const VARIANT_CHANCE = 0.20;
 function theoreticalGps(sim, stats = statsOf(sim)) {
     const vein = veinIndex(sumLevels(sim.levels));
-    const oreBonus = permanentMultiplier(sim, "ore");
+    const oreBonus = permanentMultiplier(sim, "ore") * workshopMultiplier(sim, "rock");
     const geodeBonus = permanentMultiplier(sim, "geode");
     let expectedGold = 0;
     let expectedTime = 0;
@@ -973,6 +1069,7 @@ function defaultSave() {
         abilities: readAbilities(),
         permanent: [],
         shopBoost: null,
+        workshopSkin: readWorkshopSkin(null, 0),
         stats: defaultStats(),
         collection: {},
         ach: [],
@@ -999,6 +1096,7 @@ function sanitize(p) {
         abilities: readAbilities(p.abilities),
         permanent: p.permanent ?? [],
         shopBoost: readShopBoost(p.shopBoost),
+        workshopSkin: readWorkshopSkin(p.workshopSkin, workshopLevel(p)),
         stats: {
             rocks: Math.floor(num(p.stats?.rocks, 0)),
             geodes: Math.floor(num(p.stats?.geodes, 0)),
@@ -1145,6 +1243,7 @@ function currentSave(sim) {
         abilities: readAbilities(sim.abilities),
         permanent: [...sim.permanent],
         shopBoost: readShopBoost(sim.shopBoost),
+        workshopSkin: { ...sim.workshopSkin },
         stats: { ...sim.stats },
         collection: { ...sim.collection },
         ach: [...sim.ach],
@@ -1203,6 +1302,7 @@ function commitSave(sim, data, { repair = false, recovering = false } = {}) {
     sim.abilities = readAbilities(d.abilities);
     sim.permanent = [...(d.permanent ?? [])];
     sim.shopBoost = readShopBoost(d.shopBoost);
+    sim.workshopSkin = readWorkshopSkin(d.workshopSkin, workshopLevel(d));
     sim.levels = { ...d.levels };
     sim.rebirths = d.rebirths;
     sim.muted = d.muted;
@@ -1617,18 +1717,30 @@ function drawFoundryFront(c,L) {
     c.restore();
     c.restore();
 }
-function drawFoundryHub(c,L,metal,press,angle) {
+function workshopBolt(c,x,y,r,style) {
+    if(style !== "brass" && style !== "lock") { fBolt(c,x,y,r); return; }
+    const brass = style === "brass";
+    const g=fGrad(c,x,y-r,x,y+r,brass ? [[0,"#ffdf95"],[.48,"#c49d53"],[1,"#73542d"]] : [[0,"#b7c8f2"],[.44,"#7987ba"],[1,"#364165"]]);
+    fCircle(c,x,y,r*1.35,brass?"#664c2b":"#293548",brass?"#b39a60":"#8d9dc3",Math.max(.5,r*.13));
+    const n=brass?12:6;
+    fPoly(c,Array.from({length:n},(_,i)=>[x+Math.cos(i*TAU/n)*r,y+Math.sin(i*TAU/n)*r]),g);
+    const t=r*.38;
+    fPoly(c,[[x-t,y-t*.49],[x+t,y-t*.49],[x+t,y+t*.49],[x-t,y+t*.49]],brass?"#5e452c":"#242a3e");
+}
+
+function drawFoundryHub(c,L,metal,press,angle,boltStyle) {
     const {cx,cy,R}=L; c.save();c.translate(cx,cy+press);
     const g=fGrad(c,-R*.24,-R*.22,R*.17,R*.2,[[0,"#b6b1a0"],[.31,"#616862"],[.58,"#373f3d"],[.68,"#5a6664"],[1,"#1a2424"]]);
     fCircle(c,0,R*.03,R*.224,"#10191a");
     fCircle(c,0,0,R*.21,g,"#b1aa91",Math.max(.7,R*.013));
     fCircle(c,0,0,R*.115,"#1d2829","#646e69",Math.max(.7,R*.014));
-    c.rotate(angle);fBolt(c,0,0,R*.086);
-    for(let i=0;i<4;i++){const t=i*TAU/4;fBolt(c,Math.cos(t)*R*.157,Math.sin(t)*R*.157,R*.025)}
+    c.rotate(angle);workshopBolt(c,0,0,R*.086,boltStyle);
+    for(let i=0;i<4;i++){const t=i*TAU/4;workshopBolt(c,Math.cos(t)*R*.157,Math.sin(t)*R*.157,R*.028,boltStyle)}
     c.restore();
 }
 function drawFoundryWheel(c,sim,L,metal,press,bottom) {
     const {cx,cy,R}=L,N=statsOf(sim).teeth;
+    const { teeth: toothStyle, bolts: boltStyle } = sim.workshopSkin ?? {};
     c.save();c.translate(cx,cy+press);
     if(!bottom) {
         fCircle(c,R*.032,R*.059,R*.82,"#121a1b","#0b1111",Math.max(1,R*.025));
@@ -1641,7 +1753,7 @@ function drawFoundryWheel(c,sim,L,metal,press,bottom) {
             c.save();c.rotate(i*TAU/5);
             fPoly(c,[[R*.25,-R*.14],[R*.46,-R*.29],[R*.58,-R*.14],[R*.52,R*.04],[R*.33,R*.10]],"#222c2b","#56605a",Math.max(.4,R*.009));
             fPoly(c,[[R*.46,-R*.29],[R*.58,-R*.14],[R*.52,R*.04],[R*.47,-R*.11]],"#333e3c");
-            fBolt(c,R*.61,R*.07,Math.max(.9,R*.033));c.restore();
+            workshopBolt(c,R*.61,R*.07,Math.max(1.05,R*.041),boltStyle);c.restore();
         }
         for(let i=0;i<26;i++){
             const a=hash(48,i)*TAU,r=(.705+hash(62,i)*.07)*R;
@@ -1651,7 +1763,7 @@ function drawFoundryWheel(c,sim,L,metal,press,bottom) {
         }
         c.restore();
     }
-    const fire=abilityTime(sim,"fire")>0;
+    const fire=!sim.workshopPreview && abilityTime(sim,"fire")>0;
     for(let i=0;i<N;i++){
         const angle=i*TAU/N, world=mod(sim.angle+angle);
         const near=world<.45||world>TAU-.45;if(bottom!==near)continue;
@@ -1661,14 +1773,21 @@ function drawFoundryWheel(c,sim,L,metal,press,bottom) {
         const lit=(1-Math.cos(world-.65))*.5;
         const tint=l=>`rgb(${l+11},${l+12},${l+8})`;
         const v=Math.round(83+lit*66);
-        const face=fGrad(c,-z,R*.75,z,R*1.03,[[0,fire?"#fff0a0":tint(v+42)],[.44,fire?"#ff9249":tint(v)],[1,fire?"#a32e14":tint(Math.max(38,v-39))]]);
+        const palette = fire ? ["#fff0a0","#ff9249","#a32e14","#ffd98a","#ffb25d"]
+            : toothStyle === "hardened" ? ["#bed9dd","#73979f","#334c55","#aacbd4","#91b7c1"]
+            : toothStyle === "copper" ? ["#f3c7a6","#b67252","#673827","#e2a982","#d78d68"]
+            : [tint(v+42),tint(v),tint(Math.max(38,v-39)),tint(v+44),tint(v+37)];
+        const face=fGrad(c,-z,R*.75,z,R*1.03,[[0,palette[0]],[.44,palette[1]],[1,palette[2]]]);
         if(fire){
             const flick=sim.reduced?0:Math.sin(sim.time*18+i)*.06;
             fPoly(c,[q(-.78,.93),q(-.32,1.16+flick),q(.02,1.055),q(.6,1.18-flick),q(.74,.97)],"#fa6e24aa");
         }
-        fPoly(c,[q(-.86,.68),q(.8,.68),q(.67,.94),q(.28,1.025),q(-.62,1.015),q(-.85,.92)],face,"#19201e",Math.max(.8,R*.014));
-        fPoly(c,[q(-.84,.71),q(-.59,.73),q(-.39,.955),q(-.62,1.005),q(-.86,.92)],fire?"#ffd98a":tint(v+44));
-        fPoly(c,[q(-.62,1.015),q(-.34,.953),q(.38,.962),q(.67,.94),q(.28,1.025)],fire?"#ffb25d":tint(v+37));
+        const profile = toothStyle === "hardened" ? [q(-.83,.68),q(.79,.68),q(.87,.86),q(.82,.99),q(.54,1.03),q(-.68,1.03),q(-.89,.94)]
+            : toothStyle === "copper" ? [q(-.84,.68),q(.83,.68),q(.78,.89),q(.39,1.01),q(.12,.95),q(-.22,1.07),q(-.61,1.02),q(-.82,.9)]
+            : [q(-.86,.68),q(.8,.68),q(.67,.94),q(.28,1.025),q(-.62,1.015),q(-.85,.92)];
+        fPoly(c,profile,face,"#19201e",Math.max(.8,R*.014));
+        fPoly(c,[q(-.82,.71),q(-.6,.73),q(-.39,.946),q(-.62,1.004),q(-.82,.91)],palette[3]);
+        fPoly(c,[q(-.58,.994),q(-.34,.949),q(.385,.937),q(.62,.918),q(.32,1.004)],palette[4]);
         c.restore();
     }
     c.restore();
@@ -1713,7 +1832,7 @@ function drawScene(ctx, sim, w, h) {
         ctx.stroke();
         ctx.restore();
     }
-    drawFoundryHub(ctx, layout, metal, press, sim.angle);
+    drawFoundryHub(ctx, layout, metal, press, sim.angle, sim.workshopSkin?.bolts);
     drawFoundryFront(ctx, layout);
     drawParticles(ctx, sim);
     drawFloaters(ctx, sim);
@@ -2640,7 +2759,7 @@ function shatter(sim, rock, w, h) {
     const geodeGold = rock.forkGeode ? FORK_GEODE_REWARD : geode ? stats.geodeMul : 1;
     const gain = def.gold * stats.value * stats.shardMul *
         overcrushFor(rock.type, stats.dps, variant?.hardness) * breakGold *
-        specialtyGold(sim.specialization, rock.type, geodeGold) * permanentMultiplier(sim, "ore") *
+        specialtyGold(sim.specialization, rock.type, geodeGold) * permanentMultiplier(sim, "ore") * workshopMultiplier(sim, "rock") *
         (geode ? permanentMultiplier(sim, "geode") : 1) * shopMultiplier(sim, "rocks") * shopMultiplier(sim, "gold");
     earn(sim, gain);
     sim.stats.rocks++;
@@ -2721,6 +2840,7 @@ function createSim(reduced) {
         abilities: saved.abilities,
         permanent: saved.permanent,
         shopBoost: saved.shopBoost,
+        workshopSkin: saved.workshopSkin,
         stats: { ...saved.stats },
         collection: saved.collection,
         ach,
@@ -2784,7 +2904,7 @@ function applyOffline(sim, now = Date.now()) {
     sim.lastSeen = now;
     if (elapsed < 8)
         return { gold: 0, seconds: elapsed };
-    const gold = theoreticalGps(sim) * elapsed * OFFLINE_EFF * permanentMultiplier(sim, "night");
+    const gold = theoreticalGps(sim) * elapsed * OFFLINE_EFF * permanentMultiplier(sim, "night") * workshopMultiplier(sim, "offline");
     earn(sim, gold);
     return { gold, seconds: elapsed };
 }
@@ -2800,7 +2920,9 @@ function tryBuy(sim, id) {
     const data = currentSave(sim);
     const gold = data.gold - price;
     const levels = { ...data.levels, [id]: data.levels[id] + n };
-    if (!writeSave({ ...data, gold, levels })) return false;
+    const stats = { ...data.stats, bestVein: Math.max(data.stats.bestVein, veinIndex(sumLevels(levels))) };
+    if (!writeSave({ ...data, gold, levels, stats })) return false;
+    sim.stats.bestVein = stats.bestVein;
 
     sim.gold = gold;
     sim.levels = levels;
@@ -2884,7 +3006,7 @@ function tapSim(sim, x, y, w, h) {
     const stats = statsOf(sim);
     const cycle = rockCycle(active, stats.dps);
     const gain = ROCKS[active.type].gold * stats.value * stats.shardMul * TAP_GOLD * sim.combo *
-        (ROCK_VARIANTS[active.variant]?.tapGold ?? 1) * permanentMultiplier(sim, "hand") * shopMultiplier(sim, "taps") * shopMultiplier(sim, "gold");
+        (ROCK_VARIANTS[active.variant]?.tapGold ?? 1) * permanentMultiplier(sim, "hand") * workshopMultiplier(sim, "tap") * shopMultiplier(sim, "taps") * shopMultiplier(sim, "gold");
     const boosted = abilityTime(sim, "multitap") > 0;
     if (boosted) sim.sessionUsage.boostedTaps++;
     const tapGold = boosted ? gain * ABILITIES.multitap.multiplier : gain;
@@ -3353,6 +3475,7 @@ async function acquireSaveSession() {
     const boostLeft = boost ? Math.ceil((boost.until - now) / 1000) : 0
     const boostLabel = boost ? SHOP_BOOSTS[boost.id].name + ' · ' + boostLeft + ' s' : ''
     set('#shop-active', boostLabel)
+    if (activePage === 1) refreshWorkshop()
     set('#bonus-active', boost ? SHOP_BOOSTS[boost.id].name : 'Nessun bonus attivo')
     set('#bonus-description', boost ? SHOP_BOOSTS[boost.id].description : 'Acquista un bonus nel Negozio per attivarlo.')
     set('#bonus-timer', boost ? 'Tempo rimanente · ' + boostLeft + ' s' : '')
@@ -3719,11 +3842,115 @@ async function acquireSaveSession() {
 
   const pageViewport = $('#page-viewport')
   const pageTrack = $('#page-track')
-  const pages = [$('#shop-page'), $('#bonus-page'), $('#mine-page'), $('#permanent-page'), $('#league-page')]
-  const pageButtons = [$('#show-shop'), $('#show-bonus'), $('#show-mine'), $('#show-permanent'), $('#show-league')]
+  const pages = [$('#shop-page'), $('#workshop-page'), $('#mine-page'), $('#permanent-page'), $('#league-page')]
+  const pageButtons = [$('#show-shop'), $('#show-workshop'), $('#show-mine'), $('#show-permanent'), $('#show-league')]
   let activePage = 2
   let gesture = null
   let suppressClickUntil = 0
+  // Un banco di prova: l'anteprima non tocca stato, effetti o salvataggio.
+  let workshopSlot = 'teeth'
+  let workshopPick = sim.workshopSkin.teeth
+  let workshopLastFrame = -Infinity
+  const workshopCanvas = $('#workshop-wheel')
+  const workshopCtx = workshopCanvas.getContext('2d')
+  const workshopRows = new Map()
+  function workshopText(t) { set('#workshop-status', t) }
+  function showWorkshopOptions() {
+    const group = $('#workshop-options')
+    group.replaceChildren()
+    workshopRows.clear()
+    for (const [id, item] of Object.entries(WORKSHOP[workshopSlot])) {
+      const row = document.createElement('button')
+      row.type = 'button'
+      row.className = 'work-part'
+      row.dataset.part = id
+      row.style.setProperty('--part-color', item.color)
+      row.innerHTML = '<span class="work-swatch" aria-hidden="true"></span><span><strong></strong><small></small></span><span class="work-mark"></span>'
+      row.querySelector('strong').textContent = item.name
+      row.querySelector('small').textContent = item.effect
+      row.onclick = () => {
+        workshopPick = id
+        refreshWorkshop()
+        workshopText(id === sim.workshopSkin[workshopSlot] ? 'Questo componente è già montato.'
+          : workshopLevel(sim) < item.vein ? 'Solo anteprima. Si sblocca in ' + VEINS[item.vein].vein.toLowerCase() + '.'
+          : 'Solo anteprima fino a quando tocchi «Monta».')
+        drawWorkshop(performance.now(), true)
+      }
+      group.append(row)
+      workshopRows.set(id, row)
+    }
+  }
+  function refreshWorkshop() {
+    const rank = workshopLevel(sim)
+    const equipped = sim.workshopSkin[workshopSlot]
+    const picked = WORKSHOP[workshopSlot][workshopPick]
+    const compare = workshopPick !== equipped
+    const unlocked = rank >= picked.vein
+    $('#ws-teeth').setAttribute('aria-pressed', String(workshopSlot === 'teeth'))
+    $('#ws-bolts').setAttribute('aria-pressed', String(workshopSlot === 'bolts'))
+    for (const [id, row] of workshopRows) {
+      const item = WORKSHOP[workshopSlot][id]
+      row.setAttribute('aria-pressed', String(id === workshopPick))
+      const marker = id === equipped ? 'Montato' : rank < item.vein ? 'Da ' + VEINS[item.vein].name : 'Disponibile'
+      if (row.querySelector('.work-mark').textContent !== marker) row.querySelector('.work-mark').textContent = marker
+    }
+    const label = compare ? 'Anteprima · ' + picked.name : 'Montata · ' + picked.name
+    set('#workshop-preview-text', label)
+    workshopCanvas.setAttribute('aria-label', 'Ruota: ' + label)
+    const effects = WORK_SLOTS.map(slot => WORKSHOP[slot][sim.workshopSkin[slot]]).filter(item => item.stat)
+    set('#workshop-active', effects.map(item => item.effect).join(' · ') || 'Nessun bonus passivo')
+    set('#workshop-equip', !compare ? 'Montato' : unlocked ? 'Monta · gratis' : 'Da sbloccare · ' + VEINS[picked.vein].name)
+    $('#workshop-equip').disabled = !compare || !unlocked || !!sim.offline || saveStatus.conflict || saveStatus.blocked
+  }
+  function selectWorkshopSlot(slot) {
+    workshopSlot = slot
+    workshopPick = sim.workshopSkin[slot]
+    showWorkshopOptions()
+    refreshWorkshop()
+    workshopText('Prova una finitura, poi montala. Gratis.')
+    drawWorkshop(performance.now(), true)
+  }
+  $('#ws-teeth').onclick = () => selectWorkshopSlot('teeth')
+  $('#ws-bolts').onclick = () => selectWorkshopSlot('bolts')
+  $('#workshop-equip').onclick = () => {
+    const selected = WORKSHOP[workshopSlot][workshopPick]
+    const wasFocused = document.activeElement === $('#workshop-equip')
+    const result = equipWorkshop(sim, workshopSlot, workshopPick)
+    refreshWorkshop()
+    if (result === 'equipped') {
+      if (wasFocused) workshopRows.get(workshopPick)?.focus({ preventScroll: true })
+      workshopText('Montato in Miniera: ' + selected.name + '.')
+      render(snapshot(sim))
+      drawWorkshop(performance.now(), true)
+    } else if (result === 'locked') workshopText('Questo componente è ancora da sbloccare.')
+    else if (result !== 'same') workshopText('Montaggio non salvato. Il componente precedente è ancora montato.')
+  }
+  function drawWorkshop(now, force = false) {
+    if (activePage !== 1 || !workshopCtx || (!force && now - workshopLastFrame < (sim.reduced ? 350 : 30))) return
+    const w=workshopCanvas.clientWidth, h=workshopCanvas.clientHeight
+    if (!w || !h) return
+    workshopLastFrame=now
+    const dpr=Math.min(2,window.devicePixelRatio || 1)
+    if (workshopCanvas.width !== Math.round(w*dpr)) workshopCanvas.width=Math.round(w*dpr)
+    if (workshopCanvas.height !== Math.round(h*dpr)) workshopCanvas.height=Math.round(h*dpr)
+    workshopCtx.setTransform(dpr,0,0,dpr,0,0)
+    const vein=veinIndex(sumLevels(sim.levels)), metal=METAL[vein]
+    const L={cx:w*.5,cy:h*.56,R:Math.min(w*.22,h*.34)}
+    const preview={
+      levels:sim.levels, shards:sim.shards, achBonus:sim.achBonus,
+      permanent:sim.permanent, shopBoost:null, abilities:null, reduced:sim.reduced,
+      workshopSkin:{...sim.workshopSkin,[workshopSlot]:workshopPick},
+      angle:sim.reduced ? -.19 : now*.00058, time:sim.time, workshopPreview:true,
+    }
+    drawFoundryBackdrop(workshopCtx,w,h,vein)
+    drawFoundryFrame(workshopCtx,L,w,h)
+    drawFoundryHopper(workshopCtx,L,h)
+    drawFoundryWheel(workshopCtx,preview,L,metal,0,false)
+    drawFoundryWheel(workshopCtx,preview,L,metal,0,true)
+    drawFoundryHub(workshopCtx,L,metal,0,preview.angle,preview.workshopSkin.bolts)
+    drawFoundryFront(workshopCtx,L)
+  }
+
 
   function selectPage(index) {
     const next = Math.max(0, Math.min(pages.length - 1, index))
@@ -3738,6 +3965,7 @@ async function acquireSaveSession() {
       if (i !== next) pageButtons[i].removeAttribute('aria-current')
     }
     if (next === 0) set('#shop-status', '')
+    if (next === 1) selectWorkshopSlot(workshopSlot)
     if (next === 3) set('#permanent-status', '')
     render(snapshot(sim))
   }
@@ -3827,7 +4055,7 @@ async function acquireSaveSession() {
       if (activePage === 2) {
         ctx.setTransform(view.dpr, 0, 0, view.dpr, 0, 0)
         drawScene(ctx, sim, view.w, view.h)
-      }
+      } else if (activePage === 1) drawWorkshop(now)
     }
     uiAcc += dt
     if (uiAcc >= 0.15) { uiAcc = 0; render(snapshot(sim)) }
