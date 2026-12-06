@@ -1,5 +1,5 @@
 const CACHE_PREFIX = 'graver-web-';
-const CACHE = CACHE_PREFIX + '0.7.21-nav-fix1';
+const CACHE = CACHE_PREFIX + '0.7.21-foundry-r1';
 const SHELL = [
   "./index.html",
   "./assets/game.css",
