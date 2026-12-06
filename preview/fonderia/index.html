@@ -1,10 +1,10 @@
 <!doctype html>
-<!-- GRAVER V0.7.25 -->
+<!-- GRAVER V0.7.26 -->
 <html lang="it">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>GRAVER V0.7.25 · Filone d’oro</title>
+<title>GRAVER V0.7.26 · Filone d’oro</title>
 <meta name="theme-color" content="#181927">
 <meta name="apple-mobile-web-app-title" content="GRAVER">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -257,7 +257,7 @@ button:focus-visible,textarea:focus-visible{outline:2px solid #a4ffea;outline-of
 #shop-active:empty{display:none}
 
 
-/* V0.7.25 — Officina: matte steel, enamel controls, restrained colour. */
+/* V0.7.26 — Officina: matte steel, enamel controls, restrained colour. */
 :root{--bg:#202522;--deep:#151916;--surface:#2a302c;--surface2:#343b35;--fg:#f0eee3;--muted:#b9c0b5;--gold:#e7b54f;--gold2:#f4d18a;--line:#485149;--display:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
 body{font-family:var(--display);background:var(--deep)}
 main{background:var(--bg)}
@@ -536,6 +536,71 @@ button:focus-visible,textarea:focus-visible,#c:focus-visible,#fork button:focus-
 #box #hint{bottom:5px}
 @media(max-width:350px){.money .income-panel{min-width:71px;padding-left:5px}#unit{max-width:11ch}#gold{font-size:26px}}
 
+/* V0.7.26: room for the machine, without removing controls. */
+#mine-page header{padding-bottom:3px}
+#mine-page header>.row:first-child{align-items:center}
+#mine-page .money{padding-block:4px;margin-top:5px}
+#mine-page .track{margin-top:4px}
+#mine-page #abilities{margin-block:4px 3px}
+#mine-page #abilities button,#mine-page #abilities #fire{min-height:33px;padding-block:3px}
+#box{margin-inline:5px;min-height:clamp(170px,33dvh,310px)}
+#mine-page>section{padding:4px 7px 0}
+.upgrade-head{min-height:24px;margin-bottom:3px}
+.upgrade-head h2{font-size:13px}
+#buy{min-height:24px}
+#ups{grid-template-columns:repeat(6,minmax(0,1fr));gap:4px}
+#ups button[data-upgrade]{grid-column:span 2;min-height:44px;padding:4px 5px;gap:2px;box-shadow:inset 0 1px #645371,0 1px #13131f}
+#ups button:nth-child(4),#ups button:nth-child(5){grid-column:span 3}
+#ups button .r{display:grid;grid-template-columns:15px minmax(0,1fr) max-content;gap:3px;width:100%}
+#ups button .r svg{position:static;transform:none;width:15px;height:15px;padding:1px;border-radius:4px}
+#ups button .nm{font-size:11.5px}
+#ups button .r2{margin-top:1px;width:100%}
+#ups button .ln{font-size:9.5px}
+#ups button .cs{font-size:10px;padding-block:1px}
+#ups button .lv{font-size:8px;white-space:nowrap;line-height:1}
+#foot{margin-block:2px 3px}
+#foot button{min-height:25px;padding-block:4px}
+#workshop-page{padding:8px 7px 13px}
+.work-head{margin:0 3px 6px}
+.work-head h2{font-size:24px}
+#workshop-wheel{height:clamp(185px,36dvh,325px)}
+.work-preview figcaption{padding:3px 7px;min-height:20px}
+.work-active{padding:4px 0;gap:2px 5px}
+.work-tabs{margin-bottom:4px}
+.work-tabs button{min-height:44px}
+#workshop-options{gap:4px}
+.work-actions{margin-top:5px}
+@media(min-height:780px){
+ #ups button[data-upgrade]{min-height:48px}
+ #mine-page>section{padding-inline:9px}
+}
+@media(max-width:350px){
+ #ups button .r{grid-template-columns:13px minmax(0,1fr) max-content;gap:2px}
+ #ups button .r svg{width:13px;height:13px}
+ #ups button .nm{font-size:10.4px}
+ #ups button .lv{font-size:7.7px}
+ #ups button .ln{font-size:8.6px}
+ #ups button .cs{padding-inline:2px}
+ #ups .cs::before{width:5px;height:5px;margin-right:2px}
+ .work-tabs{gap:4px}
+}
+@media(max-height:610px){
+ #box{min-height:clamp(157px,32dvh,197px)}
+ #workshop-wheel{height:clamp(180px,34dvh,204px)}
+ #workshop-page{padding-top:6px}
+ .work-head h2{font-size:22px}
+ #mine-page .money{padding-block:3px}
+ #mine-page #abilities{margin-block:3px 2px}
+}
+@media(max-height:610px) and (max-width:380px){
+ #workshop-options{grid-template-columns:repeat(3,minmax(0,1fr))}
+ #workshop-options .work-part{display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:3px;min-height:84px;padding:4px 5px}
+ #workshop-options .work-part .work-swatch{width:13px;height:13px}
+ #workshop-options .work-part strong{font-size:10.4px;line-height:1.13}
+ #workshop-options .work-part small{font-size:9.6px;line-height:1.11}
+ #workshop-options .work-mark{font-size:8.5px;text-align:left}
+}
+
 </style>
 
 </head>
@@ -543,7 +608,7 @@ button:focus-visible,textarea:focus-visible,#c:focus-visible,#fork button:focus-
 <dialog id="museum" aria-labelledby="museum-title"><div class="museum-card"><header><h2 id="museum-title">Museo dei minerali</h2><p id="museum-progress"></p></header><ul id="museum-list"></ul><footer><button id="museum-close" type="button" autofocus>Chiudi museo</button></footer></div></dialog>
 <div id="rot">Ruota il telefono in verticale per giocare</div>
 <div id="dlg" hidden><div class="card">
- <p class="k">Salvataggio · V0.7.25</p>
+ <p class="k">Salvataggio · V0.7.26</p>
  <h2>Salva o carica la partita</h2>
  <p>Salva un file di partita oppure copia il codice. Per riprendere, carica il file o incolla il codice e premi Importa.</p>
  <textarea id="code" rows="4" spellcheck="false" aria-label="Codice della partita"></textarea>
@@ -558,7 +623,7 @@ button:focus-visible,textarea:focus-visible,#c:focus-visible,#fork button:focus-
   <button id="dclose" type="button">Chiudi</button>
  </div>
 </div></div>
-<div id="gdlg" hidden><div class="card"><p class="k">Obiettivi · V0.7.25</p><h2 id="gh">0</h2><p id="gb"></p><p id="gs"></p><p id="g-session" hidden></p><ul id="glist"></ul><div class="btns"><button id="museum-open" type="button">Museo dei minerali</button><button id="gclose" type="button">Chiudi</button></div></div></div>
+<div id="gdlg" hidden><div class="card"><p class="k">Obiettivi · V0.7.26</p><h2 id="gh">0</h2><p id="gb"></p><p id="gs"></p><p id="g-session" hidden></p><ul id="glist"></ul><div class="btns"><button id="museum-open" type="button">Museo dei minerali</button><button id="gclose" type="button">Chiudi</button></div></div></div>
 <dialog id="reb-dialog" class="card" aria-labelledby="reb-title">
  <h2 id="reb-title">Rinascita</h2>
  <p id="reb-gain"></p>
@@ -606,7 +671,7 @@ button:focus-visible,textarea:focus-visible,#c:focus-visible,#fork button:focus-
  </div>
  <div id="mine-page" class="game-page" role="region" aria-label="Miniera">
 <header>
- <div class="row"><div style="min-width:0"><h1 class="game-title"><svg aria-hidden="true" class="graver-crest" viewBox="0 0 42 44"><path d="M21 1 36 7l4 15-7 14-12 7-12-7L2 22 6 7z" fill="#573e56" stroke="#e4a95c" stroke-width="2"/><path d="M21 5 33 10l4 12-6 10-10 6-10-6-6-10 4-12z" fill="#27243c"/><path d="m12 30 16-16 2 2-16 17z" fill="#ffd385"/><path d="M17 11c7-4 14 0 17 7l-4 1c-4-4-8-6-14-6z" fill="#f1ae61"/><path d="m12 18 2-4 4 3-2 4zM25 29l4-3 3 2-3 4z" fill="#ffe2a1"/></svg><span>GRAVER <small>V0.7.25</small></span></h1><p class="sub" id="machine">Mulino arrugginito</p></div><div class="tools"><button id="gbtn" type="button" aria-label="Obiettivi e museo"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg></button><button id="data" type="button" aria-label="Salva partita" title="Salva partita"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><path d="M17 21v-8H7v8M7 3v5h8"/></svg></button><button id="mute" type="button">Attiva audio</button></div></div>
+ <div class="row"><div style="min-width:0"><h1 class="game-title"><svg aria-hidden="true" class="graver-crest" viewBox="0 0 42 44"><path d="M21 1 36 7l4 15-7 14-12 7-12-7L2 22 6 7z" fill="#573e56" stroke="#e4a95c" stroke-width="2"/><path d="M21 5 33 10l4 12-6 10-10 6-10-6-6-10 4-12z" fill="#27243c"/><path d="m12 30 16-16 2 2-16 17z" fill="#ffd385"/><path d="M17 11c7-4 14 0 17 7l-4 1c-4-4-8-6-14-6z" fill="#f1ae61"/><path d="m12 18 2-4 4 3-2 4zM25 29l4-3 3 2-3 4z" fill="#ffe2a1"/></svg><span>GRAVER <small>V0.7.26</small></span></h1><p class="sub" id="machine">Mulino arrugginito</p></div><div class="tools"><button id="gbtn" type="button" aria-label="Obiettivi e museo"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg></button><button id="data" type="button" aria-label="Salva partita" title="Salva partita"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><path d="M17 21v-8H7v8M7 3v5h8"/></svg></button><button id="mute" type="button">Attiva audio</button></div></div>
  <div class="row money"><div class="wallet-side"><svg class="gold-coin" aria-hidden="true" viewBox="0 0 42 42"><defs><linearGradient id="idlerim" x2="1" y2="1"><stop stop-color="#fff5be"/><stop offset=".48" stop-color="#ffc56c"/><stop offset="1" stop-color="#a15f34"/></linearGradient><linearGradient id="idleface" x2="1" y2="1"><stop stop-color="#ffe89a"/><stop offset="1" stop-color="#d39040"/></linearGradient></defs><path d="m21 2 12 4 7 11-2 12-10 9-14 1L4 30 1 17 8 6z" fill="url(#idlerim)" stroke="#703f35" stroke-width="1.5"/><path d="M21 6l10 4 5 9-2 9-9 7-10 0-8-7-2-10 6-8z" fill="url(#idleface)" stroke="#976036" stroke-width="1.4"/><path d="m11 25 4-9 12-2 4 7-5 7-13 1z" fill="#a66233"/><path d="m11 24 4-8 12-2 4 6-6 5-12 1z" fill="#ffe7a0"/><path d="m15 17 11-2 3 4-5 4-11 1z" fill="#f8c46a"/></svg><div class="readout"><p class="metric-label">Tesoro</p><p id="gold">0</p><p class="sub" id="unit">oro</p></div></div><div class="income-panel"><p class="metric-label">Rendimento</p><p id="rate"><span id="rv">+0,0</span><small>/s</small></p><p class="sub" id="vein">Vena di pietra</p></div></div>
  <div class="track" role="progressbar" aria-label="Progressione delle vene"><div id="bar" style="width:0%"></div></div>
  <p id="next"><span id="next-vein"></span><span id="next-levels"></span></p>
@@ -4103,7 +4168,7 @@ async function acquireSaveSession() {
     if (workshopCanvas.height !== Math.round(h*dpr)) workshopCanvas.height=Math.round(h*dpr)
     workshopCtx.setTransform(dpr,0,0,dpr,0,0)
     const vein=veinIndex(sumLevels(sim.levels)), metal=METAL[vein]
-    const L={cx:w*.5,cy:h*.56,R:Math.min(w*.22,h*.34)}
+    const L={cx:w*.5,cy:h*.54,R:Math.min(w*.238,h*.337)}
     const preview={
       levels:sim.levels, shards:sim.shards, achBonus:sim.achBonus,
       permanent:sim.permanent, shopBoost:null, abilities:null, reduced:sim.reduced,
