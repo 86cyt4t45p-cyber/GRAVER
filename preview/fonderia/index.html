@@ -1,10 +1,10 @@
 <!doctype html>
-<!-- GRAVER V0.7.33 -->
+<!-- GRAVER V0.7.34 -->
 <html lang="it">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>GRAVER V0.7.33 · Filone d’oro</title>
+<title>GRAVER V0.7.34 · Filone d’oro</title>
 <meta name="theme-color" content="#181927">
 <meta name="apple-mobile-web-app-title" content="GRAVER">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -601,7 +601,7 @@ button:focus-visible,textarea:focus-visible,#c:focus-visible{outline:2px solid #
  #workshop-options .work-mark{font-size:8.5px;text-align:left}
 }
 
-/* V0.7.33: Filone d'oro colors and composition; only layout stability, icons and motion polish. */
+/* V0.7.34: Filone d'oro colors and composition; only layout stability, icons and motion polish. */
 html{height:100%;overflow:hidden;overscroll-behavior:none;padding:0}
 body{position:fixed;inset:0 auto auto 0;width:100%;height:100%;height:100svh;overflow:hidden;overscroll-behavior:none}
 main{height:100%;height:100svh;padding-block:env(safe-area-inset-top,0px) env(safe-area-inset-bottom,0px);padding-inline:env(safe-area-inset-left,0px) env(safe-area-inset-right,0px)}
@@ -679,7 +679,7 @@ main{height:100%;height:100svh;padding-block:env(safe-area-inset-top,0px) env(sa
 #mine-page #abilities button small{margin:0;max-width:100%;flex:none}
 #mine-page .money .income-panel{padding-block:0}
 #mine-page .income-panel #rate{margin-block:2px 1px}
-/* Scacchiera delle gemme · a complete screen, never a vertical list. */
+/* Scacchiera delle gemme · dodici caselle senza scorrimento. */
 #permanent-page{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(5px,1.3svh,12px);padding:clamp(5px,2vw,14px);overflow:hidden;overflow:clip;overscroll-behavior:none;touch-action:pinch-zoom}
 #permanent-page .gem-head,#permanent-page .gem-note,#permanent-page #permanent-items,#permanent-page #permanent-status{width:min(100%,458px);margin:0;flex:none}
 .gem-head{display:flex;align-items:center;justify-content:space-between;gap:6px;min-width:0}
@@ -714,12 +714,44 @@ main{height:100%;height:100svh;padding-block:env(safe-area-inset-top,0px) env(sa
  #permanent-page .gem-name{font-size:clamp(10px,2.7vw,13px)}
  #permanent-page #permanent-items .gem-effect{font-size:clamp(8px,2.3vw,10px)}
 }
+#permanent-page{justify-content:stretch;gap:clamp(4px,1.3svh,12px);padding:clamp(5px,1.7vw,16px)}
+#permanent-page :is(.gem-head,#permanent-items,#permanent-status){width:min(100%,560px)}
+#permanent-page #permanent-items{flex:1;min-height:0;max-height:620px;grid-template-rows:repeat(4,minmax(0,1fr));gap:4px}
+#permanent-page #permanent-items li{aspect-ratio:auto;min-block-size:0;max-block-size:none;align-content:center;grid-template-rows:auto minmax(min-content,1fr) auto auto}
+#permanent-page #permanent-items li:nth-child(odd){background:linear-gradient(145deg,#594060,#392b48)}
+#permanent-page .gem-icon{width:clamp(18px,4.7vw,30px)}
+#permanent-page .gem-name{font-size:clamp(11px,3vw,16px);text-wrap:balance}
+#permanent-page #permanent-items .gem-effect{font-size:clamp(9px,2.4vw,12px);line-height:1.15;white-space:normal;text-wrap:pretty}
+#permanent-page #permanent-status{min-height:1.15em;text-align:center}
+@media(min-height:660px){#permanent-page #permanent-items button{min-height:36px}}
+@media(max-height:520px){
+ #permanent-page #permanent-items li{gap:2px;padding:3px 4px}
+ #permanent-page #permanent-items button{min-height:22px}
+ #permanent-page .gem-icon{width:17px}
+ #permanent-page .gem-level{font-size:9px}
+}
+@media(orientation:landscape) and (max-height:550px) and (min-width:550px){
+ #permanent-page :is(.gem-head,#permanent-items,#permanent-status){width:min(100%,1000px)}
+ #permanent-page #permanent-items{grid-template-columns:repeat(6,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr))}
+ #permanent-page #permanent-items li:nth-child(n+7){background:linear-gradient(145deg,#463255,#302841)}
+ #permanent-page #permanent-items li:nth-child(n+7):nth-child(even){background:linear-gradient(145deg,#594060,#392b48)}
+ #permanent-page .gem-name{font-size:clamp(10px,1.5vw,11px)}
+ #permanent-page #permanent-items .gem-effect{font-size:clamp(8px,1.5vw,11px)}
+}
+@media(orientation:landscape) and (max-height:550px) and (min-width:550px){
+ #permanent-page{gap:3px}
+ #permanent-page .gem-icon{width:15px}
+ #permanent-page #permanent-items li{padding:2px 3px}
+ #permanent-page .gem-name{line-height:1.15}
+ #permanent-page #permanent-items .gem-effect{line-height:1.22}
+}
+
 </style>
 
 </head>
 <body>
 <dialog id="settings-menu" aria-labelledby="settings-title">
- <header class="settings-head row"><div><span class="eyebrow">GRAVER · V0.7.33</span><h2 id="settings-title">Impostazioni</h2></div><button id="settings-close" type="button" aria-label="Chiudi impostazioni" autofocus>×</button></header>
+ <header class="settings-head row"><div><span class="eyebrow">GRAVER · V0.7.34</span><h2 id="settings-title">Impostazioni</h2></div><button id="settings-close" type="button" aria-label="Chiudi impostazioni" autofocus>×</button></header>
  <div class="settings-actions">
   <button id="data" type="button">Salva partita</button>
   <button id="transfer" type="button">Importa / Esporta</button>
@@ -735,7 +767,7 @@ main{height:100%;height:100svh;padding-block:env(safe-area-inset-top,0px) env(sa
 <dialog id="museum" aria-labelledby="museum-title"><div class="museum-card"><header><h2 id="museum-title">Museo dei minerali</h2><p id="museum-progress"></p></header><ul id="museum-list"></ul><footer><button id="museum-close" type="button" autofocus>Chiudi museo</button></footer></div></dialog>
 <div id="rot">Ruota il telefono in verticale per giocare</div>
 <div id="dlg" hidden><div class="card">
- <p class="k">Salvataggio · V0.7.33</p>
+ <p class="k">Salvataggio · V0.7.34</p>
  <h2>Salva o carica la partita</h2>
  <p>Salva un file di partita oppure copia il codice. Per riprendere, carica il file o incolla il codice e premi Importa.</p>
  <textarea id="code" rows="4" spellcheck="false" aria-label="Codice della partita"></textarea>
@@ -750,7 +782,7 @@ main{height:100%;height:100svh;padding-block:env(safe-area-inset-top,0px) env(sa
   <button id="dclose" type="button">Chiudi</button>
  </div>
 </div></div>
-<div id="gdlg" hidden><div class="card"><p class="k">Obiettivi · V0.7.33</p><h2 id="gh">0</h2><p id="gb"></p><p id="gs"></p><p id="g-session" hidden></p><ul id="glist"></ul><div class="btns"><button id="museum-open" type="button">Museo dei minerali</button><button id="gclose" type="button">Chiudi</button></div></div></div>
+<div id="gdlg" hidden><div class="card"><p class="k">Obiettivi · V0.7.34</p><h2 id="gh">0</h2><p id="gb"></p><p id="gs"></p><p id="g-session" hidden></p><ul id="glist"></ul><div class="btns"><button id="museum-open" type="button">Museo dei minerali</button><button id="gclose" type="button">Chiudi</button></div></div></div>
 <dialog id="reb-dialog" class="card" aria-labelledby="reb-title">
  <h2 id="reb-title">Rinascita</h2>
  <p id="reb-gain"></p>
@@ -798,7 +830,7 @@ main{height:100%;height:100svh;padding-block:env(safe-area-inset-top,0px) env(sa
  </div>
  <div id="mine-page" class="game-page" role="region" aria-label="Miniera">
 <header>
- <div class="row"><div style="min-width:0"><h1 class="game-title"><svg aria-hidden="true" class="graver-crest" viewBox="0 0 42 44"><path d="M21 1 36 7l4 15-7 14-12 7-12-7L2 22 6 7z" fill="#573e56" stroke="#e4a95c" stroke-width="2"/><path d="M21 5 33 10l4 12-6 10-10 6-10-6-6-10 4-12z" fill="#27243c"/><path d="m12 30 16-16 2 2-16 17z" fill="#ffd385"/><path d="M17 11c7-4 14 0 17 7l-4 1c-4-4-8-6-14-6z" fill="#f1ae61"/><path d="m12 18 2-4 4 3-2 4zM25 29l4-3 3 2-3 4z" fill="#ffe2a1"/></svg><span>GRAVER <small>V0.7.33</small></span></h1><p class="sub" id="machine">Mulino arrugginito</p></div><div class="tools"><button id="settings-open" type="button" aria-label="Impostazioni" aria-haspopup="dialog" aria-controls="settings-menu" aria-expanded="false"><svg class="graver-badge" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path class="badge-fill" d="m10 2 4 0 1 3 3-1 3 4-2 2v3l2 2-3 4-3-1-1 3h-4l-1-3-3 1-3-4 2-2v-3L3 8l3-4 3 1Z"/><path d="m10 2 4 0 1 3 3-1 3 4-2 2v3l2 2-3 4-3-1-1 3h-4l-1-3-3 1-3-4 2-2v-3L3 8l3-4 3 1Z"/><path class="badge-glint" d="m12 8 3 3.5-3 3.5-3-3.5z"/></svg></button></div></div>
+ <div class="row"><div style="min-width:0"><h1 class="game-title"><svg aria-hidden="true" class="graver-crest" viewBox="0 0 42 44"><path d="M21 1 36 7l4 15-7 14-12 7-12-7L2 22 6 7z" fill="#573e56" stroke="#e4a95c" stroke-width="2"/><path d="M21 5 33 10l4 12-6 10-10 6-10-6-6-10 4-12z" fill="#27243c"/><path d="m12 30 16-16 2 2-16 17z" fill="#ffd385"/><path d="M17 11c7-4 14 0 17 7l-4 1c-4-4-8-6-14-6z" fill="#f1ae61"/><path d="m12 18 2-4 4 3-2 4zM25 29l4-3 3 2-3 4z" fill="#ffe2a1"/></svg><span>GRAVER <small>V0.7.34</small></span></h1><p class="sub" id="machine">Mulino arrugginito</p></div><div class="tools"><button id="settings-open" type="button" aria-label="Impostazioni" aria-haspopup="dialog" aria-controls="settings-menu" aria-expanded="false"><svg class="graver-badge" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path class="badge-fill" d="m10 2 4 0 1 3 3-1 3 4-2 2v3l2 2-3 4-3-1-1 3h-4l-1-3-3 1-3-4 2-2v-3L3 8l3-4 3 1Z"/><path d="m10 2 4 0 1 3 3-1 3 4-2 2v3l2 2-3 4-3-1-1 3h-4l-1-3-3 1-3-4 2-2v-3L3 8l3-4 3 1Z"/><path class="badge-glint" d="m12 8 3 3.5-3 3.5-3-3.5z"/></svg></button></div></div>
  <div class="row money"><div class="wallet-side"><svg class="gold-coin" aria-hidden="true" viewBox="0 0 42 42"><defs><linearGradient id="idlerim" x2="1" y2="1"><stop stop-color="#fff5be"/><stop offset=".48" stop-color="#ffc56c"/><stop offset="1" stop-color="#a15f34"/></linearGradient><linearGradient id="idleface" x2="1" y2="1"><stop stop-color="#ffe89a"/><stop offset="1" stop-color="#d39040"/></linearGradient></defs><path d="m21 2 12 4 7 11-2 12-10 9-14 1L4 30 1 17 8 6z" fill="url(#idlerim)" stroke="#703f35" stroke-width="1.5"/><path d="M21 6l10 4 5 9-2 9-9 7-10 0-8-7-2-10 6-8z" fill="url(#idleface)" stroke="#976036" stroke-width="1.4"/><path d="m11 25 4-9 12-2 4 7-5 7-13 1z" fill="#a66233"/><path d="m11 24 4-8 12-2 4 6-6 5-12 1z" fill="#ffe7a0"/><path d="m15 17 11-2 3 4-5 4-11 1z" fill="#f8c46a"/></svg><div class="readout"><p class="metric-label">Tesoro</p><p id="gold">0</p><p class="sub" id="unit">oro</p></div></div><div class="income-panel"><p class="metric-label">Rendimento</p><p id="rate"><span id="rv">+0,0</span><small>/s</small></p><p class="sub" id="vein">Vena di pietra</p></div></div>
  <div class="track" role="progressbar" aria-label="Progressione delle vene"><div id="bar" style="width:0%"></div></div>
  <p id="next"><span id="next-vein"></span><span id="next-levels"></span></p>
@@ -828,9 +860,8 @@ main{height:100%;height:100svh;padding-block:env(safe-area-inset-top,0px) env(sa
  </div>
  <div id="permanent-page" class="game-page side-page" role="region" aria-labelledby="permanent-title" inert>
   <div class="gem-head"><h2 id="permanent-title">Abilità permanenti</h2><p id="permanent-balance"></p></div>
-  <p class="gem-note">Ottieni gemme con Rinascita. Ogni casella sale fino a LV.10.</p>
   <ul id="permanent-items" aria-label="Abilità permanenti da acquistare con gemme"></ul>
-  <p id="permanent-status" role="status"></p>
+  <p id="permanent-status" role="status">LV.10 max · Gemme da Rinascita</p>
  </div>
  <div id="league-page" class="game-page side-page" role="region" aria-labelledby="league-title" inert>
   <div class="page-hero league-hero"><span class="hero-icon" aria-hidden="true">♜</span><div class="hero-copy"><span class="eyebrow">Prossimamente</span><h2 id="league-title">Lega</h2><p>In sviluppo</p></div></div>
@@ -871,6 +902,12 @@ const PERMANENT_ABILITIES = {
     combo: { name: "Ritmo costante", description: "La combo dura 1 s invece di 0,8 s", cost: 2, multiplier: 1.25 },
     ore: { name: "Crivello di precisione", description: "+12% oro quando frantumi una roccia", cost: 4, multiplier: 1.12 },
     geode: { name: "Maestro delle geodi", description: "+20% oro dalle geodi frantumate", cost: 5, multiplier: 1.20 },
+    pick: { name: "Piccone preciso", cost: 2, multiplier: 1.01 },
+    hammer: { name: "Colpo pesante", cost: 3, multiplier: 1.08 },
+    seeker: { name: "Fiuto per geodi", cost: 4, multiplier: 1.01 },
+    shift: { name: "Turno lungo", cost: 4, multiplier: 2 },
+    trade: { name: "Mercante", cost: 3, multiplier: 1.04 },
+    forge: { name: "Fuoco vivo", cost: 5, multiplier: 1.05 },
 };
 const PERMANENT_IDS = Object.keys(PERMANENT_ABILITIES);
 const SHOP_BOOSTS = {
@@ -889,6 +926,12 @@ const PERMANENT_BOARD = {
   combo: { art: 'M4 13a8 8 0 0 1 13-7l3 3m0-5v5h-5 M20 11a8 8 0 0 1-13 7l-3-3m0 5v-5h5 M12 8v5l3 2', effect: 'durata combo' },
   ore: { art: 'M3 8h18l-3 8H6z M6 16l2 4h8l2-4 M7 11h2m2 0h2m2 0h2m-8 3h2m2 0h2 M7 5l2-2 2 2m4 0 2-2 2 2', effect: 'oro rocce' },
   geode: { art: 'M5 5l7-3 7 3 3 7-5 8-5 2-5-2-5-8Z M6 11l3-4 4 2 3-2 3 5-3 5-4 2-4-3Z M12 10l2 4-2 2-2-2Z', effect: 'oro geodi' },
+  pick: { art: 'M3 19 14 8l2 2L5 21Z M7 4q10-2 14 8-7-6-14-8Z M4 8v4m-2-2h4', effect: 'critici', unit: 'pp' },
+  hammer: { art: 'M3 19 13 9l2 2L5 21Z M10 6l4-4 8 8-4 4Z M16 17l-2 3m5-4 2 3', effect: 'impatto tocchi' },
+  seeker: { art: 'M10 3a7 7 0 1 0 0 14 7 7 0 1 0 0-14Z M15 15l6 6M10 6l3 4-3 4-3-4Z', effect: 'geodi', unit: 'pp' },
+  shift: { art: 'M6 3h12M6 21h12m-10 0v-3l4-6-4-6V3m8 18v-3l-4-6 4-6V3M9 17h6', effect: 'limite offline', unit: 'h' },
+  trade: { art: 'M3 12 12 3h8v8l-9 10Z M16.5 6.5h.1 M9 15l5-5m-6 2h.1m3 3h.1', effect: 'prezzo bonus', unit: 'discount' },
+  forge: { art: 'M13 2c2 6 7 8 7 13a8 8 0 0 1-16 0c0-3 2-6 4-8 0 3 2 4 2 4 3-3 4-6 3-9Z M12 14c2 2 3 4 2 6H9c-1-2 1-4 3-6Z', effect: 'Denti di fuoco' },
 };
 const gemNumber = new Intl.NumberFormat("it-IT", { maximumFractionDigits: 2 });
 function permanentLevel(save, id) {
@@ -1161,6 +1204,7 @@ function equipWorkshop(sim, slot, id) {
 
 function statsOf(sim) {
     const stats = machineStats(sim.levels, sim.shards, sim.achBonus);
+    stats.luckChance = Math.min(LUCK_MAX, stats.luckChance + (permanentMultiplier(sim, "seeker") - 1));
     const wheel = permanentMultiplier(sim, "wheel");
     const shopWheel = shopMultiplier(sim, "wheel");
     const forge = workshopMultiplier(sim, "damage");
@@ -1588,16 +1632,17 @@ function currentSave(sim) {
         ach: [...sim.ach],
     };
 }
-function shopPrice(id, baseGps) {
+function shopPrice(id, baseGps, sim) {
     const item = SHOP_BOOSTS[id];
-    return Math.max(item.minimum, Math.ceil(baseGps * item.priceSeconds));
+    const price = Math.max(item.minimum, Math.ceil(baseGps * item.priceSeconds));
+    return Math.max(1, Math.ceil(price * (2 - permanentMultiplier(sim, "trade")) - 1e-9));
 }
 function shopMultiplier(sim, id, now = Date.now()) {
     return sim.shopBoost?.id === id && sim.shopBoost.until > now ? SHOP_BOOSTS[id].multiplier : 1;
 }
 function buyShopBoost(sim, id, now = Date.now()) {
     if (!SHOP_IDS.includes(id) || saveStatus.conflict || readShopBoost(sim.shopBoost, now)) return false;
-    const price = shopPrice(id, theoreticalGps(sim));
+    const price = shopPrice(id, theoreticalGps(sim), sim);
     if (sim.gold < price) return false;
     const before = currentSave(sim);
     const gold = before.gold - price;
@@ -3214,7 +3259,7 @@ function applyOffline(sim, now = Date.now()) {
     let elapsed = (now - sim.lastSeen) / 1000;
     if (!Number.isFinite(elapsed) || elapsed < 0)
         elapsed = 0;
-    elapsed = Math.min(OFFLINE_CAP, elapsed);
+    elapsed = Math.min(OFFLINE_CAP + 3600 * (permanentMultiplier(sim, "shift") - 1), elapsed);
     sim.lastSeen = now;
     if (elapsed < 8)
         return { gold: 0, seconds: elapsed };
@@ -3326,13 +3371,13 @@ function tapSim(sim, x, y, w, h) {
     const tapGold = boosted ? gain * ABILITIES.multitap.multiplier : gain;
     if (boosted) sim.sessionUsage.multitapBonusGold += tapGold - gain;
     earn(sim, tapGold);
-    const crit = Math.random() < TAP_CRIT;
+    const crit = Math.random() < TAP_CRIT + (permanentMultiplier(sim, "pick") - 1);
     sim.stats.taps++;
     if (crit)
         sim.stats.crits++;
     sim.stats.maxCombo = Math.max(sim.stats.maxCombo, sim.combo);
     if (active.coreRemaining !== null) active.coreRemaining = 0;
-    else active.age = crit ? cycle : Math.min(cycle, active.age + Math.max(0.12, cycle * TAP_ADVANCE * sim.combo));
+    else active.age = crit ? cycle : Math.min(cycle, active.age + Math.max(0.12, cycle * TAP_ADVANCE * sim.combo) * permanentMultiplier(sim, "hammer"));
     active.squash = 1;
     if (!sim.reduced)
         sim.trauma = Math.min(1, sim.trauma + (crit ? 0.3 : 0.16));
@@ -3455,9 +3500,10 @@ function step(sim, dt, w, h) {
             }
         }
         const fireSeconds = Math.min(dt, abilityTime(sim, "fire"));
+        const fireRate = (ABILITIES.fire.multiplier - 1) * permanentMultiplier(sim, "forge");
         if (fireSeconds > 0)
-            sim.sessionUsage.fireBonusSeconds += fireSeconds * (ABILITIES.fire.multiplier - 1);
-        active.age += dt + fireSeconds * (ABILITIES.fire.multiplier - 1);
+            sim.sessionUsage.fireBonusSeconds += fireSeconds * fireRate;
+        active.age += dt + fireSeconds * fireRate;
         const cycle = rockCycle(active, stats.dps);
         if (active.age >= cycle) {
             if (active.layered) {
@@ -3757,11 +3803,10 @@ async function acquireSaveSession() {
     })
   }
   const permanentTiles = {}
-  for (const [i, id] of PERMANENT_IDS.entries()) {
+  for (const id of PERMANENT_IDS) {
     const item = PERMANENT_ABILITIES[id]
     const row = document.createElement('li')
     row.dataset.ability = id
-    row.dataset.shade = (i % 2) === 0 ? 'light' : 'dark'
     row.innerHTML = '<div class="gem-top"><svg viewBox="0 0 24 24" class="gem-icon" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" d="' + PERMANENT_BOARD[id].art + '"/></svg><span class="gem-level"></span></div><strong class="gem-name">' + item.name + '</strong><small class="gem-effect"></small><button type="button"></button>'
     const button = row.querySelector('button')
     button.onclick = () => {
@@ -3850,7 +3895,7 @@ async function acquireSaveSession() {
       const available = abilityAvailable(sim, id)
       const active = Math.ceil(abilityTime(sim, id, now))
       const remaining = Math.ceil(Math.max(0, readyAt - now) / 1000)
-      const effect = id === 'multitap' ? '×10 oro al tocco' : 'Rottura ×2,5 più rapida'
+      const effect = id === 'multitap' ? '×10 oro al tocco' : 'Rottura ×' + gemNumber.format(1 + (ABILITIES.fire.multiplier - 1) * permanentMultiplier(sim, 'forge'))
       const opportunity = available && unlocked && !remaining && !saveStatus.conflict && !s.offline
         ? abilityOpportunity(sim, id) : ''
       const status = !available ? VEINS[def.vein].vein
@@ -3884,7 +3929,7 @@ async function acquireSaveSession() {
       set('#shop-balance', 'Oro disponibile · ' + formatGold(s.gold))
       for (const id of SHOP_IDS) {
         const item = SHOP_BOOSTS[id]
-        const price = shopPrice(id, s.baseGps)
+        const price = shopPrice(id, s.baseGps, sim)
         const label = boost?.id === id ? boostLeft + ' s' : 'Compra · ' + formatGold(price) + ' oro'
         updateCatalogButton(shopButtons[id], label, item.name, Boolean(boost) || s.gold < price || saveStatus.conflict)
       }
@@ -3898,12 +3943,17 @@ async function acquireSaveSession() {
         const level = permanentLevel(sim, id)
         const max = level === PERMANENT_MAX
         const cost = permanentCost(id, level)
-        const bonus = lv => id === 'combo'
-          ? gemNumber.format(COMBO_WINDOW * permanentAt(id, lv)) + ' s combo'
-          : '+' + gemNumber.format((permanentAt(id, lv) - 1) * 100) + '% ' + PERMANENT_BOARD[id].effect
+        const bonus = lv => {
+          const mul = permanentAt(id, lv)
+          const {unit, effect} = PERMANENT_BOARD[id]
+          if (id === 'combo') return gemNumber.format(COMBO_WINDOW * mul) + ' s combo'
+          if (unit === 'h') return '+' + gemNumber.format(mul - 1) + ' h offline'
+          const value = gemNumber.format((mul - 1) * 100)
+          return (unit === 'discount' ? '−' : '+') + value + (unit === 'pp' ? ' p.p. ' : '% ') + effect
+        }
         const badgeText = 'LV.' + level + ' / 10'
         if (badge.textContent !== badgeText) badge.textContent = badgeText
-        const effectText = level ? bonus(level) : 'LV.1: ' + bonus(1)
+        const effectText = bonus(level || 1)
         if (effect.textContent !== effectText) effect.textContent = effectText
         row.dataset.owned = String(level > 0)
         row.dataset.max = String(max)
@@ -4318,7 +4368,7 @@ async function acquireSaveSession() {
     }
     if (next === 0) set('#shop-status', '')
     if (next === 1) selectWorkshopSlot(workshopSlot)
-    if (next === 3) set('#permanent-status', '')
+    if (next === 3) set('#permanent-status', 'LV.10 max · Gemme da Rinascita')
     render(snapshot(sim))
   }
 
