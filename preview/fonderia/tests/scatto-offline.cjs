@@ -1,0 +1,81 @@
+const fs = require('node:fs'), vm = require('node:vm'), assert = require('node:assert/strict');
+const html = fs.readFileSync(process.argv[2] || __dirname + '/../index.html', 'utf8');
+const code = html.split('<script>')[1].split('</script>')[0];
+new vm.Script(code);
+const t = 1765000000000;
+const time = {now:t};
+const storage = new Map();
+const context = vm.createContext({assert,btoa,atob, storage,time,t, Date:class extends Date {static now(){return time.now;}}});
+vm.runInContext(code.split(';(async () => {')[0]+String.raw`
+const near=(x,y)=>assert(Math.abs(x-y)<1e-7,x+' != '+y);
+const seed={...defaultSave(),gold:500,lifetime:500,runGold:500};
+const reset=(raw, now=t)=>{
+    time.now=now;
+    singleton=null;
+    storage.clear();
+    storage.set(SAVE_KEY,typeof raw==='string'?raw:JSON.stringify(raw));
+    Object.assign(saveStatus,{ok:true,backupOk:true,recoveredFrom:null,blocked:false,conflict:false});
+    return createSim(true);
+};
+saveStorage={getItem:k=>storage.get(k)??null,setItem:(k,v)=>storage.set(k,v)};
+const start=reset(seed);
+const cost=shopPrice('wheel',theoreticalGps(start),start);
+assert.equal(cost,35);
+assert(buyShopBoost(start,'wheel'));
+near(start.gold,seed.gold-cost);
+const raw=storage.get(SAVE_KEY), paid=start.gold, duration=SHOP_BOOSTS.wheel.duration;
+const normal=theoreticalGps({...start,shopBoost:null})*OFFLINE_EFF;
+const fast=theoreticalGps(start)*OFFLINE_EFF;
+const extra=fast-normal;
+const rows=[];
+for(const s of [0,5,8,19,19.5,20,20.5,21,30,43200,50000]){
+    const withBoost=reset(raw,t+s*1000), payout=withBoost.gold-paid;
+    const saved=storage.get(SAVE_KEY);
+    const control=reset({...seed,gold:paid},t+s*1000);
+    const without=control.gold-paid;
+    near(without,s<8?0:normal*Math.min(s,OFFLINE_CAP));
+    near(payout, without+(s<8?0:extra*Math.min(s,duration)));
+    if(s>=duration) {
+        assert.equal(withBoost.shopBoost,null);
+        assert.equal(JSON.parse(saved).shopBoost,null);
+    } else assert.equal(withBoost.shopBoost.until,t+20000);
+    if(s===30){
+        near(withBoost.offline.gold,payout);
+        near(reset(saved,t+s*1000).gold,withBoost.gold);
+        near(reset(saved,t+(s+10)*1000).gold,withBoost.gold+10*normal);
+    }
+    rows.push([s,payout.toFixed(2),without.toFixed(2)]);
+}
+const mid=reset(raw,t+12000);
+const midSave=storage.get(SAVE_KEY), midPaid=mid.gold;
+assert.equal(JSON.parse(midSave).lastSeen,t+12000);
+const resumed=reset(midSave,t+27000);
+near(resumed.gold-midPaid,8*fast+7*normal);
+assert.equal(resumed.shopBoost,null);
+const hidden=reset(raw,t);
+time.now=t+30000;
+near(applyOffline(hidden).gold,20*fast+10*normal);
+assert.equal(hidden.shopBoost,null);
+near(applyOffline(hidden).gold,0);
+const hiddenLater=reset(raw,t+11000);
+assert(persist(hiddenLater));
+time.now=t+31000;
+near(applyOffline(hiddenLater).gold,9*fast+11*normal);
+const wrongClock=reset(raw,t);
+time.now=t-2000;
+near(applyOffline(wrongClock).gold,0);
+const taps=reset(seed);
+assert(buyShopBoost(taps,'taps'));
+const tapsRaw=storage.get(SAVE_KEY);
+const tapsGold=taps.gold;
+near(reset(tapsRaw,t+60000).gold-tapsGold,60*normal);
+const night=reset({...seed,shards:50,permanent:['shift','night'],permanentLevels:{shift:1,night:1}});
+assert(buyShopBoost(night,'wheel'));
+const nightSave=storage.get(SAVE_KEY), nightPaid=night.gold;
+const mult=permanentMultiplier(night,'night');
+const nightNormal=theoreticalGps({...night,shopBoost:null})*OFFLINE_EFF;
+const nightExtra=theoreticalGps(night)*OFFLINE_EFF-nightNormal;
+const nightResult=reset(nightSave,t+20*3600000);
+near(nightResult.gold-nightPaid,(13*3600*nightNormal+20*nightExtra)*mult);
+rows;
+`,context).forEach(([s,p,c])=>console.log(s+'s: '+p+' gold, control '+c));
