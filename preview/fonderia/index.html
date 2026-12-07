@@ -1,10 +1,10 @@
 <!doctype html>
-<!-- GRAVER V0.7.35 -->
+<!-- GRAVER V0.7.36 -->
 <html lang="it">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>GRAVER V0.7.35 · Filone d’oro</title>
+<title>GRAVER V0.7.36 · Filone d’oro</title>
 <meta name="theme-color" content="#181927">
 <meta name="apple-mobile-web-app-title" content="GRAVER">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -601,7 +601,7 @@ button:focus-visible,textarea:focus-visible,#c:focus-visible{outline:2px solid #
  #workshop-options .work-mark{font-size:8.5px;text-align:left}
 }
 
-/* V0.7.35: Filone d'oro colors and composition; only layout stability, icons and motion polish. */
+/* V0.7.36: Filone d'oro colors and composition; only layout stability, icons and motion polish. */
 html{height:100%;overflow:hidden;overscroll-behavior:none;padding:0}
 body{position:fixed;inset:0 auto auto 0;width:100%;height:100%;height:100svh;overflow:hidden;overscroll-behavior:none}
 main{height:100%;height:100svh;padding-block:env(safe-area-inset-top,0px) env(safe-area-inset-bottom,0px);padding-inline:env(safe-area-inset-left,0px) env(safe-area-inset-right,0px)}
@@ -817,12 +817,127 @@ main{height:100%;height:100svh;padding-block:env(safe-area-inset-top,0px) env(sa
  --rock-face:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 48' preserveAspectRatio='none'%3E%3Cpath fill='%232d3946' d='M0 39l19-5 6 5 27 3 17-8 31 7v7H0Z'/%3E%3Cpath fill='none' stroke='%23a5cbcc' d='m3 19 13-7 11 2 7-5m62 9-6-4-10 3M5 42l8-5 8 3m58-2 9-3 6 4'/%3E%3C/svg%3E");
 }
 
+/* The mine is a playable illustration: timber sign, brass scales, cut-paper tool labels. */
+#mine-page {
+ --m-ink:#2c2029;--m-cream:#ffebc5;--m-dim:#dfb486;--m-edge:#2d222b;
+ background:
+ url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 170 150'%3E%3Cpath d='m0 22 17-9 10 5 18-7m78 14 12 11 19 2 16-8M0 78l13 6 6 17 24 6M127 96l18-6 8 18 17 8M26 150l14-17 26 6 12 11M57 45l12 6 13-5' fill='none' stroke='%23705159' opacity='.45'/%3E%3C/svg%3E") 50% 20% / 170px 150px,
+ linear-gradient(#382d41,#2b2638 52%,#342a3c);
+}
+#mine-page header{padding:5px 8px 4px;gap:3px;grid-template-rows:44px 49px 6px 13px 34px}
+#mine-page .mine-sign{
+ position:relative;isolation:isolate;align-items:center;min-height:0;
+ padding:2px 6px 3px 8px;border:2px solid #271c25;border-radius:10px 8px 11px 8px;
+ background:
+ url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 48' preserveAspectRatio='none'%3E%3Cpath d='M1 6c78 5 70-6 130-4s95 9 166 4M3 42c60-8 64 6 131 4 66-2 105 0 160-5M91 39c28-9 51 9 75 4m-61-4c18-4 32 6 42 3' stroke='%23d2a16a' opacity='.6' stroke-width='1.3' fill='none'/%3E%3C/svg%3E") center/100% 100%,
+ linear-gradient(174deg,#895b3e 0 48%,#744632 50% 100%);
+ box-shadow:inset 0 1px #ca9865,0 2px #241c25;
+}
+#mine-page h1.game-title{font:900 clamp(18px,5.25vw,26px)/.98 Georgia,serif;color:#fff0c8;letter-spacing:-.03em;text-shadow:0 2px #4e2827;padding:0}
+#mine-page .game-title small{font:800 9px/1 system-ui,sans-serif;color:#f8dfaf;text-shadow:none}
+#mine-page .game-title .graver-crest{width:24px;height:24px;flex:none;filter:drop-shadow(0 1px #34222a)}
+#mine-page #machine{margin:-1px 0 0 30px;padding:0;background:none;border:0;color:#ffdda5;font-size:9px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#mine-page #settings-open{width:34px;height:32px;border:1px solid #52342c;border-radius:8px;background:#d39a61;color:#382630;box-shadow:inset 0 1px #ffd299,0 2px #502d2b}
+#mine-page #settings-open .badge-fill{fill:#fff0b0;opacity:.5}
+#mine-page .money{
+ background:linear-gradient(108deg,#f3d9a8 0 54%,#eac58c 54% 65%,#ddb47d 66%);
+ border:2px solid #2d2028;border-radius:8px 11px 7px 10px;box-shadow:inset 0 0 0 1px #ffe2aa,0 2px #241f2a;
+ color:var(--m-ink);padding:2px 8px;align-items:center;
+}
+#mine-page .money .wallet-side{gap:6px}
+#mine-page .money .gold-coin{width:clamp(25px,8vw,33px);height:auto;filter:drop-shadow(0 1px #7f5135)}
+#mine-page .metric-label{color:#5d3c3a;font-size:9px;line-height:1;font-weight:850;letter-spacing:.075em}
+#mine-page #gold,#mine-page #rv,#mine-page #rate small {color:#35252b;text-shadow:none}
+#mine-page #gold{font:900 clamp(20px,7vw,32px)/.98 Georgia,serif}
+#mine-page .money .income-panel{background:none;border-left:1px dashed #9f704d;border-radius:0;color:#4e2f34;box-shadow:none;padding-block:0;min-width:76px;text-align:right}
+#mine-page #rate{line-height:.98;font-weight:900;color:#4e2f34}
+#mine-page #unit,#mine-page #vein{color:#513637;font-size:9px;text-shadow:none;margin:0;line-height:1}
+#mine-page .track{border:1px solid #211c27;background:#302438;border-radius:5px;box-shadow:inset 0 1px #714e5b}
+#mine-page #bar{background:linear-gradient(#ffe49d,#e59e54);box-shadow:none}
+#mine-page #next{color:#e5c4a8;font-size:9px;line-height:13px;padding:0 1px}
+#mine-page #next strong,#mine-page #next-levels{color:#fae3c2}
+#mine-page #abilities{gap:4px}
+#mine-page #abilities button,#mine-page #abilities #fire {
+ --ability-ink:#deb1ec; --ability-wood:#573c60;
+ position:relative;min-width:0;padding:2px 4px 2px 28px;border:1px solid #291f2b;border-radius:7px 10px 7px 6px;
+ color:#f8e7d1;background:linear-gradient(158deg,var(--ability-wood),#332b42 74%);box-shadow:inset 0 1px #866a7b;
+}
+#mine-page #abilities #fire{--ability-ink:#ffd18d;--ability-wood:#754b45}
+#mine-page #abilities button:not(:disabled),#mine-page #abilities button.active{border-color:var(--ability-ink)}
+#mine-page #abilities button:disabled:not(.active){opacity:1;color:#e5cfd7}
+#mine-page #abilities button strong{font:800 12px/.99 Georgia,serif;white-space:nowrap}
+#mine-page #abilities button small{color:#f1d8dd;font-size:9px}
+#mine-page .ability-sigil{top:50%;left:5px;width:18px;height:19px;color:var(--ability-ink);transform:translateY(-50%);filter:drop-shadow(1px 1px #25192a)}
+#mine-page #box{
+ margin:0 7px;min-height:0;border:2px solid #251c29;border-radius:13px 16px 10px 12px;
+ box-shadow:0 2px #211a24,0 -1px #a87b6f,inset 0 0 0 1px #996f69;
+}
+#mine-page #box::after{box-shadow:inset 0 0 0 1px #ead0a849;z-index:1}
+#mine-page .stage-stamp{
+ z-index:1;left:6px;top:6px;transform:rotate(-3deg);border:1px solid #38252d;border-radius:4px 2px 4px 3px;
+ background:#d6a168;color:#3b272b;box-shadow:0 1px #38252d;
+ font:900 9px/1 Georgia,serif;padding:3px 5px;text-transform:none;letter-spacing:.025em;
+}
+#mine-page #combo,#mine-page #banner,#mine-page #hint{background:#382a41;border-color:#bf976e;color:#ffe9c2}
+#mine-page >section{
+ position:relative;z-index:2;margin:4px 7px 3px;padding:2px 5px 4px;border:2px solid #231c26;border-radius:8px 10px 9px 8px;
+ background:repeating-linear-gradient(175deg,transparent 0 13px,#271d292a 14px 15px),#65483f;
+ box-shadow:inset 0 1px #a77a57;
+}
+#mine-page .upgrade-head{min-height:22px;margin:0 1px 3px;gap:3px}
+#mine-page .upgrade-head h2{color:#ffe8b5;font:900 clamp(12px,3.8vw,16px)/1 Georgia,serif;text-shadow:0 1px #41262c}
+#mine-page #buy{min-height:21px;padding:2px 5px;font-size:9px;background:#3c2d3e;color:#ffebc4;border-color:#b1846f;box-shadow:0 1px #2b202b}
+#mine-page #ups{gap:3px}
+#mine-page #ups button[data-upgrade]{
+ --tool-paper:#edcaad; --tool-dark:#563c3e;
+ padding:2px 3px;min-height:41px;border-radius:6px 7px 5px 7px;border-color:#352731;
+ background:var(--tool-paper);color:#322531;box-shadow:inset 0 1px #fff3d4,0 1px #372832;
+}
+#mine-page #ups button[data-upgrade=speed]{--tool-paper:#d9e7db}
+#mine-page #ups button[data-upgrade=size]{--tool-paper:#dbdcf0}
+#mine-page #ups button[data-upgrade=value]{--tool-paper:#f0d6a1}
+#mine-page #ups button[data-upgrade=luck]{--tool-paper:#eed1e7}
+#mine-page #ups button[data-upgrade]:disabled{opacity:1;filter:saturate(.67)}
+#mine-page #ups button.ok{border-color:#c2874a;box-shadow:0 1px #261d25,inset 0 0 0 1px #fff5cf}
+#mine-page #ups button .r{grid-template-columns:16px minmax(0,1fr) max-content;gap:2px}
+#mine-page #ups button .r svg{width:16px;height:16px;border:0;padding:0;background:transparent;overflow:visible}
+#mine-page #ups button .nm{color:#382833;font:850 11px/1.05 Georgia,serif;letter-spacing:-.015em}
+#mine-page #ups button .lv{font-size:7.8px;color:#60444a}
+#mine-page #ups button .ln{font-size:8.7px;color:#513946;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#mine-page #ups button .cs,#mine-page #ups button:disabled .cs{font-size:9px;color:#fff0ce;background:#58404a;border:0;padding:2px 3px;border-radius:4px;line-height:1.04}
+#mine-page #ups button.ok .cs{color:#39242a;background:#ffca66}
+#mine-page #ups button .cs::before{display:none}
+#mine-page #offline .card{background:#f8e3be;color:#352534;border-color:#442c38;box-shadow:0 4px #2a1e2c}
+#mine-page #offline .card p{color:#513542}
+#mine-page #offline .card #offG{color:#63402e}
+#mine-page #offline .card h2{font-family:Georgia,serif}
+#mine-page #collect{background:#e2a261;color:#2f2027;border:1px solid #724d3e}
+@media(min-height:700px){#mine-page header{grid-template-rows:47px 52px 7px 14px 36px}#mine-page .money{height:52px}#mine-page #abilities button,#mine-page #abilities #fire{height:36px}#mine-page #ups button[data-upgrade]{min-height:46px}}
+@media(max-height:520px){
+ #mine-page header{grid-template-rows:39px 42px 5px 12px 30px;gap:2px;padding:3px 6px}
+ #mine-page .money{height:42px}
+ #mine-page #abilities button,#mine-page #abilities #fire{height:30px}
+ #mine-page #ups button[data-upgrade]{min-height:34px}
+ #mine-page >section{margin-block:3px 2px}
+}
+@media(max-width:350px), (max-height:450px) and (orientation:landscape){
+ #mine-page #ups button .r{grid-template-columns:13px minmax(0,1fr) max-content;gap:1px}
+ #mine-page #ups button .r svg{width:13px;height:13px}
+ #mine-page #ups button .nm{font-size:10px}
+ #mine-page #ups button .lv{font-size:7.5px}
+}
+@media(max-height:450px) and (orientation:landscape){
+ #mine-page #box{margin:4px 6px 4px 2px}
+ #mine-page>section{margin-inline:4px;align-self:start}
+ #mine-page .stage-stamp{font-size:8px}
+}
+
 </style>
 
 </head>
 <body>
 <dialog id="settings-menu" aria-labelledby="settings-title">
- <header class="settings-head row"><div><span class="eyebrow">GRAVER · V0.7.35</span><h2 id="settings-title">Impostazioni</h2></div><button id="settings-close" type="button" aria-label="Chiudi impostazioni" autofocus>×</button></header>
+ <header class="settings-head row"><div><span class="eyebrow">GRAVER · V0.7.36</span><h2 id="settings-title">Impostazioni</h2></div><button id="settings-close" type="button" aria-label="Chiudi impostazioni" autofocus>×</button></header>
  <div class="settings-actions">
   <button id="data" type="button">Salva partita</button>
   <button id="transfer" type="button">Importa / Esporta</button>
@@ -838,7 +953,7 @@ main{height:100%;height:100svh;padding-block:env(safe-area-inset-top,0px) env(sa
 <dialog id="museum" aria-labelledby="museum-title"><div class="museum-card"><header><h2 id="museum-title">Museo dei minerali</h2><p id="museum-progress"></p></header><ul id="museum-list"></ul><footer><button id="museum-close" type="button" autofocus>Chiudi museo</button></footer></div></dialog>
 <div id="rot">Ruota il telefono in verticale per giocare</div>
 <div id="dlg" hidden><div class="card">
- <p class="k">Salvataggio · V0.7.35</p>
+ <p class="k">Salvataggio · V0.7.36</p>
  <h2>Salva o carica la partita</h2>
  <p>Salva un file di partita oppure copia il codice. Per riprendere, carica il file o incolla il codice e premi Importa.</p>
  <textarea id="code" rows="4" spellcheck="false" aria-label="Codice della partita"></textarea>
@@ -853,7 +968,7 @@ main{height:100%;height:100svh;padding-block:env(safe-area-inset-top,0px) env(sa
   <button id="dclose" type="button">Chiudi</button>
  </div>
 </div></div>
-<div id="gdlg" hidden><div class="card"><p class="k">Obiettivi · V0.7.35</p><h2 id="gh">0</h2><p id="gb"></p><p id="gs"></p><p id="g-session" hidden></p><ul id="glist"></ul><div class="btns"><button id="museum-open" type="button">Museo dei minerali</button><button id="gclose" type="button">Chiudi</button></div></div></div>
+<div id="gdlg" hidden><div class="card"><p class="k">Obiettivi · V0.7.36</p><h2 id="gh">0</h2><p id="gb"></p><p id="gs"></p><p id="g-session" hidden></p><ul id="glist"></ul><div class="btns"><button id="museum-open" type="button">Museo dei minerali</button><button id="gclose" type="button">Chiudi</button></div></div></div>
 <dialog id="reb-dialog" class="card" aria-labelledby="reb-title">
  <h2 id="reb-title">Rinascita</h2>
  <p id="reb-gain"></p>
@@ -901,7 +1016,7 @@ main{height:100%;height:100svh;padding-block:env(safe-area-inset-top,0px) env(sa
  </div>
  <div id="mine-page" class="game-page" role="region" aria-label="Miniera">
 <header>
- <div class="row"><div style="min-width:0"><h1 class="game-title"><svg aria-hidden="true" class="graver-crest" viewBox="0 0 42 44"><path d="M21 1 36 7l4 15-7 14-12 7-12-7L2 22 6 7z" fill="#573e56" stroke="#e4a95c" stroke-width="2"/><path d="M21 5 33 10l4 12-6 10-10 6-10-6-6-10 4-12z" fill="#27243c"/><path d="m12 30 16-16 2 2-16 17z" fill="#ffd385"/><path d="M17 11c7-4 14 0 17 7l-4 1c-4-4-8-6-14-6z" fill="#f1ae61"/><path d="m12 18 2-4 4 3-2 4zM25 29l4-3 3 2-3 4z" fill="#ffe2a1"/></svg><span>GRAVER <small>V0.7.35</small></span></h1><p class="sub" id="machine">Mulino arrugginito</p></div><div class="tools"><button id="settings-open" type="button" aria-label="Impostazioni" aria-haspopup="dialog" aria-controls="settings-menu" aria-expanded="false"><svg class="graver-badge" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path class="badge-fill" d="m10 2 4 0 1 3 3-1 3 4-2 2v3l2 2-3 4-3-1-1 3h-4l-1-3-3 1-3-4 2-2v-3L3 8l3-4 3 1Z"/><path d="m10 2 4 0 1 3 3-1 3 4-2 2v3l2 2-3 4-3-1-1 3h-4l-1-3-3 1-3-4 2-2v-3L3 8l3-4 3 1Z"/><path class="badge-glint" d="m12 8 3 3.5-3 3.5-3-3.5z"/></svg></button></div></div>
+ <div class="row mine-sign"><div style="min-width:0"><h1 class="game-title"><svg aria-hidden="true" class="graver-crest" viewBox="0 0 42 44"><path d="M21 1 36 7l4 15-7 14-12 7-12-7L2 22 6 7z" fill="#573e56" stroke="#e4a95c" stroke-width="2"/><path d="M21 5 33 10l4 12-6 10-10 6-10-6-6-10 4-12z" fill="#27243c"/><path d="m12 30 16-16 2 2-16 17z" fill="#ffd385"/><path d="M17 11c7-4 14 0 17 7l-4 1c-4-4-8-6-14-6z" fill="#f1ae61"/><path d="m12 18 2-4 4 3-2 4zM25 29l4-3 3 2-3 4z" fill="#ffe2a1"/></svg><span>GRAVER <small>V0.7.36</small></span></h1><p class="sub" id="machine">Mulino arrugginito</p></div><div class="tools"><button id="settings-open" type="button" aria-label="Impostazioni" aria-haspopup="dialog" aria-controls="settings-menu" aria-expanded="false"><svg class="graver-badge" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path class="badge-fill" d="m10 2 4 0 1 3 3-1 3 4-2 2v3l2 2-3 4-3-1-1 3h-4l-1-3-3 1-3-4 2-2v-3L3 8l3-4 3 1Z"/><path d="m10 2 4 0 1 3 3-1 3 4-2 2v3l2 2-3 4-3-1-1 3h-4l-1-3-3 1-3-4 2-2v-3L3 8l3-4 3 1Z"/><path class="badge-glint" d="m12 8 3 3.5-3 3.5-3-3.5z"/></svg></button></div></div>
  <div class="row money"><div class="wallet-side"><svg class="gold-coin" aria-hidden="true" viewBox="0 0 42 42"><defs><linearGradient id="idlerim" x2="1" y2="1"><stop stop-color="#fff5be"/><stop offset=".48" stop-color="#ffc56c"/><stop offset="1" stop-color="#a15f34"/></linearGradient><linearGradient id="idleface" x2="1" y2="1"><stop stop-color="#ffe89a"/><stop offset="1" stop-color="#d39040"/></linearGradient></defs><path d="m21 2 12 4 7 11-2 12-10 9-14 1L4 30 1 17 8 6z" fill="url(#idlerim)" stroke="#703f35" stroke-width="1.5"/><path d="M21 6l10 4 5 9-2 9-9 7-10 0-8-7-2-10 6-8z" fill="url(#idleface)" stroke="#976036" stroke-width="1.4"/><path d="m11 25 4-9 12-2 4 7-5 7-13 1z" fill="#a66233"/><path d="m11 24 4-8 12-2 4 6-6 5-12 1z" fill="#ffe7a0"/><path d="m15 17 11-2 3 4-5 4-11 1z" fill="#f8c46a"/></svg><div class="readout"><p class="metric-label">Tesoro</p><p id="gold">0</p><p class="sub" id="unit">oro</p></div></div><div class="income-panel"><p class="metric-label">Rendimento</p><p id="rate"><span id="rv">+0,0</span><small>/s</small></p><p class="sub" id="vein">Vena di pietra</p></div></div>
  <div class="track" role="progressbar" aria-label="Progressione delle vene"><div id="bar" style="width:0%"></div></div>
  <p id="next"><span id="next-vein"></span><span id="next-levels"></span></p>
@@ -911,7 +1026,7 @@ main{height:100%;height:100svh;padding-block:env(safe-area-inset-top,0px) env(sa
  </div>
 </header>
 <div id="box">
- <span class="stage-stamp" aria-hidden="true">Frantoio</span>
+ <span class="stage-stamp" aria-hidden="true">Il frantoio</span>
  <div id="rock-queue" hidden>
   <span>Alla ruota · <strong id="rock-now"></strong></span>
   <span>Prossima · <strong id="rock-next"></strong></span>
@@ -925,7 +1040,7 @@ main{height:100%;height:100svh;padding-block:env(safe-area-inset-top,0px) env(sa
  <div id="offline" hidden><div class="card"><p class="k">Bentornato</p><h2>La ruota non si è fermata</h2><p id="offT"></p><p id="offG">+0 oro</p><p id="offUpgrade"></p><p id="offNext"></p><button id="collect" type="button">Continua</button></div></div>
 </div>
 <section>
- <div class="upgrade-head"><h2>Potenziamenti</h2><button id="buy" type="button">Acquisto ×1</button></div>
+ <div class="upgrade-head"><h2>Banco dei potenziamenti</h2><button id="buy" type="button">Acquisto ×1</button></div>
  <div id="ups"></div>
 </section>
  </div>
@@ -2284,7 +2399,15 @@ function drawFoundryWheel(c,sim,L,metal,press,bottom) {
     if(!bottom) {
         fCircle(c,R*.032,R*.059,R*.82,"#121a1b","#0b1111",Math.max(1,R*.025));
         const outer=fGrad(c,-R*.62,-R*.61,R*.58,R*.81,[[0,"#d3bf99"],[.18,"#a09880"],[.34,"#666d70"],[.53,"#898d86"],[.7,"#424958"],[.91,"#303a4d"],[1,"#ad9577"]]);
-        fCircle(c,0,0,R*.8,outer,"#191f1e",Math.max(1,R*.025));
+        const illustrated=!sim.workshopPreview;
+        const ink="#312832";
+        const disk=illustrated ? fGrad(c,-R*.48,-R*.52,R*.46,R*.65,
+            [[0,"#dfbc89"],[.36,"#ba946d"],[.38,"#9f856e"],[.68,"#807271"],[.70,"#665965"],[1,"#735d64"]]) : outer;
+        fCircle(c,0,0,R*.8,disk,illustrated ? ink : "#191f1e",Math.max(1,R*(illustrated?.038:.025)));
+        if(illustrated){
+            c.beginPath();c.arc(0,0,R*.756,3.54,4.92);c.lineWidth=Math.max(.85,R*.019);
+            c.lineCap="round";c.strokeStyle="#fce2a8cc";c.stroke();
+        }
         fCircle(c,0,0,R*.697,null,"rgba(17,26,27,.75)",Math.max(1,R*.028));
         fCircle(c,0,0,R*.64,fGrad(c,-R*.3,-R*.5,R*.44,R*.44,[[0,"#596660"],[.43,"#3e4a47"],[1,"#283432"]]),metal.rim+"65",Math.max(1,R*.013));
         c.save();c.rotate(sim.angle);
@@ -2332,13 +2455,94 @@ function drawFoundryWheel(c,sim,L,metal,press,bottom) {
     c.restore();
 }
 
+/* Painted backdrop. It is cached per scene size and vein; animation stays on the wheel. */
+const illustratedMineLayers = new Map();
+function drawIllustratedMine(ctx,w,h,vein) {
+    if(w<1||h<1)return;
+    const d=Math.min(1.35,ctx.getTransform().a);
+    const key=[w,h,vein,d].join('/');
+    if(!illustratedMineLayers.has(key)){
+        const layer=document.createElement('canvas');
+        layer.width=Math.max(1,Math.round(w*d));layer.height=Math.max(1,Math.round(h*d));
+        const c=layer.getContext('2d');c.scale(d,d);c.lineJoin='round';c.lineCap='round';
+        const m=Math.min(w,h),unit=Math.max(.65,Math.min(1.4,m/310));
+        const outline='#302536', rockInk='#3c2a3d', veinColor=CAVERN_THEMES[vein]??CAVERN_THEMES[0];
+        const poly=(ps,color,line=outline,width=1.6)=>fPoly(c,ps.map(([x,y])=>[x*w,y*h]),color,line,width*unit);
+        const stroke=(ps,color,width=1.3)=>{c.lineWidth=width*unit;c.strokeStyle=color;c.beginPath();ps.forEach(([x,y],i)=>i?c.lineTo(x*w,y*h):c.moveTo(x*w,y*h));c.stroke()};
+        c.fillStyle=fGrad(c,0,0,w,h,[[0,'#966256'],[.46,'#675061'],[1,'#3f384e']]);c.fillRect(0,0,w,h);
+        poly([[.11,.84],[.16,.33],[.27,.13],[.44,.025],[.66,.08],[.81,.22],[.9,.53],[.89,.84]],'#77525b',rockInk,2.4);
+        poly([[.23,.81],[.26,.39],[.37,.23],[.48,.17],[.63,.19],[.73,.34],[.78,.53],[.75,.80]],'#4e3c51','#513442',2.2);
+        poly([[.35,.8],[.37,.49],[.44,.36],[.57,.32],[.66,.44],[.71,.8]],'#47394f','#3e2d44',1.8);
+        poly([[.06,1],[.94,1],[.83,.763],[.17,.77]],'#654953',rockInk,2.2);
+        poly([[.03,.96],[.39,.83],[.58,.85],[.95,.99],[1,1],[0,1]],'#7b5656',null);
+        const left=[
+            [[[0,0],[.31,0],[.22,.13],[.10,.17],[0,.28]],'#9a6860'],
+            [[[0,.26],[.10,.17],[.22,.13],[.165,.36],[.07,.42],[0,.4]],'#80565d'],
+            [[[0,.4],[.07,.42],[.165,.36],[.12,.57],[.04,.64],[0,.57]],'#755164'],
+            [[[0,.57],[.04,.64],[.12,.57],[.166,.73],[.115,.82],[0,.84]],'#68465b'],
+            [[[0,.84],[.115,.82],[.19,.88],[.12,1],[0,1]],'#684d60'],
+        ];
+        for(const [pts,color] of left)poly(pts,color,rockInk,2.1);
+        const right=[
+            [[[.74,0],[1,0],[1,.22],[.875,.174],[.82,.13]],'#74617a'],
+            [[[.82,.13],[.875,.174],[1,.22],[1,.44],[.883,.38],[.855,.29]],'#71526d'],
+            [[[.855,.29],[.883,.38],[1,.44],[1,.65],[.939,.58],[.87,.66]],'#5a4b67'],
+            [[[.87,.66],[.939,.58],[1,.65],[1,.86],[.913,.816],[.846,.88],[.804,.8]],'#665071'],
+            [[[.846,.88],[.913,.816],[1,.86],[1,1],[.879,1],[.798,.95]],'#524663'],
+        ];
+        for(const [pts,color] of right)poly(pts,color,rockInk,2.1);
+        // Uneven timber supports, knots and nails.
+        poly([[.155,.87],[.119,.87],[.154,.20],[.202,.22]],'#985f46',outline,2.2);
+        poly([[.155,.87],[.145,.83],[.179,.21],[.202,.22]],'#6b4145',null);
+        poly([[.846,.84],[.878,.85],[.834,.195],[.79,.215]],'#86564b',outline,2.2);
+        poly([[.847,.84],[.86,.80],[.807,.21],[.79,.215]],'#583a44',null);
+        poly([[.136,.206],[.199,.099],[.334,.052],[.695,.071],[.847,.138],[.86,.231],[.683,.165],[.335,.155]],'#a56e50',outline,2.3);
+        stroke([[.155,.194],[.345,.126],[.667,.131],[.838,.19]],'#d79a68',2);
+        stroke([[.32,.101],[.41,.088],[.51,.103]],'#724744');
+        stroke([[.169,.28],[.163,.42],[.15,.54],[.151,.66]],'#d59968');
+        for(const [xx,yy] of [[.181,.19],[.819,.196],[.146,.709],[.862,.72]])fCircle(c,xx*w,yy*h,2.15*unit,'#d4ad7e',outline,unit);
+        // Rails taper toward the shadow. A cart with uncut ore waits outside the wheel.
+        poly([[.02,.985],[.074,1],[.42,.768],[.403,.768]],'#be9473',outline);
+        poly([[.98,.986],[.924,1],[.594,.768],[.61,.768]],'#ae836e',outline);
+        stroke([[.08,.936],[.915,.936]],'#3c2b39',2.2);
+        stroke([[.177,.89],[.81,.89]],'#493441',2.2);
+        const cart=Math.max(16,Math.min(w*.13,h*.175));
+        c.save();c.translate(w*.114,h*.78);c.scale(cart,cart);
+        fPoly(c,[[-.6,.03],[-.44,-.48],[-.07,-.63],[.21,-.46],[.42,-.57],[.61,-.3],[.08,.05]],'#aa8882',outline,.065);
+        fPoly(c,[[-.65,-.27],[.65,-.21],[.42,.32],[-.43,.34]],'#9b6959',outline,.07);
+        fPoly(c,[[-.59,-.20],[.55,-.15],[.47,-.02],[-.55,-.05]],'#d1986e',null);
+        fCircle(c,-.31,.34,.15,'#65525a',outline,.065);fCircle(c,.29,.34,.15,'#65525a',outline,.065);c.restore();
+        // Peripheral mineral shards; their color follows the vein.
+        for(const [x,y,a,b] of [[.925,.81,.048,.155],[.884,.824,.036,.10],[.97,.846,.037,.13]]){
+            poly([[x-a*.5,y],[x-a*.56,y-b*.61],[x+a*.08,y-b],[x+a*.63,y-b*.64],[x+a*.5,y]],`rgba(${veinColor.glow},.73)`,outline,1.8);
+            stroke([[x+a*.03,y-b*.87],[x-a*.18,y-b*.54],[x-a*.11,y-b*.22]],'#ffe0caaa',1);
+        }
+        // One illustrated hanging lantern, off center so the fall of the rocks remains clear.
+        const lampX=w*.254,lampY=h*.28,r=Math.min(m*.052,18);
+        const g=c.createRadialGradient(lampX,lampY,1,lampX,lampY,r*5);
+        g.addColorStop(0,'#ffd6979c');g.addColorStop(.4,'#ffc16635');g.addColorStop(1,'#ffc16600');
+        c.fillStyle=g;c.fillRect(lampX-r*5,lampY-r*5,r*10,r*10);
+        stroke([[.254,.147],[.254,.239]],outline,2.2);
+        c.save();c.translate(lampX,lampY);c.scale(r,r);
+        fPoly(c,[[-.58,-.55],[.54,-.54],[.45,.62],[-.45,.62]],'#ffd078',outline,.14);
+        fPoly(c,[[-.7,-.56],[-.45,-.76],[.46,-.76],[.7,-.56],[.61,-.39],[-.6,-.39]],'#91604a',outline,.13);
+        fPoly(c,[[-.49,.6],[.51,.6],[.62,.76],[-.58,.77]],'#91604a',outline,.13);
+        fPoly(c,[[-.19,-.31],[.05,-.3],[.09,.38],[-.21,.38]],'#fff0b4',null);
+        c.restore();
+        for(const [u,v] of [[.22,.43],[.29,.34],[.76,.49],[.075,.63],[.87,.51],[.23,.64]])fCircle(c,w*u,h*v,1.25*unit,'#f8cb91a0');
+        if(illustratedMineLayers.size>=4)illustratedMineLayers.delete(illustratedMineLayers.keys().next().value);
+        illustratedMineLayers.set(key,layer);
+    }
+    ctx.drawImage(illustratedMineLayers.get(key),0,0,w,h);
+}
+
 function drawScene(ctx, sim, w, h) {
     const stats = statsOf(sim);
     const vein = veinIndex(sumLevels(sim.levels));
     const metal = METAL[vein];
     const layout = sceneLayout(w, h, stats.radius);
     const { R } = layout;
-    drawFoundryBackdrop(ctx, w, h, vein);
+    drawIllustratedMine(ctx, w, h, vein);
     ctx.save();
     drawFoundryFrame(ctx, layout, w, h);
     drawFoundryHopper(ctx, layout, h);
@@ -2375,7 +2579,7 @@ function drawScene(ctx, sim, w, h) {
     ctx.restore();
     const vig = ctx.createRadialGradient(layout.cx, layout.cy, R * 0.4, layout.cx, layout.cy, Math.max(w, h) * 0.72);
     vig.addColorStop(0, "rgba(0,0,0,0)");
-    vig.addColorStop(1, "rgba(0,0,0,0.42)");
+    vig.addColorStop(1, "rgba(35,21,39,0.17)");
     ctx.fillStyle = vig;
     ctx.fillRect(0, 0, w, h);
     if (!sim.reduced && sim.flash > 0.02) {
@@ -3849,13 +4053,13 @@ async function acquireSaveSession() {
     };
   }
   const $ = (s) => document.querySelector(s)
-  const ic = (d) => `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`
+  const upgradeArt = (art) => '<svg aria-hidden="true" focusable="false" viewBox="0 0 36 36"><g stroke="#362530" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round">'+art+'</g></svg>';
   const ICONS = {
-    power: ic('<path d="M13 2 3 14h9l-1 8 10-12h-9z"/>'),
-    speed: ic('<path d="m12 14 4-4"/><path d="M3.3 19a10 10 0 1 1 17.4 0"/>'),
-    size: ic('<circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="1"/>'),
-    value: ic('<circle cx="8" cy="8" r="6"/><path d="M18.1 10.4A6 6 0 1 1 10.4 18.1"/>'),
-    luck: ic('<path d="M6 3h12l4 6-10 13L2 9z"/>'),
+    power: upgradeArt('<path fill="#b77955" d="m6 29 15-15 5 5-15 14Z"/><path fill="#e1ae80" d="m13 11 8-8 9 2 4 9-9 10Z"/><path fill="#ffe2a8" d="m13 11 8-8 9 2 2 5-8 8Z"/>'),
+    speed: upgradeArt('<path fill="none" stroke="#43837c" d="M1 14h9M3 20h6M5 26h6"/><path fill="#b88659" d="M17 3h10v7H17Z"/><circle fill="#98d4ac" cx="21" cy="21" r="11"/><path fill="none" d="M21 13v8l5 4"/><path fill="none" stroke="#ecffdb" d="m14 18 2-3"/>'),
+    size: upgradeArt('<path fill="#889ec9" d="m15 4 7 0 2 5 5 1 4 6-4 4 1 6-6 4-5-3-5 3-6-4 1-6-4-4 4-7 5 0Z"/><circle fill="#d9e3f2" cx="19" cy="17" r="6"/><path fill="none" stroke="#e9eaff" d="m11 11 2-2m12 14-2 2"/>'),
+    value: upgradeArt('<ellipse fill="#b38349" cx="22" cy="24" rx="11" ry="9"/><ellipse fill="#f3bf5e" cx="15" cy="16" rx="11" ry="11"/><path fill="#ffdf91" d="m15 8 6 6-4 8-7-3-2-5Z"/><path fill="none" stroke="#fff4c2" d="m9 10 3-2"/>'),
+    luck: upgradeArt('<path fill="#9283ac" d="m6 8 13-5 12 7 2 12-10 10-12-2-8-10Z"/><path fill="#4a3b61" d="m10 11 11-2 7 6-4 11-11 0-5-6Z"/><path fill="#eeb1df" d="m14 25 0-10 4 3 3-6 5 4-1 9Z"/><path fill="none" stroke="#fff1d0" d="M31 2v7m-3-4h6"/>'),
   }
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches
   const sim = createSim(reduced)
