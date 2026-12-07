@@ -1,10 +1,10 @@
 <!doctype html>
-<!-- GRAVER V0.7.36 -->
+<!-- GRAVER V0.7.37 -->
 <html lang="it">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>GRAVER V0.7.36 · Filone d’oro</title>
+<title>GRAVER V0.7.37 · Filone d’oro</title>
 <meta name="theme-color" content="#181927">
 <meta name="apple-mobile-web-app-title" content="GRAVER">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -601,7 +601,7 @@ button:focus-visible,textarea:focus-visible,#c:focus-visible{outline:2px solid #
  #workshop-options .work-mark{font-size:8.5px;text-align:left}
 }
 
-/* V0.7.36: Filone d'oro colors and composition; only layout stability, icons and motion polish. */
+/* V0.7.37: Filone d'oro colors and composition; only layout stability, icons and motion polish. */
 html{height:100%;overflow:hidden;overscroll-behavior:none;padding:0}
 body{position:fixed;inset:0 auto auto 0;width:100%;height:100%;height:100svh;overflow:hidden;overscroll-behavior:none}
 main{height:100%;height:100svh;padding-block:env(safe-area-inset-top,0px) env(safe-area-inset-bottom,0px);padding-inline:env(safe-area-inset-left,0px) env(safe-area-inset-right,0px)}
@@ -932,12 +932,90 @@ main{height:100%;height:100svh;padding-block:env(safe-area-inset-top,0px) env(sa
  #mine-page .stage-stamp{font-size:8px}
 }
 
+/* Officina: the illustrated bench belongs to the same mine as the Galleria. */
+#workshop-page{
+ --w-ink:#332632;--w-cream:#ffebc5;--w-edge:#302333;
+ display:grid;grid-template-rows:auto minmax(100px,1fr) auto auto auto;gap:6px;min-height:0;
+ padding:7px 8px 8px;overflow:auto;overscroll-behavior:contain;
+ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 170 150'%3E%3Cpath d='m0 22 17-9 10 5 18-7m78 14 12 11 19 2 16-8M0 78l13 6 6 17 24 6M127 96l18-6 8 18 17 8M26 150l14-17 26 6 12 11M57 45l12 6 13-5' fill='none' stroke='%237c5c61' opacity='.45'/%3E%3C/svg%3E") 50% 20% / 170px 150px,radial-gradient(ellipse at 30% 0%,#68454c,#362b42 60%,#30283c);
+}
+#workshop-page .work-head{
+ position:relative;display:grid;grid-template-columns:37px minmax(0,1fr) auto;align-items:center;gap:6px;margin:0;padding:4px 7px;
+ border:2px solid #2b2028;border-radius:11px 8px 13px 10px;
+ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 48' preserveAspectRatio='none'%3E%3Cpath d='M1 6c78 5 70-6 130-4s95 9 166 4M3 42c60-8 64 6 131 4 66-2 105 0 160-5M91 39c28-9 51 9 75 4m-61-4c18-4 32 6 42 3' stroke='%23d2a16a' opacity='.67' stroke-width='1.3' fill='none'/%3E%3C/svg%3E") center/100% 100%,linear-gradient(174deg,#8b5a3f 0 50%,#724632 53%);
+ box-shadow:inset 0 1px #be8d5c,0 2px #241c25;
+}
+#workshop-page .work-crest{width:37px;height:34px;filter:drop-shadow(0 1px #33252c)}
+#workshop-page .work-head h2{color:#fff1ce;font:900 clamp(21px,6.6vw,32px)/.95 Georgia,serif;letter-spacing:-.04em;text-shadow:0 2px #4e2827}
+#workshop-page .work-head .eyebrow{font-size:8px;line-height:1;margin:0 0 2px;color:#ffddad;font-weight:900;letter-spacing:.11em}
+#workshop-page .work-tag{padding:4px 5px;color:#f5dcad;font:800 9px/1 system-ui,sans-serif;letter-spacing:.045em;background:#43313c;border-color:#312331;box-shadow:inset 0 1px #be9271}
+#workshop-page .work-preview{display:grid;grid-template-rows:minmax(0,1fr) auto;min-height:0;border:2px solid #2d2230;border-radius:12px 15px 9px 10px;overflow:hidden;background:#604950;box-shadow:0 2px #221b29,inset 0 1px #be8a6c}
+#workshop-page #workshop-wheel{width:100%;height:100%;min-height:0;touch-action:pinch-zoom}
+#workshop-page .work-preview figcaption{
+ display:flex;gap:6px;align-items:center;margin:0;padding:3px 6px;min-height:22px;border-top:2px solid #352432;
+ color:#402a34;background:#e8c99e;font-size:clamp(10px,2.7vw,12px);line-height:1.04;font-weight:800;
+}
+#workshop-page .work-preview-mode{white-space:nowrap;background:#526d68;color:#fff4d8;border:1px solid #35443e;border-radius:4px;padding:2px 4px;font-size:9px}
+#workshop-page .work-preview[data-mode=preview] .work-preview-mode{background:#834b41;border-color:#66322c}
+#workshop-page #workshop-preview-text{min-width:0;overflow-wrap:anywhere}
+#workshop-page .work-active{display:flex;align-items:center;justify-content:flex-start;gap:5px;margin:0;padding:3px 5px;border:1px solid #8a685f;border-radius:6px 9px 6px 5px;background:#3c3042;color:#fff0d3;flex-wrap:wrap}
+#workshop-page .work-active strong{color:#ffdc95;font:850 11px/1 Georgia,serif;white-space:nowrap}
+#workshop-page .work-active span{font-size:10px;line-height:1.14;color:#f2dec7}
+#workshop-page .work-drawer{
+ display:grid;align-content:start;gap:4px;padding:4px;border:2px solid #2e2330;border-radius:9px 13px 8px 7px;
+ background:repeating-linear-gradient(175deg,transparent 0 19px,#42293177 20px 21px),#705044;box-shadow:inset 0 1px #ab805d;
+}
+#workshop-page .work-drawer h3{margin:0 1px;color:#ffe9be;font:900 13px/1.05 Georgia,serif;text-shadow:0 1px #482e30}
+#workshop-page .work-tabs{gap:4px;margin:0}
+#workshop-page .work-tabs button{
+ display:flex;align-items:center;justify-content:center;gap:4px;min-height:31px;padding:2px 4px;
+ background:#423343;color:#ffeed0;border:1px solid #3c2a38;border-radius:5px 7px 4px 5px;
+ font:900 12px/1 Georgia,serif;box-shadow:inset 0 1px #896f78;
+}
+#workshop-page .work-tabs button[aria-pressed=true]{background:#e5ae74;color:#3c282d;border-color:#57342e;box-shadow:inset 0 1px #ffdb9a}
+#workshop-page .work-tabs svg{width:17px;height:17px;flex:none}
+#workshop-page #workshop-options{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+#workshop-page #workshop-options .work-part{
+ --paper:#f0d7b6;display:grid;grid-template-rows:23px minmax(0,1fr) auto;grid-template-columns:minmax(0,1fr);
+ align-items:start;gap:2px;padding:2px 4px 3px;min-height:85px;width:100%;border:1px solid #332532;border-radius:6px 7px 4px 5px;
+ background:var(--paper);color:#362530;box-shadow:inset 0 1px #fff1d2,0 1px #3a2831;
+}
+#workshop-page #workshop-options .work-part:is([data-part=hardened],[data-part=lock]){--paper:#dce1ed}
+#workshop-page #workshop-options .work-part:is([data-part=copper],[data-part=brass]){--paper:#edc69f}
+#workshop-page #workshop-options .work-part[aria-pressed=true]{border-color:#ffefb0;box-shadow:inset 0 0 0 1px #87593c,0 1px #2c2330}
+#workshop-page #workshop-options .work-part[data-state=locked]{filter:saturate(.72)}
+#workshop-page .work-part .work-part-art{display:block;width:25px;height:24px;filter:drop-shadow(0 1px #7c5e6290)}
+#workshop-page #workshop-options .work-part strong{color:#362630;font:900 clamp(10px,2.95vw,13px)/1.07 Georgia,serif;overflow-wrap:normal}
+#workshop-page #workshop-options .work-part small{color:#583e47;font-size:clamp(8px,2.28vw,11px);line-height:1.07;margin-top:1px}
+#workshop-page #workshop-options .work-mark{color:#fff0db;background:#5d4552;border-radius:4px;margin-top:1px;padding:2px 3px;font-size:8px;line-height:1.08;max-width:none;justify-self:start;text-align:left}
+#workshop-page #workshop-options [data-state=mounted] .work-mark{background:#48675c}
+#workshop-page #workshop-options [data-state=locked] .work-mark{background:#704844}
+#workshop-page .work-actions{margin:0;min-width:0;display:grid;gap:3px}
+#workshop-page #workshop-equip{min-height:33px;padding:3px 5px;color:#382332;background:#e6ac66;border:1px solid #704536;border-radius:7px;box-shadow:inset 0 1px #ffe2a1,0 1px #2f2430;font-size:12px}
+#workshop-page #workshop-equip:disabled{background:#493b4e;color:#ffeace;border-color:#826471;box-shadow:none}
+#workshop-page #workshop-status{margin:0;color:#ebd5c1;font-size:10px;line-height:1.12;min-height:2.24em;text-align:center}
+#workshop-page button:focus-visible{outline:2px solid #ffdc7f;outline-offset:1px}
+@media(min-height:700px){#workshop-page{gap:7px}#workshop-page #workshop-options .work-part{min-height:96px}#workshop-page .work-tabs button,#workshop-page #workshop-equip{min-height:40px}}
+@media(max-height:520px){#workshop-page{gap:4px;padding-block:5px}#workshop-page #workshop-options .work-part{min-height:78px;grid-template-rows:19px minmax(0,1fr) auto}#workshop-page .work-part .work-part-art{width:21px;height:20px}}
+@media(orientation:landscape) and (max-height:480px) and (min-width:550px){
+ #workshop-page{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr) auto;column-gap:5px}
+ #workshop-page .work-head{grid-area:1/1}
+ #workshop-page .work-preview{grid-area:2/1/5/2}
+ #workshop-page .work-active{grid-area:1/2}
+ #workshop-page .work-drawer{grid-area:2/2/4/3}
+ #workshop-page .work-actions{grid-area:4/2}
+ #workshop-page .work-head h2{font-size:21px}
+ #workshop-page .work-head{grid-template-columns:27px minmax(0,1fr) auto}
+ #workshop-page .work-crest{width:27px}
+ #workshop-page #workshop-options .work-part{min-height:84px}
+}
+
 </style>
 
 </head>
 <body>
 <dialog id="settings-menu" aria-labelledby="settings-title">
- <header class="settings-head row"><div><span class="eyebrow">GRAVER · V0.7.36</span><h2 id="settings-title">Impostazioni</h2></div><button id="settings-close" type="button" aria-label="Chiudi impostazioni" autofocus>×</button></header>
+ <header class="settings-head row"><div><span class="eyebrow">GRAVER · V0.7.37</span><h2 id="settings-title">Impostazioni</h2></div><button id="settings-close" type="button" aria-label="Chiudi impostazioni" autofocus>×</button></header>
  <div class="settings-actions">
   <button id="data" type="button">Salva partita</button>
   <button id="transfer" type="button">Importa / Esporta</button>
@@ -953,7 +1031,7 @@ main{height:100%;height:100svh;padding-block:env(safe-area-inset-top,0px) env(sa
 <dialog id="museum" aria-labelledby="museum-title"><div class="museum-card"><header><h2 id="museum-title">Museo dei minerali</h2><p id="museum-progress"></p></header><ul id="museum-list"></ul><footer><button id="museum-close" type="button" autofocus>Chiudi museo</button></footer></div></dialog>
 <div id="rot">Ruota il telefono in verticale per giocare</div>
 <div id="dlg" hidden><div class="card">
- <p class="k">Salvataggio · V0.7.36</p>
+ <p class="k">Salvataggio · V0.7.37</p>
  <h2>Salva o carica la partita</h2>
  <p>Salva un file di partita oppure copia il codice. Per riprendere, carica il file o incolla il codice e premi Importa.</p>
  <textarea id="code" rows="4" spellcheck="false" aria-label="Codice della partita"></textarea>
@@ -968,7 +1046,7 @@ main{height:100%;height:100svh;padding-block:env(safe-area-inset-top,0px) env(sa
   <button id="dclose" type="button">Chiudi</button>
  </div>
 </div></div>
-<div id="gdlg" hidden><div class="card"><p class="k">Obiettivi · V0.7.36</p><h2 id="gh">0</h2><p id="gb"></p><p id="gs"></p><p id="g-session" hidden></p><ul id="glist"></ul><div class="btns"><button id="museum-open" type="button">Museo dei minerali</button><button id="gclose" type="button">Chiudi</button></div></div></div>
+<div id="gdlg" hidden><div class="card"><p class="k">Obiettivi · V0.7.37</p><h2 id="gh">0</h2><p id="gb"></p><p id="gs"></p><p id="g-session" hidden></p><ul id="glist"></ul><div class="btns"><button id="museum-open" type="button">Museo dei minerali</button><button id="gclose" type="button">Chiudi</button></div></div></div>
 <dialog id="reb-dialog" class="card" aria-labelledby="reb-title">
  <h2 id="reb-title">Rinascita</h2>
  <p id="reb-gain"></p>
@@ -998,25 +1076,31 @@ main{height:100%;height:100svh;padding-block:env(safe-area-inset-top,0px) env(sa
   <p id="shop-status" role="status"></p>
  </div>
  <div id="workshop-page" class="game-page side-page" role="region" aria-labelledby="workshop-title" inert>
-  <div class="work-head"><div><p class="eyebrow">Messa a punto</p><h2 id="workshop-title">Officina</h2></div><span class="work-tag">RUOTA / 01</span></div>
-  <figure class="work-preview">
-   <canvas id="workshop-wheel" width="360" height="180" role="img" aria-label="Anteprima della ruota"></canvas>
-   <figcaption id="workshop-preview-text">Configurazione montata</figcaption>
-  </figure>
-  <div class="work-active"><strong>Bonus montati</strong><span id="workshop-active">Nessun bonus passivo</span></div>
-  <div class="work-tabs" role="group" aria-label="Componente da personalizzare">
-   <button id="ws-teeth" type="button" aria-pressed="true">Denti</button>
-   <button id="ws-bolts" type="button" aria-pressed="false">Bulloni</button>
+  <div class="work-head">
+   <svg class="work-crest" viewBox="0 0 40 37" aria-hidden="true"><g stroke="#3a2831" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path fill="#e9b179" d="m2 12 9 0 5 3 6-3h16v6l-7 5-9 0v5l5 2v4H11v-4l5-2v-5l-8-2Z"/><path fill="none" stroke="#fff1bd" d="M6 17h27m-17 7h6M26 3l2 5m6-4-2 4m6-1-3 3"/></g></svg>
+   <div><p class="eyebrow">BANCO DI MESSA A PUNTO</p><h2 id="workshop-title">Officina</h2></div><span class="work-tag">RUOTA / 01</span>
   </div>
-  <div id="workshop-options" role="group" aria-label="Finiture disponibili"></div>
+  <figure class="work-preview" data-mode="mounted">
+   <canvas id="workshop-wheel" width="360" height="180" role="img" aria-label="Anteprima della ruota"></canvas>
+   <figcaption><span class="work-preview-mode" id="workshop-preview-mode">Montata</span><strong id="workshop-preview-text">Configurazione attuale</strong></figcaption>
+  </figure>
+  <div class="work-active"><strong>Bonus in Miniera</strong><span id="workshop-active">Nessun bonus passivo</span></div>
+  <div class="work-drawer">
+   <h3>Cassetto dei ricambi</h3>
+   <div class="work-tabs" role="group" aria-label="Componente da personalizzare">
+    <button id="ws-teeth" type="button" aria-pressed="true">Denti</button>
+    <button id="ws-bolts" type="button" aria-pressed="false">Bulloni</button>
+   </div>
+   <div id="workshop-options" role="group" aria-label="Finiture disponibili"></div>
+  </div>
   <div class="work-actions">
     <button id="workshop-equip" type="button" disabled>Montato</button>
-    <p id="workshop-status" role="status">Prova una finitura, poi montala. Gratis.</p>
+    <p id="workshop-status" role="status">Prova un ricambio, poi montalo gratis.</p>
   </div>
  </div>
  <div id="mine-page" class="game-page" role="region" aria-label="Miniera">
 <header>
- <div class="row mine-sign"><div style="min-width:0"><h1 class="game-title"><svg aria-hidden="true" class="graver-crest" viewBox="0 0 42 44"><path d="M21 1 36 7l4 15-7 14-12 7-12-7L2 22 6 7z" fill="#573e56" stroke="#e4a95c" stroke-width="2"/><path d="M21 5 33 10l4 12-6 10-10 6-10-6-6-10 4-12z" fill="#27243c"/><path d="m12 30 16-16 2 2-16 17z" fill="#ffd385"/><path d="M17 11c7-4 14 0 17 7l-4 1c-4-4-8-6-14-6z" fill="#f1ae61"/><path d="m12 18 2-4 4 3-2 4zM25 29l4-3 3 2-3 4z" fill="#ffe2a1"/></svg><span>GRAVER <small>V0.7.36</small></span></h1><p class="sub" id="machine">Mulino arrugginito</p></div><div class="tools"><button id="settings-open" type="button" aria-label="Impostazioni" aria-haspopup="dialog" aria-controls="settings-menu" aria-expanded="false"><svg class="graver-badge" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path class="badge-fill" d="m10 2 4 0 1 3 3-1 3 4-2 2v3l2 2-3 4-3-1-1 3h-4l-1-3-3 1-3-4 2-2v-3L3 8l3-4 3 1Z"/><path d="m10 2 4 0 1 3 3-1 3 4-2 2v3l2 2-3 4-3-1-1 3h-4l-1-3-3 1-3-4 2-2v-3L3 8l3-4 3 1Z"/><path class="badge-glint" d="m12 8 3 3.5-3 3.5-3-3.5z"/></svg></button></div></div>
+ <div class="row mine-sign"><div style="min-width:0"><h1 class="game-title"><svg aria-hidden="true" class="graver-crest" viewBox="0 0 42 44"><path d="M21 1 36 7l4 15-7 14-12 7-12-7L2 22 6 7z" fill="#573e56" stroke="#e4a95c" stroke-width="2"/><path d="M21 5 33 10l4 12-6 10-10 6-10-6-6-10 4-12z" fill="#27243c"/><path d="m12 30 16-16 2 2-16 17z" fill="#ffd385"/><path d="M17 11c7-4 14 0 17 7l-4 1c-4-4-8-6-14-6z" fill="#f1ae61"/><path d="m12 18 2-4 4 3-2 4zM25 29l4-3 3 2-3 4z" fill="#ffe2a1"/></svg><span>GRAVER <small>V0.7.37</small></span></h1><p class="sub" id="machine">Mulino arrugginito</p></div><div class="tools"><button id="settings-open" type="button" aria-label="Impostazioni" aria-haspopup="dialog" aria-controls="settings-menu" aria-expanded="false"><svg class="graver-badge" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path class="badge-fill" d="m10 2 4 0 1 3 3-1 3 4-2 2v3l2 2-3 4-3-1-1 3h-4l-1-3-3 1-3-4 2-2v-3L3 8l3-4 3 1Z"/><path d="m10 2 4 0 1 3 3-1 3 4-2 2v3l2 2-3 4-3-1-1 3h-4l-1-3-3 1-3-4 2-2v-3L3 8l3-4 3 1Z"/><path class="badge-glint" d="m12 8 3 3.5-3 3.5-3-3.5z"/></svg></button></div></div>
  <div class="row money"><div class="wallet-side"><svg class="gold-coin" aria-hidden="true" viewBox="0 0 42 42"><defs><linearGradient id="idlerim" x2="1" y2="1"><stop stop-color="#fff5be"/><stop offset=".48" stop-color="#ffc56c"/><stop offset="1" stop-color="#a15f34"/></linearGradient><linearGradient id="idleface" x2="1" y2="1"><stop stop-color="#ffe89a"/><stop offset="1" stop-color="#d39040"/></linearGradient></defs><path d="m21 2 12 4 7 11-2 12-10 9-14 1L4 30 1 17 8 6z" fill="url(#idlerim)" stroke="#703f35" stroke-width="1.5"/><path d="M21 6l10 4 5 9-2 9-9 7-10 0-8-7-2-10 6-8z" fill="url(#idleface)" stroke="#976036" stroke-width="1.4"/><path d="m11 25 4-9 12-2 4 7-5 7-13 1z" fill="#a66233"/><path d="m11 24 4-8 12-2 4 6-6 5-12 1z" fill="#ffe7a0"/><path d="m15 17 11-2 3 4-5 4-11 1z" fill="#f8c46a"/></svg><div class="readout"><p class="metric-label">Tesoro</p><p id="gold">0</p><p class="sub" id="unit">oro</p></div></div><div class="income-panel"><p class="metric-label">Rendimento</p><p id="rate"><span id="rv">+0,0</span><small>/s</small></p><p class="sub" id="vein">Vena di pietra</p></div></div>
  <div class="track" role="progressbar" aria-label="Progressione delle vene"><div id="bar" style="width:0%"></div></div>
  <p id="next"><span id="next-vein"></span><span id="next-levels"></span></p>
@@ -2399,7 +2483,7 @@ function drawFoundryWheel(c,sim,L,metal,press,bottom) {
     if(!bottom) {
         fCircle(c,R*.032,R*.059,R*.82,"#121a1b","#0b1111",Math.max(1,R*.025));
         const outer=fGrad(c,-R*.62,-R*.61,R*.58,R*.81,[[0,"#d3bf99"],[.18,"#a09880"],[.34,"#666d70"],[.53,"#898d86"],[.7,"#424958"],[.91,"#303a4d"],[1,"#ad9577"]]);
-        const illustrated=!sim.workshopPreview;
+        const illustrated=true; // both views now share the inked wheel
         const ink="#312832";
         const disk=illustrated ? fGrad(c,-R*.48,-R*.52,R*.46,R*.65,
             [[0,"#dfbc89"],[.36,"#ba946d"],[.38,"#9f856e"],[.68,"#807271"],[.70,"#665965"],[1,"#735d64"]]) : outer;
@@ -2535,6 +2619,74 @@ function drawIllustratedMine(ctx,w,h,vein) {
     }
     ctx.drawImage(illustratedMineLayers.get(key),0,0,w,h);
 }
+
+const workBenchLayers = new Map();
+function drawBenchBackdrop(ctx,w,h) {
+    const d=Math.min(1.35,ctx.getTransform().a), key=[w,h,d].join('/');
+    if(!workBenchLayers.has(key)){
+        const layer=document.createElement('canvas');
+        layer.width=Math.max(1,Math.round(w*d));layer.height=Math.max(1,Math.round(h*d));
+        const c=layer.getContext('2d');c.scale(d,d);c.lineJoin='round';c.lineCap='round';
+        const ink='#352638',m=Math.min(w,h),u=Math.max(.65,Math.min(1.2,m/310));
+        const poly=(ps,color,line=ink,width=1.6)=>fPoly(c,ps.map(([x,y])=>[x*w,y*h]),color,line,width*u);
+        const stroke=(ps,color,width=1.3)=>{c.lineWidth=width*u;c.strokeStyle=color;c.beginPath();ps.forEach(([x,y],i)=>i?c.lineTo(x*w,y*h):c.moveTo(x*w,y*h));c.stroke()};
+        c.fillStyle=fGrad(c,0,0,w,h,[[0,'#996a68'],[.46,'#79565e'],[1,'#4e4059']]);c.fillRect(0,0,w,h);
+        poly([[.11,.8],[.13,.14],[.24,.07],[.735,.095],[.85,.16],[.88,.8]],'#705059','#513844',2);
+        // Chunky timber against the masonry and an old, pinned drawing of the wheel.
+        poly([[.10,.83],[.15,.84],[.17,.09],[.12,.1]],'#9c684e',ink,2.1);
+        poly([[.84,.83],[.89,.81],[.874,.102],[.826,.085]],'#8f5b4b',ink,2.1);
+        poly([[.107,.145],[.149,.043],[.815,.053],[.89,.104],[.898,.165],[.794,.127],[.205,.129]],'#b37b57',ink,2.4);
+        stroke([[.14,.11],[.31,.085],[.72,.092],[.85,.133]],'#db9f70',1.8);
+        stroke([[.125,.34],[.132,.51],[.123,.69]],'#d69b6b',1.6);
+        for(const [a,b] of [[.135,.121],[.856,.134],[.146,.664],[.855,.695]])fCircle(c,a*w,b*h,2.2*u,'#d7ad7d',ink,u);
+        poly([[.71,.212],[.804,.202],[.816,.424],[.719,.416]],'#b3c2c3','#594252',1.5);
+        stroke([[.731,.262],[.789,.258]],'#e4edcf');stroke([[.733,.379],[.791,.376]],'#e4edcf');
+        fCircle(c,w*.768,h*.322,m*.034,null,'#627c83',1.4*u);
+        stroke([[.765,.287],[.767,.361]],'#627c83');stroke([[.737,.323],[.796,.320]],'#627c83');
+        fCircle(c,w*.761,h*.21,2.2*u,'#c28760',ink,1.1*u);
+        for(const [a,b] of [[.037,.18],[.055,.34],[.053,.52],[.925,.22],[.941,.43],[.925,.56]])stroke([[a-.023,b-.04],[a,b],[a+.032,b+.02]],'#684653',1.8);
+        // Lamp and its drawn pool of light.
+        const x=w*.255,y=h*.269,r=Math.min(m*.048,16);
+        let glow=c.createRadialGradient(x,y,1,x,y,r*5.4);glow.addColorStop(0,'#ffd9959b');glow.addColorStop(1,'#ffd99500');
+        c.fillStyle=glow;c.fillRect(x-r*5.4,y-r*5.4,r*10.8,r*10.8);
+        stroke([[.255,.122],[.255,.233]],ink,2.2);
+        c.save();c.translate(x,y);c.scale(r,r);
+        fPoly(c,[[-.58,-.53],[.58,-.53],[.47,.66],[-.47,.66]],'#ffda82',ink,.14);
+        fPoly(c,[[-.67,-.53],[-.4,-.79],[.43,-.79],[.68,-.53]],'#a77151',ink,.13);
+        fPoly(c,[[-.54,.57],[.54,.57],[.65,.76],[-.65,.76]],'#a77151',ink,.13);
+        fPoly(c,[[-.25,-.40],[-.04,-.41],[.08,.44],[-.19,.47]],'#fff0bc',null);c.restore();
+        // The bench, tool and loose hardware read as a scene, not UI overlays.
+        poly([[.044,.825],[.221,.773],[.847,.782],[.967,.832],[.927,.922],[.073,.918]],'#98684d',ink,2.5);
+        poly([[.044,.825],[.967,.832],[.927,.922],[.073,.918]],'#b5845d',ink,2.35);
+        poly([[.073,.918],[.927,.922],[.911,1],[.086,1]],'#754c4c',ink,2.1);
+        stroke([[.084,.876],[.36,.898],[.626,.881],[.913,.88]],'#d5a570',1.8);
+        stroke([[.13,.949],[.391,.966],[.7,.947],[.873,.95]],'#ab765d',1.6);
+        c.save();c.translate(w*.197,h*.852);c.scale(w*.095,m*.087);c.rotate(-.27);
+        fPoly(c,[[-.89,-.48],[-.51,-.61],[-.37,-.23],[.65,-.22],[.96,-.13],[.93,.11],[.61,.21],[-.41,.2],[-.62,.49],[-.93,.33],[-.65,.15],[-.66,-.16]],'#8fa9a7',ink,.08);
+        fPoly(c,[[-.48,-.17],[.62,-.13],[.77,-.03],[-.43,.045]],'#d8dbb5',null);c.restore();
+        for(const [px,py,a] of [[.81,.853,0],[.86,.844,1],[.828,.882,2]]){
+            const r=Math.max(2,m*.024); fCircle(c,w*px,h*py,r,a%2?'#9ca8c6':'#d7b172',ink,Math.max(1,r*.14)); fCircle(c,w*px,h*py,r*.37,'#513745');
+        }
+        if(workBenchLayers.size>=4)workBenchLayers.delete(workBenchLayers.keys().next().value);
+        workBenchLayers.set(key,layer);
+    }
+    ctx.drawImage(workBenchLayers.get(key),0,0,w,h);
+}
+function drawBenchStand(c,L) {
+    const {cx,cy,R}=L;
+    c.save();c.translate(cx,cy);c.scale(R,R);
+    const ink='#332834';
+    c.save();c.scale(1,.18);fCircle(c,0,6.2,1.23,'#432f3fc5');c.restore();
+    fPoly(c,[[-.18,-.07],[.3,-.03],[.66,.95],[-.73,.95]],'#667173',ink,.042);
+    fPoly(c,[[.13,.06],[.35,.13],[.66,.95],[.34,.92]],'#43505c',null);
+    fPoly(c,[[-.77,.88],[.74,.88],[.91,1.11],[-.95,1.11]],'#a68770',ink,.04);
+    fPoly(c,[[-.92,1.07],[.90,1.07],[.83,1.17],[-.84,1.17]],'#604c52',ink,.038);
+    for(const i of [-.68,.67])fBolt(c,i,.999,.057);
+    c.restore();
+}
+const benchPartArt=(slot,color)=>'<svg class="work-part-art" aria-hidden="true" focusable="false" viewBox="0 0 34 31"><g stroke="#3a2a34" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">'+(slot==='teeth'
+  ? '<path fill="'+color+'" d="M5 8 22 4l8 6-4 14-7 4L5 23Z"/><path fill="#fff3cd" fill-opacity=".52" d="M5 8 22 4l8 6-16 5Z"/><path fill="#4a3848" fill-opacity=".29" d="m14 15 16-5-4 14-7 4Z"/><path fill="none" d="m5 8 9 7 5 13"/>'
+  : '<path fill="'+color+'" d="m7 13 0 6 8 8 9-1 6-8v-6l-7-8-10 1Z"/><path fill="#fff1ce" fill-opacity=".34" d="m7 13 6 7 11 0 6-8-7-8-10 1Z"/><path fill="#705461" d="m15 9 7 0 4 5-4 4h-7l-4-4Z"/>')+'</g></svg>';
 
 function drawScene(ctx, sim, w, h) {
     const stats = statsOf(sim);
@@ -4615,6 +4767,8 @@ async function acquireSaveSession() {
   let workshopLastFrame = -Infinity
   const workshopCanvas = $('#workshop-wheel')
   const workshopCtx = workshopCanvas.getContext('2d')
+  $('#ws-teeth').insertAdjacentHTML('afterbegin',benchPartArt('teeth','#e7c696'))
+  $('#ws-bolts').insertAdjacentHTML('afterbegin',benchPartArt('bolts','#e7c696'))
   const workshopRows = new Map()
   function workshopText(t) { set('#workshop-status', t) }
   function showWorkshopOptions() {
@@ -4626,8 +4780,7 @@ async function acquireSaveSession() {
       row.type = 'button'
       row.className = 'work-part'
       row.dataset.part = id
-      row.style.setProperty('--part-color', item.color)
-      row.innerHTML = '<span class="work-swatch" aria-hidden="true"></span><span><strong></strong><small></small></span><span class="work-mark"></span>'
+      row.innerHTML = benchPartArt(workshopSlot,item.color)+'<span><strong></strong><small></small></span><span class="work-mark"></span>' 
       row.querySelector('strong').textContent = item.name
       row.querySelector('small').textContent = item.effect
       row.onclick = () => {
@@ -4653,11 +4806,14 @@ async function acquireSaveSession() {
     for (const [id, row] of workshopRows) {
       const item = WORKSHOP[workshopSlot][id]
       row.setAttribute('aria-pressed', String(id === workshopPick))
+      row.dataset.state = id === equipped ? 'mounted' : rank < item.vein ? 'locked' : 'ready'
       const marker = id === equipped ? 'Montato' : rank < item.vein ? 'Da ' + VEINS[item.vein].name : 'Disponibile'
       if (row.querySelector('.work-mark').textContent !== marker) row.querySelector('.work-mark').textContent = marker
     }
     const label = compare ? 'Anteprima · ' + picked.name : 'Montata · ' + picked.name
-    set('#workshop-preview-text', label)
+    workshopCanvas.parentElement.dataset.mode=compare?'preview':'mounted'
+    set('#workshop-preview-mode', compare ? 'Anteprima' : 'Montata')
+    set('#workshop-preview-text', picked.name)
     workshopCanvas.setAttribute('aria-label', 'Ruota: ' + label)
     const effects = WORK_SLOTS.map(slot => WORKSHOP[slot][sim.workshopSkin[slot]]).filter(item => item.stat)
     set('#workshop-active', effects.map(item => item.effect).join(' · ') || 'Nessun bonus passivo')
@@ -4669,7 +4825,7 @@ async function acquireSaveSession() {
     workshopPick = sim.workshopSkin[slot]
     showWorkshopOptions()
     refreshWorkshop()
-    workshopText('Prova una finitura, poi montala. Gratis.')
+    workshopText('Prova un ricambio, poi montalo gratis.')
     drawWorkshop(performance.now(), true)
   }
   $('#ws-teeth').onclick = () => selectWorkshopSlot('teeth')
@@ -4697,20 +4853,18 @@ async function acquireSaveSession() {
     if (workshopCanvas.height !== Math.round(h*dpr)) workshopCanvas.height=Math.round(h*dpr)
     workshopCtx.setTransform(dpr,0,0,dpr,0,0)
     const vein=veinIndex(sumLevels(sim.levels)), metal=METAL[vein]
-    const L={cx:w*.5,cy:h*.54,R:Math.min(w*.238,h*.337)}
+    const L={cx:w*.5,cy:h*.52,R:Math.min(w*.25,h*.363)}
     const preview={
       levels:sim.levels, shards:sim.shards, achBonus:sim.achBonus,
       permanent:sim.permanent, permanentLevels:sim.permanentLevels, shopBoost:null, abilities:null, reduced:sim.reduced,
       workshopSkin:{...sim.workshopSkin,[workshopSlot]:workshopPick},
       angle:sim.reduced ? -.19 : now*.00058, time:sim.time, workshopPreview:true,
     }
-    drawFoundryBackdrop(workshopCtx,w,h,vein)
-    drawFoundryFrame(workshopCtx,L,w,h)
-    drawFoundryHopper(workshopCtx,L,h)
+    drawBenchBackdrop(workshopCtx,w,h)
+    drawBenchStand(workshopCtx,L)
     drawFoundryWheel(workshopCtx,preview,L,metal,0,false)
     drawFoundryWheel(workshopCtx,preview,L,metal,0,true)
     drawFoundryHub(workshopCtx,L,metal,0,preview.angle,preview.workshopSkin.bolts)
-    drawFoundryFront(workshopCtx,L)
   }
 
 
