@@ -1,10 +1,10 @@
 <!doctype html>
-<!-- GRAVER V0.7.34 -->
+<!-- GRAVER V0.7.35 -->
 <html lang="it">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>GRAVER V0.7.34 · Filone d’oro</title>
+<title>GRAVER V0.7.35 · Filone d’oro</title>
 <meta name="theme-color" content="#181927">
 <meta name="apple-mobile-web-app-title" content="GRAVER">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -601,7 +601,7 @@ button:focus-visible,textarea:focus-visible,#c:focus-visible{outline:2px solid #
  #workshop-options .work-mark{font-size:8.5px;text-align:left}
 }
 
-/* V0.7.34: Filone d'oro colors and composition; only layout stability, icons and motion polish. */
+/* V0.7.35: Filone d'oro colors and composition; only layout stability, icons and motion polish. */
 html{height:100%;overflow:hidden;overscroll-behavior:none;padding:0}
 body{position:fixed;inset:0 auto auto 0;width:100%;height:100%;height:100svh;overflow:hidden;overscroll-behavior:none}
 main{height:100%;height:100svh;padding-block:env(safe-area-inset-top,0px) env(safe-area-inset-bottom,0px);padding-inline:env(safe-area-inset-left,0px) env(safe-area-inset-right,0px)}
@@ -679,71 +679,142 @@ main{height:100%;height:100svh;padding-block:env(safe-area-inset-top,0px) env(sa
 #mine-page #abilities button small{margin:0;max-width:100%;flex:none}
 #mine-page .money .income-panel{padding-block:0}
 #mine-page .income-panel #rate{margin-block:2px 1px}
-/* Scacchiera delle gemme · dodici caselle senza scorrimento. */
-#permanent-page{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(5px,1.3svh,12px);padding:clamp(5px,2vw,14px);overflow:hidden;overflow:clip;overscroll-behavior:none;touch-action:pinch-zoom}
-#permanent-page .gem-head,#permanent-page .gem-note,#permanent-page #permanent-items,#permanent-page #permanent-status{width:min(100%,458px);margin:0;flex:none}
-.gem-head{display:flex;align-items:center;justify-content:space-between;gap:6px;min-width:0}
-.gem-head h2{color:#ffeac4;font-size:clamp(16px,5vw,25px);letter-spacing:-.03em}
-.gem-head #permanent-balance{margin:0;border:1px solid #9876a3;border-radius:8px;padding:4px 7px;background:#432e58;color:#f2d5ff;font-size:clamp(10px,2.8vw,13px);line-height:1.15;text-align:right;font-weight:840;flex:none;min-width:5ch}
-#permanent-page .gem-note{font-size:clamp(10px,2.9vw,13px);line-height:1.2;color:#deccdc}
-#permanent-page #permanent-items{--line-cell:#715584;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:4px;border:1px solid #a87d91;border-radius:9px;background:#232032}
-#permanent-page #permanent-items li{position:relative;display:grid;grid-template-rows:auto minmax(0,1fr) auto auto;gap:3px;align-items:center;min-height:0;min-width:0;aspect-ratio:1/1;min-block-size:clamp(91px,29vw,122px);max-block-size:147px;overflow:hidden;padding:5px;border:1px solid var(--line-cell);border-radius:5px;background:linear-gradient(145deg,#463255,#302841);box-shadow:none}
-#permanent-page #permanent-items li[data-shade="light"]{background:linear-gradient(145deg,#594060,#392b48)}
-#permanent-page #permanent-items li[data-owned="true"]{border-color:#b18ac1;box-shadow:inset 0 0 0 1px #e1b5f326}
-#permanent-page #permanent-items li[data-max="true"]{border-color:#f0bb78}
-.gem-top{display:flex;align-items:center;justify-content:space-between;min-width:0;gap:1px}
-.gem-icon{display:block;width:clamp(19px,6vw,32px);height:auto;color:#f7ce8c;filter:drop-shadow(0 1px 3px #24172f)}
-.gem-level{color:#efc9ff;background:#21182caa;border:1px solid #8e6e9a80;border-radius:4px;padding:2px 3px;font-size:clamp(8px,2.7vw,12px);font-weight:850;font-variant-numeric:tabular-nums;white-space:nowrap;line-height:1}
-[data-max="true"] .gem-level{color:#ffe19d;border-color:#da9d6680}
-.gem-name{font-size:clamp(10px,3vw,15px);line-height:1.2;font-weight:800;color:#fff4e4;overflow-wrap:normal;min-width:0;margin:0}
-#permanent-page #permanent-items .gem-effect{color:#e5cfea;font-size:clamp(8px,2.45vw,12px);line-height:1.1;margin:0;white-space:nowrap}
-#permanent-page #permanent-items button{width:100%;min-width:0;min-height:26px;border-radius:4px;padding:1px 2px;font-size:clamp(10px,2.8vw,13px);line-height:1}
-#permanent-page #permanent-items button:disabled{color:#e0cbe7;border-color:#856692}
-#permanent-page #permanent-items li[data-max=true] button{color:#ffe1a1}
-#permanent-page #permanent-status{display:block;min-height:2lh;line-height:1.15;font-size:12px;color:#ffe1a0}
-@media(max-height:450px){
- #permanent-page{gap:4px}
- #permanent-page #permanent-items li{min-block-size:0;max-block-size:104px;aspect-ratio:auto;gap:2px;padding:3px 4px}
- #permanent-page #permanent-items button{min-height:22px}
- #permanent-page #permanent-status{min-height:1lh;font-size:11px}
- #permanent-page .gem-icon{width:19px}
+/* Galleria delle gemme · inchiostro, roccia e cartelli di legno */
+#permanent-page {
+  --ink:#281e23; --sand:#fff0ce; --lamp:#ffd58b;
+  isolation:isolate; display:grid; grid-template-rows:auto minmax(0,1fr) auto; gap:7px;
+  padding:clamp(7px,2.4vw,16px); min-height:0; overflow:hidden; overflow:clip;
+  touch-action:pinch-zoom; overscroll-behavior:none;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 170 150'%3E%3Cg fill='none' stroke='%23826b6b' opacity='.46'%3E%3Cpath d='m0 22 17-9 10 5 18-7m78 14 12 11 19 2 16-8M0 78l13 6 6 17 24 6M127 96l18-6 8 18 17 8M26 150l14-17 26 6 12 11M57 45l12 6 13-5m13 34 8-7 12 2M77 113l5-6 6 3M5 43l9 4m136 6 7 3'/%3E%3C/g%3E%3C/svg%3E") 50% 50% / 170px 150px,
+    radial-gradient(ellipse at 18% 0%, #64444a, transparent 56%), #302b3e;
 }
-#permanent-page #permanent-items .gem-effect{line-height:1.28}
-@media(max-height:450px){
- #permanent-page #permanent-items{grid-auto-rows:1fr}
- #permanent-page .gem-name{font-size:clamp(10px,2.7vw,13px)}
- #permanent-page #permanent-items .gem-effect{font-size:clamp(8px,2.3vw,10px)}
+#permanent-page .gallery-head {
+  position:relative; isolation:isolate; display:flex; align-items:center; justify-content:space-between;
+  min-height:0; gap:7px; padding:8px 10px 9px 13px;
+  border:2px solid #261b22; border-radius:12px 9px 13px 10px / 8px 9px 8px 12px;
+  background:linear-gradient(173deg,#84563b 0 49%, #724630 51% 100%); box-shadow:inset 0 1px #be8d5c,0 3px #241b24;
 }
-#permanent-page{justify-content:stretch;gap:clamp(4px,1.3svh,12px);padding:clamp(5px,1.7vw,16px)}
-#permanent-page :is(.gem-head,#permanent-items,#permanent-status){width:min(100%,560px)}
-#permanent-page #permanent-items{flex:1;min-height:0;max-height:620px;grid-template-rows:repeat(4,minmax(0,1fr));gap:4px}
-#permanent-page #permanent-items li{aspect-ratio:auto;min-block-size:0;max-block-size:none;align-content:center;grid-template-rows:auto minmax(min-content,1fr) auto auto}
-#permanent-page #permanent-items li:nth-child(odd){background:linear-gradient(145deg,#594060,#392b48)}
-#permanent-page .gem-icon{width:clamp(18px,4.7vw,30px)}
-#permanent-page .gem-name{font-size:clamp(11px,3vw,16px);text-wrap:balance}
-#permanent-page #permanent-items .gem-effect{font-size:clamp(9px,2.4vw,12px);line-height:1.15;white-space:normal;text-wrap:pretty}
-#permanent-page #permanent-status{min-height:1.15em;text-align:center}
-@media(min-height:660px){#permanent-page #permanent-items button{min-height:36px}}
-@media(max-height:520px){
- #permanent-page #permanent-items li{gap:2px;padding:3px 4px}
- #permanent-page #permanent-items button{min-height:22px}
- #permanent-page .gem-icon{width:17px}
- #permanent-page .gem-level{font-size:9px}
+.gallery-head::before,.gallery-head::after {
+  content:""; position:absolute; z-index:-1; inset:3px 4px; pointer-events:none; opacity:.5;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 50' preserveAspectRatio='none'%3E%3Cpath d='M1 6c78 5 70-6 130-4s95 9 166 4M3 42c60-8 64 6 131 4 66-2 105 0 160-5M91 39c28-9 51 9 75 4m-61-4c18-4 32 6 42 3' stroke='%23c99461' stroke-width='1.2' fill='none'/%3E%3C/svg%3E") center/100% 100%;
 }
-@media(orientation:landscape) and (max-height:550px) and (min-width:550px){
- #permanent-page :is(.gem-head,#permanent-items,#permanent-status){width:min(100%,1000px)}
- #permanent-page #permanent-items{grid-template-columns:repeat(6,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr))}
- #permanent-page #permanent-items li:nth-child(n+7){background:linear-gradient(145deg,#463255,#302841)}
- #permanent-page #permanent-items li:nth-child(n+7):nth-child(even){background:linear-gradient(145deg,#594060,#392b48)}
- #permanent-page .gem-name{font-size:clamp(10px,1.5vw,11px)}
- #permanent-page #permanent-items .gem-effect{font-size:clamp(8px,1.5vw,11px)}
+.gallery-head::after {inset:5px auto auto 5px;width:4px;height:4px;border-radius:50%;background:#cbb395;box-shadow:0 31px #cbb395;opacity:.8}
+.gallery-heading{min-width:0}
+.gallery-kicker{display:block;color:#ffdc9a;font-size:9px;line-height:1.05;font-weight:900;letter-spacing:.11em}
+#permanent-page #permanent-title {
+  color:var(--sand); font:900 clamp(18px,5.25vw,28px)/1.02 Georgia,serif;
+  letter-spacing:-.043em; text-shadow:0 2px #4c2b28; margin:2px 0 0;
 }
-@media(orientation:landscape) and (max-height:550px) and (min-width:550px){
- #permanent-page{gap:3px}
- #permanent-page .gem-icon{width:15px}
- #permanent-page #permanent-items li{padding:2px 3px}
- #permanent-page .gem-name{line-height:1.15}
- #permanent-page #permanent-items .gem-effect{line-height:1.22}
+.gallery-wallet {display:flex;align-items:center;gap:4px;flex:none;padding:2px 6px 2px 3px;background:#332736;border:1px solid #241b25;border-radius:12px 8px 11px 8px;box-shadow:inset 0 1px #ad8161}
+.gallery-wallet svg {width:clamp(20px,5.8vw,30px);height:auto;filter:drop-shadow(0 1px #1c1822)}
+.gallery-wallet strong,.gallery-wallet span{display:block;text-align:left;line-height:1}
+.gallery-wallet strong{font-size:clamp(11px,3.8vw,17px);color:#e6eeff;font-variant-numeric:tabular-nums}
+.gallery-wallet span{font-size:9px;color:#dfcdeb;margin-top:3px}
+#gallery-rows {display:grid;grid-template-rows:repeat(4,minmax(0,1fr));min-height:0;gap:5px}
+.gallery-seam[data-seam=tap],#gallery-detail[data-seam=tap] {--seam:#795751;--pocket:#523b43;--edge:#ae7d69;--chip:#ffc786;--paper:#ffe6bd}
+.gallery-seam[data-seam=machine],#gallery-detail[data-seam=machine] {--seam:#67594b;--pocket:#464149;--edge:#99826b;--chip:#efcf8e;--paper:#f1dbb8}
+.gallery-seam[data-seam=find],#gallery-detail[data-seam=find] {--seam:#625275;--pocket:#41354f;--edge:#9279a1;--chip:#e0b0f3;--paper:#f0dcf6}
+.gallery-seam[data-seam=shift],#gallery-detail[data-seam=shift] {--seam:#495e66;--pocket:#303f49;--edge:#79959b;--chip:#a9dfd7;--paper:#dbefdf}
+#permanent-page .gallery-seam {
+  display:grid;grid-template-rows:auto minmax(0,1fr); gap:1px; min-height:0; padding:3px 5px 4px;
+  border:2px solid #251f2a;border-radius:9px 16px 10px 12px / 12px 7px 10px 7px;
+  background:linear-gradient(173deg,var(--seam) 0 10%,var(--pocket) 90%);
+  box-shadow:inset 0 1px 0 var(--edge);
+}
+.gallery-seam-label {display:flex;align-items:center;justify-content:space-between;gap:4px;min-width:0;padding:0 2px}
+#permanent-page .gallery-seam-label h3 {margin:0;color:var(--paper);font:800 clamp(10px,2.85vw,13px)/1.14 Georgia,serif;letter-spacing:.015em}
+.gallery-seam-label span {color:var(--paper);font-size:9px;line-height:1.12;opacity:.85}
+.gallery-seam-label h3::before {content:"";display:inline-block;width:5px;height:6px;vertical-align:1px;margin:0 5px 0 1px;transform:rotate(21deg);border-radius:1px;background:var(--chip);box-shadow:1px 1px #261d28}
+.gallery-slots {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;min-height:0}
+#permanent-page .gallery-tile {
+  position:relative;display:grid;grid-template-rows:minmax(0,1fr) auto;align-content:stretch;align-items:center;
+  gap:1px;min-width:0;min-height:0;margin:0;padding:1px 2px 3px;border:1px solid #26202a;
+  border-radius:11px 16px 6px 6px / 10px 8px 6px 6px;
+  color:var(--sand);background:radial-gradient(ellipse at 40% 14%, var(--seam), transparent 76%),var(--pocket);
+  box-shadow:inset 0 -2px #282231;transition:border-color .15s,background-color .15s,transform .15s;
+}
+#permanent-page .gallery-tile:nth-child(2){border-radius:16px 11px 6px 7px/10px 13px 6px 8px}
+#permanent-page .gallery-tile:nth-child(3){border-radius:9px 13px 8px 6px/10px 14px 6px 6px}
+#permanent-page .gallery-tile[data-owned=true]{border-color:var(--edge)}
+#permanent-page .gallery-tile[data-max=true]{border-color:#f7d185}
+#permanent-page .gallery-tile:focus-visible {outline:2px solid #ffe3a2;outline-offset:-2px}
+#permanent-page .gallery-tile:active {transform:translateY(1px)}
+.gallery-tile .gallery-art {height:100%; min-height:0;display:grid;place-items:center;position:relative}
+.gallery-art svg {width:auto;height:100%;max-height:65px;max-width:68%;min-height:0;overflow:visible;filter:drop-shadow(0 2px 0 #231c26);transition:transform .18s ease-out}
+.gallery-tile:nth-child(1) svg {transform:rotate(-7deg)}
+.gallery-tile:nth-child(3) svg {transform:rotate(6deg)}
+@media(hover:hover) {#permanent-page .gallery-tile:hover{border-color:var(--chip)}.gallery-tile:hover svg{transform:translateY(-2px) rotate(0)}}
+.gallery-rank {position:absolute;z-index:1;right:2px;top:2px;border-radius:4px;border:1px solid #261d2a;background:#332737;color:#f8ecd7;font-size:clamp(8px,2.35vw,10px);font-weight:850;font-variant-numeric:tabular-nums;padding:2px 3px;line-height:1}
+[data-owned=true] .gallery-rank {background:var(--chip);color:#31212b}
+.gallery-tag {display:block;min-width:0;color:#33232a;background:var(--paper);text-align:left;
+ border-radius:4px 2px 3px 5px;padding:2px 4px 3px; line-height:1.04;box-shadow:0 1px 0 #281f26;
+}
+.gallery-name {display:block;font:800 clamp(10px,2.75vw,14px)/1.08 Georgia,serif;overflow-wrap:normal}
+.gallery-short {display:block;font:700 clamp(8px,2.17vw,11px)/1.13 system-ui,sans-serif; margin-top:1px;color:#57414a}
+#permanent-page .gallery-hint {margin:0;color:#f1debe;text-align:center;font-size:clamp(9px,2.6vw,11px);line-height:1.16}
+.gallery-hint span {color:#b39465;padding-inline:2px}
+@media(min-height:690px){#gallery-rows{gap:7px}#permanent-page .gallery-seam{padding:4px 6px 5px;gap:3px}}
+@media(max-height:520px) {
+ #permanent-page {gap:4px;padding-block:5px}
+ #permanent-page .gallery-head{padding-block:5px}
+ #gallery-rows{gap:3px}
+ #permanent-page .gallery-seam{padding:2px 4px 3px}
+ .gallery-tag{padding-block:1px 2px}
+}
+@media(orientation:landscape) and (max-height:550px) and (min-width:550px) {
+ #gallery-rows{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:4px}
+ #permanent-page #permanent-title{font-size:22px}
+ .gallery-seam-label span {display:none}
+ .gallery-name{font-size:10px}
+ .gallery-short{font-size:8px}
+ .gallery-art svg{max-height:43px}
+}
+#gallery-detail {
+ --ink:#32202b; width:min(385px,calc(100% - 24px)); max-height:calc(100% - 24px);
+ margin:auto;padding:0;overflow:auto;color:var(--ink);border:2px solid #332331;border-radius:14px 11px 12px 9px;
+ background:#fff0d6;box-shadow:0 5px 0 #332632,0 14px 35px #0e0a1370;
+}
+#gallery-detail::backdrop {background:#17131de0}
+.fieldbook{padding:14px 15px 12px}
+.fieldbook-close{position:absolute;right:9px;top:8px;width:36px;height:36px;padding:0;border:1px solid #6c5060;border-radius:9px;font-size:23px;line-height:1;background:#392a37;color:#fff4d8}
+.fieldbook-top{display:grid;grid-template-columns:62px minmax(0,1fr);gap:10px;align-items:center;padding-right:27px}
+#gallery-detail-icon{display:grid;place-items:center;height:62px;border:2px solid #352734;border-radius:14px 10px 16px 10px;background:var(--pocket);box-shadow:0 2px var(--edge)}
+#gallery-detail-icon svg{width:53px;height:53px}
+.fieldbook-eyebrow{display:block;color:#694844;font-size:10px;font-weight:900;letter-spacing:.06em;text-transform:uppercase}
+#gallery-detail-title{margin:2px 0 0;font:900 clamp(20px,6.1vw,30px)/1.02 Georgia,serif}
+.fieldbook-rank{display:flex;align-items:center;gap:9px;margin:13px 0 0;color:#573745;font-size:12px}
+#gallery-detail-track{flex:1;display:grid;grid-template-columns:repeat(10,1fr);gap:3px}
+#gallery-detail-track i{height:5px;border-radius:2px;background:#decbb5}
+#gallery-detail-track i[data-filled=true]{background:#855052}
+#gallery-detail-text{margin:9px 0 11px;font-size:14px;line-height:1.35;color:#3f2a34}
+.fieldbook-stats{margin:0 0 12px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.fieldbook-stats div{padding:6px 7px 7px;background:#e8d6bf;border-radius:5px;border:1px solid #c0a796}
+.fieldbook-stats div:last-child{background:var(--paper)}
+.fieldbook-stats dt{color:#5d4147;font-size:10px;font-weight:800}
+.fieldbook-stats dd{margin:2px 0 0;font-size:13px;font-weight:900;line-height:1.15}
+#gallery-detail-buy{width:100%;min-height:40px;padding:5px 6px;font-size:14px;border:2px solid #4b3236;border-radius:7px;background:#dc9a58;color:#281923;box-shadow:0 2px #684440}
+#gallery-detail-buy:disabled{background:#e8dac7;color:#66555d;border-color:#a9948a;box-shadow:none}
+#gallery-detail-status{margin:8px 0 0;min-height:1.25em;font-size:11px;color:#684747;text-align:center}
+@media (prefers-reduced-motion:reduce){.gallery-tile,.gallery-art svg{transition:none!important}}
+/* Each gallery has its own rock face, behind rather than on top of the tools. */
+.gallery-tile .gallery-art::before {
+  content:"";position:absolute;inset:4px 3px 1px;opacity:.40;pointer-events:none;
+  background:var(--rock-face) center / 100% 100% no-repeat;
+}
+.gallery-tile:nth-child(2) .gallery-art::before{transform:scaleX(-1)}
+.gallery-art svg{z-index:1}
+.gallery-seam[data-seam=tap]{
+ --rock-face:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 48' preserveAspectRatio='none'%3E%3Cpath fill='%23442f38' d='M1 42 17 33l20 7 11-2 16 6 14-7 21 5v6H1Z'/%3E%3Cpath fill='none' stroke='%23de9a73' d='m3 14 10-7 15 3 8-7m53 7 6 8-4 5 7 5M3 32l10-4 6 2m64 5 5-6 7 2'/%3E%3C/svg%3E");
+}
+.gallery-seam[data-seam=machine]{
+ --rock-face:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 48' preserveAspectRatio='none'%3E%3Cpath fill='%23372f36' d='m2 47 7-8 25-2 12 4 54-3v10Z'/%3E%3Cpath fill='none' stroke='%23c9a98b' d='M8 36 10 5 93 9l2 28M11 13l82 3m-77-7 1 4M88 12l1 4m-80 17 13 5M83 38l11-6'/%3E%3C/svg%3E");
+}
+.gallery-seam[data-seam=find]{
+ --rock-face:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 48' preserveAspectRatio='none'%3E%3Cpath fill='%23c790d2' stroke='%233f3450' d='m8 46-3-15 5-4 6 8 2 11Zm12 0-5-7 3-5 7 5 5 7Zm59 0 4-11 5-2 3 4-4 9Zm9 0 4-15 5-4 2 6-4 13Z'/%3E%3Cpath fill='none' stroke='%23d0a6de' d='m4 8 17 7 7-4 10 3m25-6 10 3 11-6 12 4'/%3E%3C/svg%3E");
+}
+.gallery-seam[data-seam=shift]{
+ --rock-face:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 48' preserveAspectRatio='none'%3E%3Cpath fill='%232d3946' d='M0 39l19-5 6 5 27 3 17-8 31 7v7H0Z'/%3E%3Cpath fill='none' stroke='%23a5cbcc' d='m3 19 13-7 11 2 7-5m62 9-6-4-10 3M5 42l8-5 8 3m58-2 9-3 6 4'/%3E%3C/svg%3E");
 }
 
 </style>
@@ -751,7 +822,7 @@ main{height:100%;height:100svh;padding-block:env(safe-area-inset-top,0px) env(sa
 </head>
 <body>
 <dialog id="settings-menu" aria-labelledby="settings-title">
- <header class="settings-head row"><div><span class="eyebrow">GRAVER · V0.7.34</span><h2 id="settings-title">Impostazioni</h2></div><button id="settings-close" type="button" aria-label="Chiudi impostazioni" autofocus>×</button></header>
+ <header class="settings-head row"><div><span class="eyebrow">GRAVER · V0.7.35</span><h2 id="settings-title">Impostazioni</h2></div><button id="settings-close" type="button" aria-label="Chiudi impostazioni" autofocus>×</button></header>
  <div class="settings-actions">
   <button id="data" type="button">Salva partita</button>
   <button id="transfer" type="button">Importa / Esporta</button>
@@ -767,7 +838,7 @@ main{height:100%;height:100svh;padding-block:env(safe-area-inset-top,0px) env(sa
 <dialog id="museum" aria-labelledby="museum-title"><div class="museum-card"><header><h2 id="museum-title">Museo dei minerali</h2><p id="museum-progress"></p></header><ul id="museum-list"></ul><footer><button id="museum-close" type="button" autofocus>Chiudi museo</button></footer></div></dialog>
 <div id="rot">Ruota il telefono in verticale per giocare</div>
 <div id="dlg" hidden><div class="card">
- <p class="k">Salvataggio · V0.7.34</p>
+ <p class="k">Salvataggio · V0.7.35</p>
  <h2>Salva o carica la partita</h2>
  <p>Salva un file di partita oppure copia il codice. Per riprendere, carica il file o incolla il codice e premi Importa.</p>
  <textarea id="code" rows="4" spellcheck="false" aria-label="Codice della partita"></textarea>
@@ -782,7 +853,7 @@ main{height:100%;height:100svh;padding-block:env(safe-area-inset-top,0px) env(sa
   <button id="dclose" type="button">Chiudi</button>
  </div>
 </div></div>
-<div id="gdlg" hidden><div class="card"><p class="k">Obiettivi · V0.7.34</p><h2 id="gh">0</h2><p id="gb"></p><p id="gs"></p><p id="g-session" hidden></p><ul id="glist"></ul><div class="btns"><button id="museum-open" type="button">Museo dei minerali</button><button id="gclose" type="button">Chiudi</button></div></div></div>
+<div id="gdlg" hidden><div class="card"><p class="k">Obiettivi · V0.7.35</p><h2 id="gh">0</h2><p id="gb"></p><p id="gs"></p><p id="g-session" hidden></p><ul id="glist"></ul><div class="btns"><button id="museum-open" type="button">Museo dei minerali</button><button id="gclose" type="button">Chiudi</button></div></div></div>
 <dialog id="reb-dialog" class="card" aria-labelledby="reb-title">
  <h2 id="reb-title">Rinascita</h2>
  <p id="reb-gain"></p>
@@ -830,7 +901,7 @@ main{height:100%;height:100svh;padding-block:env(safe-area-inset-top,0px) env(sa
  </div>
  <div id="mine-page" class="game-page" role="region" aria-label="Miniera">
 <header>
- <div class="row"><div style="min-width:0"><h1 class="game-title"><svg aria-hidden="true" class="graver-crest" viewBox="0 0 42 44"><path d="M21 1 36 7l4 15-7 14-12 7-12-7L2 22 6 7z" fill="#573e56" stroke="#e4a95c" stroke-width="2"/><path d="M21 5 33 10l4 12-6 10-10 6-10-6-6-10 4-12z" fill="#27243c"/><path d="m12 30 16-16 2 2-16 17z" fill="#ffd385"/><path d="M17 11c7-4 14 0 17 7l-4 1c-4-4-8-6-14-6z" fill="#f1ae61"/><path d="m12 18 2-4 4 3-2 4zM25 29l4-3 3 2-3 4z" fill="#ffe2a1"/></svg><span>GRAVER <small>V0.7.34</small></span></h1><p class="sub" id="machine">Mulino arrugginito</p></div><div class="tools"><button id="settings-open" type="button" aria-label="Impostazioni" aria-haspopup="dialog" aria-controls="settings-menu" aria-expanded="false"><svg class="graver-badge" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path class="badge-fill" d="m10 2 4 0 1 3 3-1 3 4-2 2v3l2 2-3 4-3-1-1 3h-4l-1-3-3 1-3-4 2-2v-3L3 8l3-4 3 1Z"/><path d="m10 2 4 0 1 3 3-1 3 4-2 2v3l2 2-3 4-3-1-1 3h-4l-1-3-3 1-3-4 2-2v-3L3 8l3-4 3 1Z"/><path class="badge-glint" d="m12 8 3 3.5-3 3.5-3-3.5z"/></svg></button></div></div>
+ <div class="row"><div style="min-width:0"><h1 class="game-title"><svg aria-hidden="true" class="graver-crest" viewBox="0 0 42 44"><path d="M21 1 36 7l4 15-7 14-12 7-12-7L2 22 6 7z" fill="#573e56" stroke="#e4a95c" stroke-width="2"/><path d="M21 5 33 10l4 12-6 10-10 6-10-6-6-10 4-12z" fill="#27243c"/><path d="m12 30 16-16 2 2-16 17z" fill="#ffd385"/><path d="M17 11c7-4 14 0 17 7l-4 1c-4-4-8-6-14-6z" fill="#f1ae61"/><path d="m12 18 2-4 4 3-2 4zM25 29l4-3 3 2-3 4z" fill="#ffe2a1"/></svg><span>GRAVER <small>V0.7.35</small></span></h1><p class="sub" id="machine">Mulino arrugginito</p></div><div class="tools"><button id="settings-open" type="button" aria-label="Impostazioni" aria-haspopup="dialog" aria-controls="settings-menu" aria-expanded="false"><svg class="graver-badge" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path class="badge-fill" d="m10 2 4 0 1 3 3-1 3 4-2 2v3l2 2-3 4-3-1-1 3h-4l-1-3-3 1-3-4 2-2v-3L3 8l3-4 3 1Z"/><path d="m10 2 4 0 1 3 3-1 3 4-2 2v3l2 2-3 4-3-1-1 3h-4l-1-3-3 1-3-4 2-2v-3L3 8l3-4 3 1Z"/><path class="badge-glint" d="m12 8 3 3.5-3 3.5-3-3.5z"/></svg></button></div></div>
  <div class="row money"><div class="wallet-side"><svg class="gold-coin" aria-hidden="true" viewBox="0 0 42 42"><defs><linearGradient id="idlerim" x2="1" y2="1"><stop stop-color="#fff5be"/><stop offset=".48" stop-color="#ffc56c"/><stop offset="1" stop-color="#a15f34"/></linearGradient><linearGradient id="idleface" x2="1" y2="1"><stop stop-color="#ffe89a"/><stop offset="1" stop-color="#d39040"/></linearGradient></defs><path d="m21 2 12 4 7 11-2 12-10 9-14 1L4 30 1 17 8 6z" fill="url(#idlerim)" stroke="#703f35" stroke-width="1.5"/><path d="M21 6l10 4 5 9-2 9-9 7-10 0-8-7-2-10 6-8z" fill="url(#idleface)" stroke="#976036" stroke-width="1.4"/><path d="m11 25 4-9 12-2 4 7-5 7-13 1z" fill="#a66233"/><path d="m11 24 4-8 12-2 4 6-6 5-12 1z" fill="#ffe7a0"/><path d="m15 17 11-2 3 4-5 4-11 1z" fill="#f8c46a"/></svg><div class="readout"><p class="metric-label">Tesoro</p><p id="gold">0</p><p class="sub" id="unit">oro</p></div></div><div class="income-panel"><p class="metric-label">Rendimento</p><p id="rate"><span id="rv">+0,0</span><small>/s</small></p><p class="sub" id="vein">Vena di pietra</p></div></div>
  <div class="track" role="progressbar" aria-label="Progressione delle vene"><div id="bar" style="width:0%"></div></div>
  <p id="next"><span id="next-vein"></span><span id="next-levels"></span></p>
@@ -859,9 +930,18 @@ main{height:100%;height:100svh;padding-block:env(safe-area-inset-top,0px) env(sa
 </section>
  </div>
  <div id="permanent-page" class="game-page side-page" role="region" aria-labelledby="permanent-title" inert>
-  <div class="gem-head"><h2 id="permanent-title">Abilità permanenti</h2><p id="permanent-balance"></p></div>
-  <ul id="permanent-items" aria-label="Abilità permanenti da acquistare con gemme"></ul>
-  <p id="permanent-status" role="status">LV.10 max · Gemme da Rinascita</p>
+  <header class="gallery-head">
+   <div class="gallery-heading">
+    <span class="gallery-kicker">ABILITÀ PERMANENTI</span>
+    <h2 id="permanent-title">Galleria delle gemme</h2>
+   </div>
+   <div class="gallery-wallet">
+    <svg viewBox="0 0 34 37" aria-hidden="true"><path fill="#9bd1ff" stroke="#291520" stroke-width="2.4" stroke-linejoin="round" d="m17 2 14 9-3 15-11 9-12-9L3 11Z"/><path fill="#7772bd" d="m3 11 8 3-6 12 12 9 2-17 9 8 3-15-12 7-2-16Z"/><path fill="none" stroke="#fff4e1" stroke-width="2" stroke-linecap="round" d="m6 11 10-6 4 3"/></svg>
+    <div><strong id="permanent-balance">0</strong><span>gemme</span></div>
+   </div>
+  </header>
+  <div id="gallery-rows" aria-label="Le dodici abilità della miniera"></div>
+  <p class="gallery-hint">Tocca un’abilità per scoprirla <span>·</span> LV.10 max</p>
  </div>
  <div id="league-page" class="game-page side-page" role="region" aria-labelledby="league-title" inert>
   <div class="page-hero league-hero"><span class="hero-icon" aria-hidden="true">♜</span><div class="hero-copy"><span class="eyebrow">Prossimamente</span><h2 id="league-title">Lega</h2><p>In sviluppo</p></div></div>
@@ -877,6 +957,23 @@ main{height:100%;height:100svh;padding-block:env(safe-area-inset-top,0px) env(sa
  <button id="show-league" type="button" aria-controls="league-page"><svg class="graver-badge" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path class="badge-fill" d="m4 4 8 2 8-2v8l-2 5-6 4-6-4-2-5Z"/><path d="m4 4 8 2 8-2v8l-2 5-6 4-6-4-2-5Z"/><path class="badge-glint" d="m8 10 2 2 2-3 2 3 2-2-1 5H9Z"/></svg><span>Lega</span></button>
 </nav>
 </main>
+<dialog id="gallery-detail" aria-labelledby="gallery-detail-title" aria-describedby="gallery-detail-text">
+ <div class="fieldbook">
+  <button class="fieldbook-close" type="button" aria-label="Torna alla galleria" autofocus>×</button>
+  <div class="fieldbook-top">
+   <div id="gallery-detail-icon" aria-hidden="true"></div>
+   <div><span class="fieldbook-eyebrow" id="gallery-detail-seam"></span><h2 id="gallery-detail-title"></h2></div>
+  </div>
+  <div class="fieldbook-rank"><strong id="gallery-detail-level"></strong><div id="gallery-detail-track" role="presentation"></div></div>
+  <p id="gallery-detail-text"></p>
+  <dl class="fieldbook-stats">
+   <div><dt>Adesso</dt><dd id="gallery-detail-current"></dd></div>
+   <div id="gallery-detail-next-box"><dt>Al prossimo livello</dt><dd id="gallery-detail-next"></dd></div>
+  </dl>
+  <button id="gallery-detail-buy" type="button"></button>
+  <p id="gallery-detail-status" role="status"></p>
+ </div>
+</dialog>
 
 <script>
 // 1. Bilanciamento · costanti, potenziamenti, rocce e vene
@@ -933,6 +1030,27 @@ const PERMANENT_BOARD = {
   trade: { art: 'M3 12 12 3h8v8l-9 10Z M16.5 6.5h.1 M9 15l5-5m-6 2h.1m3 3h.1', effect: 'prezzo bonus', unit: 'discount' },
   forge: { art: 'M13 2c2 6 7 8 7 13a8 8 0 0 1-16 0c0-3 2-6 4-8 0 3 2 4 2 4 3-3 4-6 3-9Z M12 14c2 2 3 4 2 6H9c-1-2 1-4 3-6Z', effect: 'Denti di fuoco' },
 };
+const GALLERY_SEAMS = [
+  { id: 'tap', title: 'Banco del minatore', note: 'Tocchi e critici', ids: ['hand','pick','hammer'] },
+  { id: 'machine', title: 'Sala della macina', note: 'Ruota e abilità', ids: ['wheel','combo','forge'] },
+  { id: 'find', title: 'Filone di cristallo', note: 'Rocce e geodi', ids: ['ore','seeker','geode'] },
+  { id: 'shift', title: 'Rifugio del turno', note: 'Riposo e negozio', ids: ['night','shift','trade'] },
+];
+const GALLERY_FIELD = {
+  hand: ['Oro ai tocchi','Ogni tocco sulla roccia ti paga più oro. Il bonus non cambia il premio quando la roccia si rompe.', '<path fill="#edb779" d="M12 37 8 25q0-4 4-4l5 4-2-13q0-4 4-4l4 14 1-15q2-4 5-1l1 14 2-11q3-3 6 1l-1 14 2-6q4-2 5 2l-3 12-6 8H20Z"/><path fill="#aa5140" d="m17 36 20-2 3 10H19Z"/><path fill="none" stroke="#ffe0a2" d="m12 26 6 5m5-7 6-2"/><path fill="#f3cf64" d="m43 4 1 4 5 2-5 2-1 5-2-5-4-2 4-2Z"/>'],
+  pick: ['Più critici','Aumenta la probabilità di un colpo critico. Un critico completa subito la frantumazione di una roccia normale.', '<path fill="#b46f43" d="m12 42-4-4 22-24 5 5-17 23q-3 4-6 0Z"/><path fill="#b7e0e5" d="M11 16q9-14 20-10 11 4 16 22-11-12-18-14-6-3-18 2Z"/><path fill="none" stroke="#f4ffff" d="M19 11q9-5 19 3"/><path fill="#f9d874" d="M39 4v7M35.5 7.5h7"/>'],
+  hammer: ['Tocchi più forti','Ogni tocco normale porta la roccia un po’ più vicino alla rottura. Non aumenta l’oro diretto dei tocchi.', '<path fill="#b7774b" d="m10 38 17-17 6 5-17 18q-6 4-6-6Z"/><path fill="#8f9da8" d="m19 13 9-9 10 2 9 11-2 9-10 4Z"/><path fill="#d9e0db" d="m19 13 9-9 10 2 7 9-10 7Z"/><path fill="none" stroke="#ffce72" d="m7 18 5 1M9 10l5 4M2 25h8"/>'],
+  wheel: ['Ruota più forte','La macina infligge più danno anche quando non tocchi. Le rocce normalmente si rompono prima.', '<path fill="#c6a066" d="m21 5 8-1 3 6 6-1 4 6-3 5 4 4-1 7-6 2-1 7-7 3-4-4-7 3-6-5 2-6-7-3v-8l6-3-1-6 6-4 4 2Z"/><circle fill="#7f6050" cx="25" cy="24" r="11"/><circle fill="#f5d992" cx="25" cy="24" r="5"/><path fill="none" stroke="#ffe7a7" d="m17 13 4-2m-9 12 2-4"/>'],
+  combo: ['Combo più lunga','Hai più tempo per il tocco successivo prima che la combo si azzeri. Utile se non vuoi tamburellare sempre di fretta.', '<path fill="#b28758" d="M20 3h12l1 8H19Z"/><circle fill="#efe2b8" cx="26" cy="27" r="16"/><circle fill="#a5d6a5" cx="26" cy="27" r="11"/><path fill="none" d="M26 19v9l6 3M43 13l-4 4"/><path fill="none" stroke="#ffdea1" d="M4 23h7m-9 7h8m-4 7h8"/>'],
+  forge: ['Fiamma più forte','Potenzia la spinta dei Denti infuocati mentre sono attivi. Non cambia la durata né la ricarica.', '<path fill="#ed7547" d="M28 3c-1 13 13 13 14 26 1 10-7 15-17 15-10 0-17-7-16-15 0-7 5-12 7-15 1 5 3 8 5 8 5-5 2-12 7-19Z"/><path fill="#ffd47a" d="M28 22c1 6 7 9 6 14-1 5-4 7-10 7-5-2-7-5-6-9 0-2 3-4 5-5 0 3 3 3 5-7Z"/><path fill="none" stroke="#f9cc87" d="m8 10-2-4m37 5 3-4"/>'],
+  ore: ['Oro dalle rocce','Quando frantumi una roccia incassi più oro. Vale anche se la roccia contiene una geode.', '<path fill="#cf9260" d="m6 21 9-7h25l7 7-8 15H14Z"/><path fill="#e7b77d" d="M6 21h41m-7-7-3 7-4 15m-18-22 4 7 3 15"/><path fill="none" d="M13 25h28m-26 5h24M16 40h21"/><path fill="#f9d775" d="m19 10 4-6 5 6-3 5h-4Zm13 0 4-5 5 4-3 5h-3Z"/>'],
+  seeker: ['Più geodi','Aumenta la probabilità di trovare una geode nella roccia. La probabilità totale non supera il 35%.', '<path fill="#a36d50" d="m29 31 6-5 12 12q-1 8-7 7Z"/><circle fill="#ede2a7" cx="22" cy="20" r="15"/><circle fill="#82c7bc" cx="22" cy="20" r="11"/><path fill="#dc9bdf" d="m22 13 6 6-6 8-6-8Z"/><path fill="none" stroke="#d9f9e9" d="M13 18q1-4 5-5"/>'],
+  geode: ['Geodi più ricche','Ricavi più oro dalle geodi che trovi nelle rocce. Per trovarne più spesso, potenzia invece Fiuto per geodi.', '<path fill="#827493" d="m12 11 15-6 13 8 5 17-9 11-17 2L8 33 6 22Z"/><path fill="#3f3459" d="m14 18 17-5 8 10-5 13-16 2-6-11Z"/><path fill="#dd9cdb" d="m16 32 2-11 6 3 2 11Zm6-6 4-9 5 3 1 16-8 1Z"/><path fill="#ffcaeb" d="m26 17-1 10 4 2 2-9Z"/><path fill="#8cdacb" d="m30 35 4-11 4 2-1 9Z"/><path fill="none" stroke="#fff1cd" d="M44 4v9m-4-5 8 1"/>'],
+  night: ['Oro in assenza','La ruota rende più oro durante la tua assenza. Non estende il numero di ore conteggiate.', '<path fill="#f3c775" d="M30 7C15 5 8 15 9 27c1 12 13 18 23 14 5-2 9-6 10-11-14 8-29-8-12-23Z"/><path fill="#cb8a58" d="M14 29c4 10 16 13 24 6-3 5-11 8-17 5-4-2-6-5-7-11Z"/><path fill="#fbdfa2" d="m38 4 2 5 6 2-6 2-2 6-2-6-5-2 5-2Z"/><path fill="none" stroke="#ffdc90" d="M46 20v6m-3-3h6"/>'],
+  shift: ['Più ore offline','Estende il limite delle ore conteggiate mentre sei via, che parte da 12 ore. Non cambia l’oro guadagnato per ogni ora.', '<path fill="#916448" d="M12 3h29v7H12Zm0 35h29v7H12Z"/><path fill="#b0d1d2" d="M15 10h22v6l-9 8 9 8v6H15v-6l9-8-9-8Z"/><path fill="#f2bc64" d="m19 15 14 1-7 6Zm-1 21 8-8 8 8Z"/><path fill="none" stroke="#fff2cb" d="M18 11v4m14 17 2 3"/><path fill="none" stroke="#f6c587" d="M4 18h6m-6 9h5m-2 8h4"/>'],
+  trade: ['Sconto ai bonus','Paghi meno oro per i bonus temporanei del Negozio. Le abilità permanenti mantengono lo stesso prezzo in gemme.', '<path fill="#c47d4d" d="M15 8q9 4 17 0l-4 10 10 6q9 16-9 20H15Q1 39 9 27l9-9Z"/><path fill="#f4bb75" d="M15 8q9 4 17 0l-4 10H18Z"/><path fill="none" stroke="#ffe1a0" d="m17 19 12 1m-15 8-3 6"/><ellipse fill="#ffcb64" cx="34" cy="35" rx="8" ry="9"/><path fill="none" d="m31 39 6-8m-6 1h.1m5 5h.1"/>'],
+};
+
 const gemNumber = new Intl.NumberFormat("it-IT", { maximumFractionDigits: 2 });
 function permanentLevel(save, id) {
     return save.permanentLevels?.[id] ?? (save.permanent?.includes(id) ? 1 : 0);
@@ -3802,21 +3920,77 @@ async function acquireSaveSession() {
       render(snapshot(sim))
     })
   }
-  const permanentTiles = {}
-  for (const id of PERMANENT_IDS) {
-    const item = PERMANENT_ABILITIES[id]
-    const row = document.createElement('li')
-    row.dataset.ability = id
-    row.innerHTML = '<div class="gem-top"><svg viewBox="0 0 24 24" class="gem-icon" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" d="' + PERMANENT_BOARD[id].art + '"/></svg><span class="gem-level"></span></div><strong class="gem-name">' + item.name + '</strong><small class="gem-effect"></small><button type="button"></button>'
-    const button = row.querySelector('button')
-    button.onclick = () => {
-      const bought = buyPermanent(sim, id)
-      set('#permanent-status', bought ? item.name + ' · LV.' + permanentLevel(sim, id) : 'Acquisto non riuscito.')
-      render(snapshot(sim))
+  const permanentTiles = {};
+  const fieldbook = $('#gallery-detail');
+  const fieldBuy = $('#gallery-detail-buy');
+  const fieldTrack = $('#gallery-detail-track');
+  let openSkill = null;
+  const gallerySvg = id => '<svg viewBox="0 0 50 48" aria-hidden="true" focusable="false"><g stroke="#30222d" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round">' + GALLERY_FIELD[id][2] + '</g></svg>';
+  for (let i=0; i<PERMANENT_MAX; i++) fieldTrack.append(document.createElement('i'));
+  for (const seam of GALLERY_SEAMS) {
+    const group = document.createElement('section');
+    group.className = 'gallery-seam';
+    group.dataset.seam = seam.id;
+    group.setAttribute('aria-labelledby', 'seam-' + seam.id);
+    group.innerHTML = '<div class="gallery-seam-label"><h3 id="seam-' + seam.id + '">' + seam.title + '</h3><span>' + seam.note + '</span></div><div class="gallery-slots"></div>';
+    for (const id of seam.ids) {
+      const tile = document.createElement('button');
+      tile.type = 'button';
+      tile.className = 'gallery-tile';
+      tile.dataset.ability = id;
+      tile.setAttribute('aria-haspopup','dialog');
+      tile.innerHTML = '<span class="gallery-art">' + gallerySvg(id) + '</span><span class="gallery-rank"></span><span class="gallery-tag"><strong class="gallery-name">' + PERMANENT_ABILITIES[id].name + '</strong><span class="gallery-short">' + GALLERY_FIELD[id][0] + '</span></span>';
+      tile.onclick = () => {
+        openSkill = id;
+        fieldbook.dataset.seam = seam.id;
+        $('#gallery-detail-icon').innerHTML = gallerySvg(id);
+        set('#gallery-detail-seam', seam.title);
+        set('#gallery-detail-title', PERMANENT_ABILITIES[id].name);
+        set('#gallery-detail-text', GALLERY_FIELD[id][1]);
+        set('#gallery-detail-status', '');
+        refreshSkill(id);
+        fieldbook.showModal();
+      };
+      permanentTiles[id] = {tile, badge:tile.querySelector('.gallery-rank')};
+      group.querySelector('.gallery-slots').append(tile);
     }
-    $('#permanent-items').appendChild(row)
-    permanentTiles[id] = { row, button, badge: row.querySelector('.gem-level'), effect: row.querySelector('.gem-effect') }
+    $('#gallery-rows').append(group);
   }
+  function skillEffect(id, level) {
+    const mul = permanentAt(id, level);
+    const pct = gemNumber.format((mul-1)*100);
+    switch (id) {
+      case 'combo': return gemNumber.format(COMBO_WINDOW*mul) + ' s di combo';
+      case 'shift': return gemNumber.format(OFFLINE_CAP/3600 + (mul-1)) + ' h conteggiate';
+      case 'pick': return gemNumber.format((TAP_CRIT+(mul-1))*100) + '% di critici';
+      case 'seeker': return '+' + pct + (pct==='1'?' punto percentuale':' punti percentuali');
+      case 'trade': return '−' + pct + '% oro sui bonus';
+      case 'forge': return '×' + gemNumber.format(1+(ABILITIES.fire.multiplier-1)*mul) + ' alla rottura';
+      default: return '+' + pct + '% ' + PERMANENT_BOARD[id].effect;
+    }
+  }
+  function refreshSkill(id) {
+    const level = permanentLevel(sim,id), max = level === PERMANENT_MAX;
+    const cost = permanentCost(id, level), missing = Math.max(0,cost-shardsAvailable(sim));
+    set('#gallery-detail-level', 'LV.'+level+' / '+PERMANENT_MAX);
+    Array.from(fieldTrack.children,(mark,index)=>mark.dataset.filled=String(index<level));
+    set('#gallery-detail-current', level ? skillEffect(id,level) : 'Non ancora attiva');
+    $('#gallery-detail-next-box').hidden = max;
+    set('#gallery-detail-next', max ? '' : skillEffect(id,level+1));
+    set('#gallery-detail-buy', max ? 'Livello massimo' : saveStatus.conflict ? 'Salvataggio non disponibile'
+      : missing ? (missing === 1 ? 'Manca 1 gemma' : 'Mancano '+gemNumber.format(missing)+' gemme')
+      : (level ? 'Potenzia' : 'Sblocca')+' · '+cost+(cost===1?' gemma':' gemme'));
+    fieldBuy.disabled = max || missing > 0 || saveStatus.conflict;
+  }
+  fieldBuy.onclick = () => {
+    if (!openSkill) return;
+    const bought = buyPermanent(sim,openSkill);
+    set('#gallery-detail-status', bought ? 'Bonus attivo · LV.'+permanentLevel(sim,openSkill) : 'Acquisto non completato. Non hai speso gemme.');
+    render(snapshot(sim));
+  };
+  fieldbook.querySelector('.fieldbook-close').onclick = () => fieldbook.close();
+  fieldbook.addEventListener('click', event => { if (event.target === fieldbook) fieldbook.close(); });
+  fieldbook.addEventListener('close', () => { const id=openSkill; openSkill=null; if(id && activePage===3) permanentTiles[id].tile.focus({preventScroll:true}); });
 
   function updateCatalogButton(button, label, name, disabled) {
     if (button.textContent !== label) {
@@ -3935,33 +4109,18 @@ async function acquireSaveSession() {
       }
     }
     if (activePage === 3) {
-      const available = shardsAvailable(sim)
-      set('#permanent-balance', gemNumber.format(available) + (available === 1 ? ' gemma ◇' : ' gemme ◇'))
+      set('#permanent-balance', gemNumber.format(shardsAvailable(sim)));
       for (const id of PERMANENT_IDS) {
-        const item = PERMANENT_ABILITIES[id]
-        const { row, button, badge, effect } = permanentTiles[id]
-        const level = permanentLevel(sim, id)
-        const max = level === PERMANENT_MAX
-        const cost = permanentCost(id, level)
-        const bonus = lv => {
-          const mul = permanentAt(id, lv)
-          const {unit, effect} = PERMANENT_BOARD[id]
-          if (id === 'combo') return gemNumber.format(COMBO_WINDOW * mul) + ' s combo'
-          if (unit === 'h') return '+' + gemNumber.format(mul - 1) + ' h offline'
-          const value = gemNumber.format((mul - 1) * 100)
-          return (unit === 'discount' ? '−' : '+') + value + (unit === 'pp' ? ' p.p. ' : '% ') + effect
+        const {tile,badge} = permanentTiles[id], level = permanentLevel(sim,id);
+        const label = level === PERMANENT_MAX ? 'MAX' : 'LV.'+level;
+        if (badge.textContent !== label) {
+          badge.textContent=label;
+          tile.setAttribute('aria-label',PERMANENT_ABILITIES[id].name+' · '+GALLERY_FIELD[id][0]+' · '+label);
         }
-        const badgeText = 'LV.' + level + ' / 10'
-        if (badge.textContent !== badgeText) badge.textContent = badgeText
-        const effectText = bonus(level || 1)
-        if (effect.textContent !== effectText) effect.textContent = effectText
-        row.dataset.owned = String(level > 0)
-        row.dataset.max = String(max)
-        const price = cost + (cost === 1 ? ' gemma' : ' gemme')
-        updateCatalogButton(button, max ? 'MAX' : cost + ' ◇',
-          item.name + (max ? ' · livello 10' : ' · acquista LV.' + (level + 1) + ' per ' + price + ' · ' + bonus(level + 1)),
-          max || available < cost || saveStatus.conflict)
+        tile.dataset.owned=String(level>0);
+        tile.dataset.max=String(level===PERMANENT_MAX);
       }
+      if (fieldbook.open && openSkill) refreshSkill(openSkill);
     }
     if (!gdlg.hidden) renderGoals(s)
     if (museum.open) renderMuseum()
@@ -4368,7 +4527,6 @@ async function acquireSaveSession() {
     }
     if (next === 0) set('#shop-status', '')
     if (next === 1) selectWorkshopSlot(workshopSlot)
-    if (next === 3) set('#permanent-status', 'LV.10 max · Gemme da Rinascita')
     render(snapshot(sim))
   }
 
