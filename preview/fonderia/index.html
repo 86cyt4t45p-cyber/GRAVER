@@ -1,10 +1,10 @@
 <!doctype html>
-<!-- GRAVER V0.7.28 -->
+<!-- GRAVER V0.7.32 -->
 <html lang="it">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>GRAVER V0.7.28 · Filone d’oro</title>
+<title>GRAVER V0.7.32 · Filone d’oro</title>
 <meta name="theme-color" content="#181927">
 <meta name="apple-mobile-web-app-title" content="GRAVER">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -91,13 +91,13 @@ section{flex:none;padding:5px 10px 2px}
 #abilities button.recommended small{color:var(--gold2)}
 #abilities small{display:block;font-size:11px}
 #rock-queue{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 8px;margin:0 0 6px;font-size:12px}
-#rock-queue[hidden],#fork[hidden]{display:none}
-#fork{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 8px;margin-bottom:6px}
-#fork-label{grid-column:span 2;margin:0;color:var(--gold);font-size:12px}
-#fork button{min-height:44px;padding:4px 8px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--fg);font:inherit;text-align:left;cursor:pointer}
-#fork button small{display:block;color:var(--muted);font-size:12px}
-#fork #fork-quick{border-color:#b58648}
-#fork #fork-geode{border-color:#7199b8}
+#rock-queue[hidden]{display:none}
+
+
+
+
+
+
 #rock-queue span{min-width:0;color:var(--muted)}
 #rock-queue strong{color:var(--fg)}
 #rock-queue strong.friable{color:#ffd184}
@@ -231,7 +231,7 @@ button:focus-visible,textarea:focus-visible{outline:2px solid #a4ffea;outline-of
 #ups button.ok .cs{color:#ffe7a4}
 #ups button:disabled .cs{color:#c1b09c}
 #rock-hp{accent-color:#ffc85f}
-#fork button:focus-visible{outline:2px solid #a4ffea;outline-offset:-3px}
+
 
 #museum{width:min(440px,calc(100% - 24px));max-height:calc(100% - 36px);padding:0;border:1px solid #735935;border-radius:20px;background:#231b17;color:var(--fg);overflow:hidden}
 #museum::backdrop{background:#0b0807d9}
@@ -288,8 +288,8 @@ main{background:var(--bg)}
 #abilities button.active,#abilities #fire.active{box-shadow:inset 0 -3px 0 var(--gold)}
 #abilities #fire.active{box-shadow:inset 0 -3px 0 #d9895e}
 #abilities button small{color:var(--muted)}
-#fork button,#hint,#banner,#combo{border-radius:4px;background:var(--surface);box-shadow:none}
-#fork #fork-quick{border-color:#c5a160}#fork #fork-geode{border-color:#8baaa0}
+
+
 #box{background:#171c18;overflow:hidden;border-bottom:2px solid #111612}
 canvas{display:block}
 #mine-page>section{background:var(--surface);padding:7px 10px 3px}
@@ -337,7 +337,7 @@ canvas{display:block}
 #museum-list li.discovered{background:#353b2f;border-color:#82734e}
 #museum-close{background:var(--surface2);border-color:var(--line)}
 .can-buy{animation:none}
-button:focus-visible,textarea:focus-visible,#c:focus-visible,#fork button:focus-visible{outline:2px solid #e7b54f;outline-offset:-3px}
+button:focus-visible,textarea:focus-visible,#c:focus-visible{outline:2px solid #e7b54f;outline-offset:-3px}
 @media(max-width:375px){#mine-page h1{font-size:19px}.game-title img{width:24px;height:24px}#page-nav button{font-size:8.5px}.side-page{padding:12px 10px 18px}.ability-tag{display:none}}
 @media(max-height:700px){#mine-page header{padding:7px 10px 4px}#gold{font-size:27px}#rate{font-size:16px}#ups button{min-height:40px;padding:3px 7px}#mine-page>section{padding:4px 8px 2px}#page-nav button{min-height:48px}#page-nav button svg{width:18px;height:18px}}
 
@@ -522,7 +522,7 @@ main{width:100%;max-width:510px;background:#1a1b29;border-inline:1px solid #342e
 #workshop-equip:disabled{background:#322a42;color:#d9c9df;border-color:#655270}
 .card,#museum,#museum-close{background:#302940;border-color:#685775;border-radius:11px;color:#f8eddc}
 .museum-card header{background:#42334c}
-button:focus-visible,textarea:focus-visible,#c:focus-visible,#fork button:focus-visible{outline:2px solid #ffe4a1}
+button:focus-visible,textarea:focus-visible,#c:focus-visible{outline:2px solid #ffe4a1}
 @media(min-height:780px){#box{min-height:190px} #ups button[data-upgrade]{min-height:49px}}
 @media(max-width:350px){.money{padding:5px 6px}.money .wallet-side{gap:5px}.money .wallet-side .gold-coin{width:27px;height:27px}#mine-page .tools{gap:3px}#mute{font-size:9px}#data,#gbtn{width:31px}#page-nav button{font-size:8.5px}#ups button .nm{font-size:11px}#page-nav button svg{width:18px;height:18px}}
 @media(max-height:610px){#mine-page header{padding-top:6px}#box{min-height:128px}.upgrade-head{min-height:25px}#page-nav button{min-height:45px}#mine-page #machine{margin-top:3px}}
@@ -601,7 +601,7 @@ button:focus-visible,textarea:focus-visible,#c:focus-visible,#fork button:focus-
  #workshop-options .work-mark{font-size:8.5px;text-align:left}
 }
 
-/* V0.7.28: Filone d'oro colors and composition; only layout stability, icons and motion polish. */
+/* V0.7.32: Filone d'oro colors and composition; only layout stability, icons and motion polish. */
 html{height:100%;overflow:hidden;overscroll-behavior:none;padding:0}
 body{position:fixed;inset:0 auto auto 0;width:100%;height:100%;height:100svh;overflow:hidden;overscroll-behavior:none}
 main{height:100%;height:100svh;padding-block:env(safe-area-inset-top,0px) env(safe-area-inset-bottom,0px);padding-inline:env(safe-area-inset-left,0px) env(safe-area-inset-right,0px)}
@@ -623,8 +623,7 @@ main{height:100%;height:100svh;padding-block:env(safe-area-inset-top,0px) env(sa
 #c{position:absolute;inset:0;touch-action:pinch-zoom;outline-offset:-3px}
 #mine-page>section{padding-bottom:6px}
 #page-nav{padding-bottom:4px}
-#fork:not([hidden]){position:absolute;z-index:8;inset:auto 10px 0;margin:0;transform:translateY(calc(100% + 4px));box-shadow:0 6px 18px #13111deb;animation:fork-appear .22s ease-out}
-@keyframes fork-appear{from{opacity:0}to{opacity:1}}
+
 .stage-stamp,#rock-queue:not([hidden]){z-index:1}
 #banner{top:29px;font-size:12px;z-index:4}
 #offline{z-index:6}
@@ -668,10 +667,10 @@ main{height:100%;height:100svh;padding-block:env(safe-area-inset-top,0px) env(sa
  #mine-page header{grid-column:1;grid-row:1}
  #mine-page>section{grid-column:1;grid-row:2;align-content:center}
  #box{grid-column:2;grid-row:1/3;margin:3px}
- #mine-page #fork:not([hidden]){inset:auto 5px 0;transform:translateY(calc(100% + 2px))}
+
 }
 @media(prefers-reduced-motion:reduce){
- #settings-menu[open],#fork:not([hidden]){animation:none}
+ #settings-menu[open]{animation:none}
  #page-track,#settings-open svg,#page-nav button,#page-nav button .graver-badge{transition:none}
 }
 #mine-page h1 small{display:inline!important;margin:0 0 0 3px;white-space:nowrap;vertical-align:middle}
@@ -685,7 +684,7 @@ main{height:100%;height:100svh;padding-block:env(safe-area-inset-top,0px) env(sa
 </head>
 <body>
 <dialog id="settings-menu" aria-labelledby="settings-title">
- <header class="settings-head row"><div><span class="eyebrow">GRAVER · V0.7.28</span><h2 id="settings-title">Impostazioni</h2></div><button id="settings-close" type="button" aria-label="Chiudi impostazioni" autofocus>×</button></header>
+ <header class="settings-head row"><div><span class="eyebrow">GRAVER · V0.7.32</span><h2 id="settings-title">Impostazioni</h2></div><button id="settings-close" type="button" aria-label="Chiudi impostazioni" autofocus>×</button></header>
  <div class="settings-actions">
   <button id="data" type="button">Salva partita</button>
   <button id="transfer" type="button">Importa / Esporta</button>
@@ -701,7 +700,7 @@ main{height:100%;height:100svh;padding-block:env(safe-area-inset-top,0px) env(sa
 <dialog id="museum" aria-labelledby="museum-title"><div class="museum-card"><header><h2 id="museum-title">Museo dei minerali</h2><p id="museum-progress"></p></header><ul id="museum-list"></ul><footer><button id="museum-close" type="button" autofocus>Chiudi museo</button></footer></div></dialog>
 <div id="rot">Ruota il telefono in verticale per giocare</div>
 <div id="dlg" hidden><div class="card">
- <p class="k">Salvataggio · V0.7.28</p>
+ <p class="k">Salvataggio · V0.7.32</p>
  <h2>Salva o carica la partita</h2>
  <p>Salva un file di partita oppure copia il codice. Per riprendere, carica il file o incolla il codice e premi Importa.</p>
  <textarea id="code" rows="4" spellcheck="false" aria-label="Codice della partita"></textarea>
@@ -716,7 +715,7 @@ main{height:100%;height:100svh;padding-block:env(safe-area-inset-top,0px) env(sa
   <button id="dclose" type="button">Chiudi</button>
  </div>
 </div></div>
-<div id="gdlg" hidden><div class="card"><p class="k">Obiettivi · V0.7.28</p><h2 id="gh">0</h2><p id="gb"></p><p id="gs"></p><p id="g-session" hidden></p><ul id="glist"></ul><div class="btns"><button id="museum-open" type="button">Museo dei minerali</button><button id="gclose" type="button">Chiudi</button></div></div></div>
+<div id="gdlg" hidden><div class="card"><p class="k">Obiettivi · V0.7.32</p><h2 id="gh">0</h2><p id="gb"></p><p id="gs"></p><p id="g-session" hidden></p><ul id="glist"></ul><div class="btns"><button id="museum-open" type="button">Museo dei minerali</button><button id="gclose" type="button">Chiudi</button></div></div></div>
 <dialog id="reb-dialog" class="card" aria-labelledby="reb-title">
  <h2 id="reb-title">Rinascita</h2>
  <p id="reb-gain"></p>
@@ -764,18 +763,13 @@ main{height:100%;height:100svh;padding-block:env(safe-area-inset-top,0px) env(sa
  </div>
  <div id="mine-page" class="game-page" role="region" aria-label="Miniera">
 <header>
- <div class="row"><div style="min-width:0"><h1 class="game-title"><svg aria-hidden="true" class="graver-crest" viewBox="0 0 42 44"><path d="M21 1 36 7l4 15-7 14-12 7-12-7L2 22 6 7z" fill="#573e56" stroke="#e4a95c" stroke-width="2"/><path d="M21 5 33 10l4 12-6 10-10 6-10-6-6-10 4-12z" fill="#27243c"/><path d="m12 30 16-16 2 2-16 17z" fill="#ffd385"/><path d="M17 11c7-4 14 0 17 7l-4 1c-4-4-8-6-14-6z" fill="#f1ae61"/><path d="m12 18 2-4 4 3-2 4zM25 29l4-3 3 2-3 4z" fill="#ffe2a1"/></svg><span>GRAVER <small>V0.7.28</small></span></h1><p class="sub" id="machine">Mulino arrugginito</p></div><div class="tools"><button id="settings-open" type="button" aria-label="Impostazioni" aria-haspopup="dialog" aria-controls="settings-menu" aria-expanded="false"><svg class="graver-badge" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path class="badge-fill" d="m10 2 4 0 1 3 3-1 3 4-2 2v3l2 2-3 4-3-1-1 3h-4l-1-3-3 1-3-4 2-2v-3L3 8l3-4 3 1Z"/><path d="m10 2 4 0 1 3 3-1 3 4-2 2v3l2 2-3 4-3-1-1 3h-4l-1-3-3 1-3-4 2-2v-3L3 8l3-4 3 1Z"/><path class="badge-glint" d="m12 8 3 3.5-3 3.5-3-3.5z"/></svg></button></div></div>
+ <div class="row"><div style="min-width:0"><h1 class="game-title"><svg aria-hidden="true" class="graver-crest" viewBox="0 0 42 44"><path d="M21 1 36 7l4 15-7 14-12 7-12-7L2 22 6 7z" fill="#573e56" stroke="#e4a95c" stroke-width="2"/><path d="M21 5 33 10l4 12-6 10-10 6-10-6-6-10 4-12z" fill="#27243c"/><path d="m12 30 16-16 2 2-16 17z" fill="#ffd385"/><path d="M17 11c7-4 14 0 17 7l-4 1c-4-4-8-6-14-6z" fill="#f1ae61"/><path d="m12 18 2-4 4 3-2 4zM25 29l4-3 3 2-3 4z" fill="#ffe2a1"/></svg><span>GRAVER <small>V0.7.32</small></span></h1><p class="sub" id="machine">Mulino arrugginito</p></div><div class="tools"><button id="settings-open" type="button" aria-label="Impostazioni" aria-haspopup="dialog" aria-controls="settings-menu" aria-expanded="false"><svg class="graver-badge" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path class="badge-fill" d="m10 2 4 0 1 3 3-1 3 4-2 2v3l2 2-3 4-3-1-1 3h-4l-1-3-3 1-3-4 2-2v-3L3 8l3-4 3 1Z"/><path d="m10 2 4 0 1 3 3-1 3 4-2 2v3l2 2-3 4-3-1-1 3h-4l-1-3-3 1-3-4 2-2v-3L3 8l3-4 3 1Z"/><path class="badge-glint" d="m12 8 3 3.5-3 3.5-3-3.5z"/></svg></button></div></div>
  <div class="row money"><div class="wallet-side"><svg class="gold-coin" aria-hidden="true" viewBox="0 0 42 42"><defs><linearGradient id="idlerim" x2="1" y2="1"><stop stop-color="#fff5be"/><stop offset=".48" stop-color="#ffc56c"/><stop offset="1" stop-color="#a15f34"/></linearGradient><linearGradient id="idleface" x2="1" y2="1"><stop stop-color="#ffe89a"/><stop offset="1" stop-color="#d39040"/></linearGradient></defs><path d="m21 2 12 4 7 11-2 12-10 9-14 1L4 30 1 17 8 6z" fill="url(#idlerim)" stroke="#703f35" stroke-width="1.5"/><path d="M21 6l10 4 5 9-2 9-9 7-10 0-8-7-2-10 6-8z" fill="url(#idleface)" stroke="#976036" stroke-width="1.4"/><path d="m11 25 4-9 12-2 4 7-5 7-13 1z" fill="#a66233"/><path d="m11 24 4-8 12-2 4 6-6 5-12 1z" fill="#ffe7a0"/><path d="m15 17 11-2 3 4-5 4-11 1z" fill="#f8c46a"/></svg><div class="readout"><p class="metric-label">Tesoro</p><p id="gold">0</p><p class="sub" id="unit">oro</p></div></div><div class="income-panel"><p class="metric-label">Rendimento</p><p id="rate"><span id="rv">+0,0</span><small>/s</small></p><p class="sub" id="vein">Vena di pietra</p></div></div>
  <div class="track" role="progressbar" aria-label="Progressione delle vene"><div id="bar" style="width:0%"></div></div>
  <p id="next"><span id="next-vein"></span><span id="next-levels"></span></p>
  <div id="abilities" role="group" aria-label="Abilità manuali">
   <button id="multitap" type="button" disabled title="×10 oro per tocco per 8 secondi; ricarica 60 secondi"><svg class="ability-sigil" aria-hidden="true" viewBox="0 0 17 18"><path d="M10 1 3 11h5l-1 6 7-10H9l1-6Z" fill="currentColor"/></svg><strong>Multitocco</strong><small></small></button>
   <button id="fire" type="button" disabled title="Accelera la rottura ×2,5 per 12 secondi; ricarica 75 secondi"><svg class="ability-sigil" aria-hidden="true" viewBox="0 0 17 18"><path d="M8 1c2 4 0 6 3 8 1-1 2-2 2-3 4 6 1 11-5 11S1 13 3 8c0 3 2 4 3 3-1-3 1-5 2-10Zm0 10c0 3-2 3-2 5h4c1-2-1-4-2-5Z" fill="currentColor"/></svg><strong>Denti infuocati</strong><small></small></button>
- </div>
- <div id="fork" role="group" aria-labelledby="fork-label" hidden>
-  <p id="fork-label">Bivio nella vena</p>
-  <button id="fork-quick" type="button"><strong>Oro subito</strong><small>Si rompe prima · +50% oro al tocco</small></button>
-  <button id="fork-geode" type="button"><strong>Geode sicura</strong><small>Si rompe più tardi · più oro alla rottura</small></button>
  </div>
 </header>
 <div id="box">
@@ -919,10 +913,6 @@ const ROCK_VARIANTS = {
     friable: { name: "Friabile", hardness: 0.75, tapGold: 1.5, breakGold: 1, color: "#ffcb75" },
     armored: { name: "Corazzata", hardness: 1.65, tapGold: 1, breakGold: 1.65, color: "#b1d3ed" },
 };
-const FORK_FIRST = 3;
-const FORK_INTERVAL = 12;
-const FORK_WINDOW = 6;
-const FORK_GEODE_REWARD = 1.9;
 const ABYSS_VEIN = 7;
 const LAYERED_CHANCE = 0.22;
 const CORE_MIN_WINDOW = 0.8;
@@ -943,8 +933,8 @@ const MINERALS = [
             (type === ABYSS_PRISM ? "Prisma abissale" : "Geode solare"),
         source: VEINS[type]?.vein ?? (type === ABYSS_PRISM ? "Vena abissale · Raro" : "Vena solare · Raro"),
     })),
-    { id: "friable", type: IRON_VEIN, name: "Ferro friabile", source: "Bivio nella vena di ferro" },
-    { id: "armored", type: IRON_VEIN, name: "Ferro corazzato", source: "Bivio nella vena di ferro" },
+    { id: "friable", type: IRON_VEIN, name: "Ferro friabile", source: "Variante naturale nella vena di ferro" },
+    { id: "armored", type: IRON_VEIN, name: "Ferro corazzato", source: "Variante naturale nella vena di ferro" },
     { id: "layered", type: ABYSS_VEIN, name: "Azzurrite a due strati", source: "Vena abissale · Raro" },
 ];
 const MINERAL_BY_ID = new Map(MINERALS.map(mineral => [mineral.id, mineral]));
@@ -2118,7 +2108,6 @@ function drawScene(ctx, sim, w, h) {
     ctx.save();
     drawFoundryFrame(ctx, layout, w, h);
     drawFoundryHopper(ctx, layout, h);
-    if (forkTime(sim)) drawForkTrack(ctx, layout, h, metal);
     const press = pressed(sim, R);
     drawFoundryWheel(ctx, sim, layout, metal, press, false);
     drawRocks(ctx, sim, layout, h);
@@ -2487,36 +2476,6 @@ function drawChute(ctx, layout, h, low, rim) {
     ctx.lineWidth = 2;
     ctx.stroke();
 }
-function drawForkTrack(ctx, layout, h, metal) {
-    const { cx, cy, R } = layout;
-    const top = Math.max(26, h * 0.09);
-    ctx.save();
-    ctx.lineCap = "round";
-    ctx.beginPath();
-    ctx.moveTo(cx + R * 0.92, top + R * 0.12);
-    ctx.quadraticCurveTo(cx + R * 0.94, cy * 0.52, cx + R * 0.46, cy - R * 0.08);
-    ctx.strokeStyle = metal.low;
-    ctx.lineWidth = Math.max(12, R * 0.18);
-    ctx.stroke();
-    ctx.strokeStyle = "#b1d3ed";
-    ctx.lineWidth = 2;
-    ctx.stroke();
-    for (const [x, color, gem] of [[cx, "#ffcb75", false], [cx + R * 0.92, "#b1d3ed", true]]) {
-        const y = top + R * 0.12;
-        ctx.save();
-        ctx.translate(x, y);
-        traceRock(ctx, gem ? 31 : 12, Math.max(6, R * 0.14), false);
-        ctx.fillStyle = color;
-        ctx.fill();
-        if (gem) {
-            traceRock(ctx, 31, Math.max(3, R * 0.07), true);
-            ctx.fillStyle = "#357aba";
-            ctx.fill();
-        }
-        ctx.restore();
-    }
-    ctx.restore();
-}
 function drawGearbox(ctx, sim, layout, metal) {
     const { cx, cy, R } = layout;
     const gx = cx - R * 0.86;
@@ -2784,10 +2743,10 @@ function drawRocks(ctx, sim, layout, h) {
             }
             ctx.restore();
         }
-        if (rock.layered || rock.forkGeode) {
+        if (rock.layered) {
             const exposed = rock.coreRemaining !== null;
             traceRock(ctx, rock.seed, rad * (exposed ? 0.76 : 0.46), true);
-            ctx.fillStyle = exposed ? "#83f1ff" : rock.forkGeode ? "#6ec8ff" : "#244960";
+            ctx.fillStyle = exposed ? "#83f1ff" : "#244960";
             ctx.fill();
             ctx.strokeStyle = "#b1d3ed";
             ctx.stroke();
@@ -2947,7 +2906,7 @@ function layoutOf(sim, w, h) {
 
 // 8. Simulazione · rocce, effetti, progressione e ciclo di gioco
 function blankRock() {
-    return { on: false, type: 0, variant: null, forkGeode: false, layered: false, coreRemaining: null, age: 0, seat: 0, pos: 0, squash: 0, seed: 1, spin: 0 };
+    return { on: false, type: 0, variant: null, layered: false, coreRemaining: null, age: 0, seat: 0, pos: 0, squash: 0, seed: 1, spin: 0 };
 }
 function blankParticle() {
     return {
@@ -2996,7 +2955,6 @@ function spawnRock(sim, seat, pos) {
     const sum = sumLevels(sim.levels);
     rock.type = rollType(sum);
     rock.variant = rollVariant(sum, rock.type);
-    rock.forkGeode = false;
     rock.layered = rock.type === ABYSS_VEIN && veinIndex(sum) === ABYSS_VEIN && Math.random() < LAYERED_CHANCE;
     rock.coreRemaining = null;
     rock.age = 0;
@@ -3005,23 +2963,6 @@ function spawnRock(sim, seat, pos) {
     rock.squash = 0;
     rock.seed = Math.random() * 999 + 1;
     rock.spin = (Math.random() - 0.5) * 0.6;
-}
-function forkTime(sim) {
-    return veinIndex(sumLevels(sim.levels)) === IRON_VEIN ? Math.max(0, sim.forkUntil - sim.time) : 0;
-}
-function chooseFork(sim, route) {
-    if (saveStatus.conflict || !forkTime(sim) || (route !== "quick" && route !== "geode")) return false;
-    const seat = activeRock(sim)?.seat;
-    const next = sim.rocks.find(rock => rock.on && rock.seat === seat + 1);
-    if (!next) return false;
-    next.type = IRON_VEIN;
-    next.variant = route === "quick" ? "friable" : "armored";
-    next.forkGeode = route === "geode";
-    next.layered = false;
-    next.coreRemaining = null;
-    sim.forkUntil = 0;
-    sim.sessionUsage[route]++;
-    return true;
 }
 function activeRock(sim) {
     let best = null;
@@ -3064,10 +3005,10 @@ function shatter(sim, rock, w, h) {
     const def = ROCKS[rock.type];
     const geodeMultiplier = shopMultiplier(sim, "geologist");
     const geodeChance = Math.min(LUCK_MAX, Math.max(stats.luckChance, geodeMultiplier > 1 ? 0.04 : 0) * geodeMultiplier);
-    const geode = rock.forkGeode || Math.random() < geodeChance;
+    const geode = Math.random() < geodeChance;
     const variant = ROCK_VARIANTS[rock.variant];
-    const breakGold = rock.forkGeode ? 1 : variant?.breakGold ?? 1;
-    const geodeGold = rock.forkGeode ? FORK_GEODE_REWARD : geode ? stats.geodeMul : 1;
+    const breakGold = variant?.breakGold ?? 1;
+    const geodeGold = geode ? stats.geodeMul : 1;
     const gain = def.gold * stats.value * stats.shardMul *
         overcrushFor(rock.type, stats.dps, variant?.hardness) * breakGold *
         specialtyGold(sim.specialization, rock.type, geodeGold) * permanentMultiplier(sim, "ore") * workshopMultiplier(sim, "rock") *
@@ -3075,13 +3016,6 @@ function shatter(sim, rock, w, h) {
     earn(sim, gain);
     sim.stats.rocks++;
     recordMineral(sim, rock);
-    if (veinIndex(sumLevels(sim.levels)) === IRON_VEIN) {
-        sim.ironBreaks++;
-        if (sim.ironBreaks >= FORK_FIRST && (sim.ironBreaks - FORK_FIRST) % FORK_INTERVAL === 0 && !forkTime(sim)) {
-            sim.forkUntil = sim.time + FORK_WINDOW;
-            sim.sessionUsage.forks++;
-        }
-    }
     if (rock.type === ETHER_VEIN) {
         sim.stats.etherRocks++;
         if (sim.stats.etherRocks === ETHER_GOAL_ROCKS && !sim.ach.includes(ETHER_GOAL_ID))
@@ -3167,10 +3101,7 @@ function createSim(reduced) {
         muted: saved.muted,
         reduced,
         time: 0,
-        ironBreaks: 0,
-        forkUntil: 0,
         sessionUsage: {
-            forks: 0, quick: 0, geode: 0,
             multitap: 0, boostedTaps: 0, multitapBonusGold: 0,
             multitapWindowUses: 0, multitapWindowSeconds: 0,
             fire: 0, fireBonusSeconds: 0,
@@ -3348,8 +3279,6 @@ function tapSim(sim, x, y, w, h) {
     return true;
 }
 function respawn(sim, ageFrac) {
-    sim.forkUntil = 0;
-    sim.ironBreaks = 0;
     sim.banner = null;
     sim.bannerT = 0;
     sim.offline = null;
@@ -3396,7 +3325,6 @@ function rebirth(sim, choice) {
 }
 function step(sim, dt, w, h) {
     sim.time += dt;
-    if (sim.forkUntil && !forkTime(sim)) sim.forkUntil = 0;
     sim.tapCd = Math.max(0, sim.tapCd - dt);
     sim.tapT = Math.max(0, sim.tapT - dt);
     sim.goalT -= dt;
@@ -3546,7 +3474,7 @@ function nextMilestone(sim, sum, nextVein, costs, qty) {
     }
     const missing = VEIN_AT[nextVein] - sum;
     const label = nextVein === ABILITIES.multitap.vein ? "Rame · Multitocco"
-        : nextVein === IRON_VEIN ? "Ferro · Bivio e Denti infuocati" : VEINS[nextVein].vein;
+        : nextVein === IRON_VEIN ? "Ferro · Denti infuocati" : VEINS[nextVein].vein;
     return {
         label: missing > 0 ? "Prossima · " + label : "Tutte le vene sbloccate",
         detail: missing === 1 ? "Manca 1 livello" : missing > 1 ? "Mancano " + missing + " livelli" : "",
@@ -3578,7 +3506,6 @@ function snapshot(sim) {
     const gain = rebirthGain(sim.runGold);
     const rebirthGoldToNext = Math.max(0, Math.ceil(REBIRTH_DIV * Math.pow(gain + 1, 1 / REBIRTH_EXP) - sim.runGold));
     return {
-        forkTime: Math.ceil(forkTime(sim)),
         rockQueue: rockQueue(sim, vein, stats.dps),
         solarMilestone,
         specialization: sim.specialization === "steady" ? "Specializzazione · Produzione costante (+15% oro)" :
@@ -3735,14 +3662,6 @@ async function acquireSaveSession() {
     }
   }
 
-  for (const route of ['quick', 'geode']) {
-    $('#fork-' + route).onclick = () => {
-      if (!chooseFork(sim, route)) return
-      notify(sim, route === 'geode' ? 'Geode in arrivo' : 'Roccia friabile in arrivo', 2.4)
-      render(snapshot(sim))
-    }
-  }
-
   function addCatalogItem(list, id, item, style, purchase) {
     const row = document.createElement('li')
     row.dataset.ability = id
@@ -3806,9 +3725,6 @@ async function acquireSaveSession() {
     set('#ether-milestone', s.etherMilestone)
     set('#solar-milestone', s.solarMilestone ? s.solarMilestone + ' · Geode solare (4%)' : '')
     set('#specialization', s.specialization)
-    const fork = $('#fork')
-    fork.hidden = !s.forkTime || saveStatus.conflict || !!s.offline
-    if (!fork.hidden) set('#fork-label', 'Scegli la prossima roccia · ' + s.forkTime + ' s')
     const queue = s.rockQueue
     $('#rock-queue').hidden = !queue
     if (queue) {
@@ -3816,7 +3732,6 @@ async function acquireSaveSession() {
         const name = !rock ? 'In arrivo'
           : rock.coreRemaining !== null ? 'Nucleo esposto'
           : rock.layered ? 'Roccia a due strati'
-          : rock.forkGeode ? 'Corazzata con geode'
           : ROCK_VARIANTS[rock.variant]?.name ?? VEINS[rock.type]?.name ?? 'Rara'
         set(selector, name)
         $(selector).className = rock?.variant ?? ''
@@ -4031,11 +3946,9 @@ async function acquireSaveSession() {
     set('#gb', 'Bonus permanente degli obiettivi: +' + s.achBonus + '%')
     const u = sim.sessionUsage
     const hasAbilityData = u.multitap || u.fire || u.multitapWindowSeconds || u.fireWindowSeconds
-    $('#g-session').hidden = !(u.forks || hasAbilityData)
+    $('#g-session').hidden = !hasAbilityData
     const seconds = value => value.toFixed(1).replace('.', ',') + ' s'
     const sessionLines = [
-      'Misure da quando hai aperto il gioco · Bivi scelti ' + (u.quick + u.geode) + '/' + u.forks +
-        ' (Oro subito ' + u.quick + ', Geode sicura ' + u.geode + ')',
       'Multitocco · ' + u.multitap + ' attivazioni, ' + u.boostedTaps + ' tocchi potenziati, +' +
         formatGold(u.multitapBonusGold) + ' oro bonus · suggerimento visibile ' + seconds(u.multitapWindowSeconds) +
         ' · attivazioni col suggerimento ' + u.multitapWindowUses,
