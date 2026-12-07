@@ -1,10 +1,10 @@
 <!doctype html>
-<!-- GRAVER V0.7.37 -->
+<!-- GRAVER V0.7.38 -->
 <html lang="it">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>GRAVER V0.7.37 · Filone d’oro</title>
+<title>GRAVER V0.7.38 · Filone d’oro</title>
 <meta name="theme-color" content="#181927">
 <meta name="apple-mobile-web-app-title" content="GRAVER">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -601,7 +601,7 @@ button:focus-visible,textarea:focus-visible,#c:focus-visible{outline:2px solid #
  #workshop-options .work-mark{font-size:8.5px;text-align:left}
 }
 
-/* V0.7.37: Filone d'oro colors and composition; only layout stability, icons and motion polish. */
+/* V0.7.38: Filone d'oro colors and composition; only layout stability, icons and motion polish. */
 html{height:100%;overflow:hidden;overscroll-behavior:none;padding:0}
 body{position:fixed;inset:0 auto auto 0;width:100%;height:100%;height:100svh;overflow:hidden;overscroll-behavior:none}
 main{height:100%;height:100svh;padding-block:env(safe-area-inset-top,0px) env(safe-area-inset-bottom,0px);padding-inline:env(safe-area-inset-left,0px) env(safe-area-inset-right,0px)}
@@ -1010,12 +1010,55 @@ main{height:100%;height:100svh;padding-block:env(safe-area-inset-top,0px) env(sa
  #workshop-page #workshop-options .work-part{min-height:84px}
 }
 
+/* Tool labels use an engraved sans; only purchases animate this bench. */
+#mine-page >section{--bench-type:"Trebuchet MS","Avenir Next","Segoe UI",system-ui,sans-serif}
+#mine-page .upgrade-head h2,#mine-page #buy,#mine-page #ups button .nm,
+#mine-page #ups button .lv,#mine-page #ups button .ln,#mine-page #ups button .cs{
+ font-family:var(--bench-type);font-variant-numeric:tabular-nums;
+}
+#mine-page .upgrade-head h2{font-weight:850;font-size:clamp(12px,3.8vw,16px);letter-spacing:.015em}
+#mine-page #ups button .nm{font-weight:850;letter-spacing:-.02em}
+#mine-page #ups button .lv{font-weight:750}
+#mine-page #ups button .cs{font-weight:850}
+#mine-page .upgrade-echo{
+ position:absolute;z-index:3;top:2px;right:2px;border-radius:4px;padding:2px 3px;
+ background:#43655d;color:#fff4d7;border:1px solid #2e403b;
+ font:850 8px/1 var(--bench-type);font-variant-numeric:tabular-nums;white-space:nowrap;pointer-events:none;
+}
+#mine-page .upgrade-echo[hidden]{display:none}
+#mine-page #ups button.upgrade-hit{
+ isolation:isolate;outline:1px solid #ffe39d;outline-offset:-1px;
+ animation:bench-hit .42s ease-out;
+}
+#mine-page #ups button.upgrade-hit:focus-visible{outline:2px solid #352832;outline-offset:0}
+#mine-page #ups button.upgrade-hit::after{
+ content:"";position:absolute;inset:1px;border-radius:inherit;pointer-events:none;
+ background:radial-gradient(circle at 13% 33%,#fff5c3 0 1px,transparent 2.4px),
+  radial-gradient(circle at 22% 14%,#fff5c3 0 1px,transparent 2.4px),
+  radial-gradient(circle at 28% 42%,#fff5c3 0 1px,transparent 2.2px),
+  linear-gradient(126deg,transparent 5%,#fff0c04a 35%,transparent 60%);
+ animation:bench-sheen .37s ease-out both;
+}
+#mine-page #ups button.upgrade-hit .upgrade-echo{animation:bench-stamp .20s cubic-bezier(.15,.7,.25,1.3) both}
+.upgrade-announce{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@keyframes bench-hit{0%{transform:translateY(1px)}28%{transform:translateY(-1px);filter:brightness(1.13)}100%{transform:none;filter:none}}
+@keyframes bench-sheen{from{opacity:1}to{opacity:0}}
+@keyframes bench-stamp{from{opacity:0;transform:scale(.82)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){
+ #mine-page #ups button.upgrade-hit,#mine-page #ups button.upgrade-hit .upgrade-echo{animation:none}
+ #mine-page #ups button.upgrade-hit::after{display:none}
+}
+@media (max-height:450px) and (orientation:landscape){
+ #mine-page #ups button .r{grid-template-columns:minmax(0,1fr) max-content;gap:2px}
+ #mine-page #ups button .r svg{display:none}
+}
+
 </style>
 
 </head>
 <body>
 <dialog id="settings-menu" aria-labelledby="settings-title">
- <header class="settings-head row"><div><span class="eyebrow">GRAVER · V0.7.37</span><h2 id="settings-title">Impostazioni</h2></div><button id="settings-close" type="button" aria-label="Chiudi impostazioni" autofocus>×</button></header>
+ <header class="settings-head row"><div><span class="eyebrow">GRAVER · V0.7.38</span><h2 id="settings-title">Impostazioni</h2></div><button id="settings-close" type="button" aria-label="Chiudi impostazioni" autofocus>×</button></header>
  <div class="settings-actions">
   <button id="data" type="button">Salva partita</button>
   <button id="transfer" type="button">Importa / Esporta</button>
@@ -1031,7 +1074,7 @@ main{height:100%;height:100svh;padding-block:env(safe-area-inset-top,0px) env(sa
 <dialog id="museum" aria-labelledby="museum-title"><div class="museum-card"><header><h2 id="museum-title">Museo dei minerali</h2><p id="museum-progress"></p></header><ul id="museum-list"></ul><footer><button id="museum-close" type="button" autofocus>Chiudi museo</button></footer></div></dialog>
 <div id="rot">Ruota il telefono in verticale per giocare</div>
 <div id="dlg" hidden><div class="card">
- <p class="k">Salvataggio · V0.7.37</p>
+ <p class="k">Salvataggio · V0.7.38</p>
  <h2>Salva o carica la partita</h2>
  <p>Salva un file di partita oppure copia il codice. Per riprendere, carica il file o incolla il codice e premi Importa.</p>
  <textarea id="code" rows="4" spellcheck="false" aria-label="Codice della partita"></textarea>
@@ -1046,7 +1089,7 @@ main{height:100%;height:100svh;padding-block:env(safe-area-inset-top,0px) env(sa
   <button id="dclose" type="button">Chiudi</button>
  </div>
 </div></div>
-<div id="gdlg" hidden><div class="card"><p class="k">Obiettivi · V0.7.37</p><h2 id="gh">0</h2><p id="gb"></p><p id="gs"></p><p id="g-session" hidden></p><ul id="glist"></ul><div class="btns"><button id="museum-open" type="button">Museo dei minerali</button><button id="gclose" type="button">Chiudi</button></div></div></div>
+<div id="gdlg" hidden><div class="card"><p class="k">Obiettivi · V0.7.38</p><h2 id="gh">0</h2><p id="gb"></p><p id="gs"></p><p id="g-session" hidden></p><ul id="glist"></ul><div class="btns"><button id="museum-open" type="button">Museo dei minerali</button><button id="gclose" type="button">Chiudi</button></div></div></div>
 <dialog id="reb-dialog" class="card" aria-labelledby="reb-title">
  <h2 id="reb-title">Rinascita</h2>
  <p id="reb-gain"></p>
@@ -1100,7 +1143,7 @@ main{height:100%;height:100svh;padding-block:env(safe-area-inset-top,0px) env(sa
  </div>
  <div id="mine-page" class="game-page" role="region" aria-label="Miniera">
 <header>
- <div class="row mine-sign"><div style="min-width:0"><h1 class="game-title"><svg aria-hidden="true" class="graver-crest" viewBox="0 0 42 44"><path d="M21 1 36 7l4 15-7 14-12 7-12-7L2 22 6 7z" fill="#573e56" stroke="#e4a95c" stroke-width="2"/><path d="M21 5 33 10l4 12-6 10-10 6-10-6-6-10 4-12z" fill="#27243c"/><path d="m12 30 16-16 2 2-16 17z" fill="#ffd385"/><path d="M17 11c7-4 14 0 17 7l-4 1c-4-4-8-6-14-6z" fill="#f1ae61"/><path d="m12 18 2-4 4 3-2 4zM25 29l4-3 3 2-3 4z" fill="#ffe2a1"/></svg><span>GRAVER <small>V0.7.37</small></span></h1><p class="sub" id="machine">Mulino arrugginito</p></div><div class="tools"><button id="settings-open" type="button" aria-label="Impostazioni" aria-haspopup="dialog" aria-controls="settings-menu" aria-expanded="false"><svg class="graver-badge" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path class="badge-fill" d="m10 2 4 0 1 3 3-1 3 4-2 2v3l2 2-3 4-3-1-1 3h-4l-1-3-3 1-3-4 2-2v-3L3 8l3-4 3 1Z"/><path d="m10 2 4 0 1 3 3-1 3 4-2 2v3l2 2-3 4-3-1-1 3h-4l-1-3-3 1-3-4 2-2v-3L3 8l3-4 3 1Z"/><path class="badge-glint" d="m12 8 3 3.5-3 3.5-3-3.5z"/></svg></button></div></div>
+ <div class="row mine-sign"><div style="min-width:0"><h1 class="game-title"><svg aria-hidden="true" class="graver-crest" viewBox="0 0 42 44"><path d="M21 1 36 7l4 15-7 14-12 7-12-7L2 22 6 7z" fill="#573e56" stroke="#e4a95c" stroke-width="2"/><path d="M21 5 33 10l4 12-6 10-10 6-10-6-6-10 4-12z" fill="#27243c"/><path d="m12 30 16-16 2 2-16 17z" fill="#ffd385"/><path d="M17 11c7-4 14 0 17 7l-4 1c-4-4-8-6-14-6z" fill="#f1ae61"/><path d="m12 18 2-4 4 3-2 4zM25 29l4-3 3 2-3 4z" fill="#ffe2a1"/></svg><span>GRAVER <small>V0.7.38</small></span></h1><p class="sub" id="machine">Mulino arrugginito</p></div><div class="tools"><button id="settings-open" type="button" aria-label="Impostazioni" aria-haspopup="dialog" aria-controls="settings-menu" aria-expanded="false"><svg class="graver-badge" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path class="badge-fill" d="m10 2 4 0 1 3 3-1 3 4-2 2v3l2 2-3 4-3-1-1 3h-4l-1-3-3 1-3-4 2-2v-3L3 8l3-4 3 1Z"/><path d="m10 2 4 0 1 3 3-1 3 4-2 2v3l2 2-3 4-3-1-1 3h-4l-1-3-3 1-3-4 2-2v-3L3 8l3-4 3 1Z"/><path class="badge-glint" d="m12 8 3 3.5-3 3.5-3-3.5z"/></svg></button></div></div>
  <div class="row money"><div class="wallet-side"><svg class="gold-coin" aria-hidden="true" viewBox="0 0 42 42"><defs><linearGradient id="idlerim" x2="1" y2="1"><stop stop-color="#fff5be"/><stop offset=".48" stop-color="#ffc56c"/><stop offset="1" stop-color="#a15f34"/></linearGradient><linearGradient id="idleface" x2="1" y2="1"><stop stop-color="#ffe89a"/><stop offset="1" stop-color="#d39040"/></linearGradient></defs><path d="m21 2 12 4 7 11-2 12-10 9-14 1L4 30 1 17 8 6z" fill="url(#idlerim)" stroke="#703f35" stroke-width="1.5"/><path d="M21 6l10 4 5 9-2 9-9 7-10 0-8-7-2-10 6-8z" fill="url(#idleface)" stroke="#976036" stroke-width="1.4"/><path d="m11 25 4-9 12-2 4 7-5 7-13 1z" fill="#a66233"/><path d="m11 24 4-8 12-2 4 6-6 5-12 1z" fill="#ffe7a0"/><path d="m15 17 11-2 3 4-5 4-11 1z" fill="#f8c46a"/></svg><div class="readout"><p class="metric-label">Tesoro</p><p id="gold">0</p><p class="sub" id="unit">oro</p></div></div><div class="income-panel"><p class="metric-label">Rendimento</p><p id="rate"><span id="rv">+0,0</span><small>/s</small></p><p class="sub" id="vein">Vena di pietra</p></div></div>
  <div class="track" role="progressbar" aria-label="Progressione delle vene"><div id="bar" style="width:0%"></div></div>
  <p id="next"><span id="next-vein"></span><span id="next-levels"></span></p>
@@ -1126,6 +1169,7 @@ main{height:100%;height:100svh;padding-block:env(safe-area-inset-top,0px) env(sa
 <section>
  <div class="upgrade-head"><h2>Banco dei potenziamenti</h2><button id="buy" type="button">Acquisto ×1</button></div>
  <div id="ups"></div>
+ <p id="upgrade-announce" class="upgrade-announce" role="status" aria-atomic="true"></p>
 </section>
  </div>
  <div id="permanent-page" class="game-page side-page" role="region" aria-labelledby="permanent-title" inert>
@@ -2093,6 +2137,28 @@ function playTap() {
     if (!audioPlaying()) return;
     noiseImpact(audioContext.currentTime, 0.035, 0.105, 2000, 900);
 }
+let upgradeSoundSequence = 0;
+function playUpgradeLock() {
+    if (!audioPlaying()) return;
+    const t = audioContext.currentTime;
+    // A close, dry shop sound: latch, weight seating, brief metal tail. No melody.
+    noiseImpact(t, 0.044, 0.17, 3600, 1050, 0.002);
+    metalTone(t + 0.008, 0.080, 0.145, 216, 112);
+    noiseImpact(t + 0.050, 0.056, 0.12, 2080, 580);
+    metalTone(t + 0.052, 0.076, 0.047, 560, 440, "triangle");
+}
+function soundUpgradePurchase() {
+    const sequence = ++upgradeSoundSequence;
+    if (muted || document.hidden) return;
+    if (audioPlaying()) { playUpgradeLock(); return; }
+    const pressedAt = performance.now();
+    // Play immediately when possible; don't release a queue of stale sounds on audio unlock.
+    void resumeAudio(true).then(ready => {
+        if (ready && sequence === upgradeSoundSequence && performance.now() - pressedAt < 360)
+            playUpgradeLock();
+    });
+}
+
 function playFracture({ variant, rare }) {
     if (!audioPlaying()) return;
     const now = audioContext.currentTime;
@@ -4226,18 +4292,30 @@ async function acquireSaveSession() {
     const b = document.createElement('button')
     b.type = 'button'
     b.dataset.upgrade = id
-    b.innerHTML = `<span class="r">${ICONS[id]}<span class="nm">${UPGRADES[id].name}</span><span class="lv"></span></span><span class="r2"><span class="ln"></span><span class="cs"></span></span>`
+    b.innerHTML = `<span class="r">${ICONS[id]}<span class="nm">${UPGRADES[id].name}</span><span class="lv"></span></span><span class="r2"><span class="ln"></span><span class="cs"></span></span><span class="upgrade-echo" aria-hidden="true" hidden></span>`
+    const echo = b.querySelector('.upgrade-echo');
+    let echoTimer = 0;
     b.onclick = () => {
-      const purchased = tryBuy(sim, id)
+      const was = sim.levels[id];
+      const purchased = tryBuy(sim, id);
       if (!purchased && !saveStatus.ok)
-        notify(sim, 'Acquisto annullato: salvataggio non riuscito.')
-      if (purchased && !sim.reduced) {
-        b.classList.remove('just-bought')
-        void b.offsetWidth
-        b.classList.add('just-bought')
-      }
-      render(snapshot(sim))
-    }
+        notify(sim, 'Acquisto annullato: salvataggio non riuscito.');
+      render(snapshot(sim));
+      if (!purchased) return;
+      const gained = sim.levels[id] - was;
+      soundUpgradePurchase();
+      set('#upgrade-announce', UPGRADES[id].name + ': livello ' + sim.levels[id] + ' (+' + gained + ').');
+      echo.hidden = false;
+      echo.textContent = '+' + gained + ' LV';
+      b.classList.remove('upgrade-hit');
+      if (!sim.reduced) void b.offsetWidth;
+      b.classList.add('upgrade-hit');
+      clearTimeout(echoTimer);
+      echoTimer = setTimeout(() => {
+        b.classList.remove('upgrade-hit');
+        echo.hidden = true;
+      }, 700);
+    };
     $('#ups').appendChild(b)
     btns[id] = { b, lv: b.querySelector('.lv'), ln: b.querySelector('.ln'), cs: b.querySelector('.cs') }
   }
